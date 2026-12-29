@@ -842,9 +842,282 @@ as bool,
 
 
 /// @nodoc
+mixin _$AuthConfig {
+
+ bool get googleEnabled; String get googleWebClientId;
+/// Create a copy of AuthConfig
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AuthConfigCopyWith<AuthConfig> get copyWith => _$AuthConfigCopyWithImpl<AuthConfig>(this as AuthConfig, _$identity);
+
+  /// Serializes this AuthConfig to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as AuthConfig;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthConfig&&(identical(other.googleEnabled, _this.googleEnabled) || other.googleEnabled == _this.googleEnabled)&&(identical(other.googleWebClientId, _this.googleWebClientId) || other.googleWebClientId == _this.googleWebClientId));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as AuthConfig;
+  return Object.hash(runtimeType,_this.googleEnabled,_this.googleWebClientId);
+}
+
+@override
+String toString() {
+  final _this = this as AuthConfig;
+  return 'AuthConfig(googleEnabled: ${_this.googleEnabled}, googleWebClientId: ${_this.googleWebClientId})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AuthConfigCopyWith<$Res>  {
+  factory $AuthConfigCopyWith(AuthConfig value, $Res Function(AuthConfig) _then) = _$AuthConfigCopyWithImpl;
+@useResult
+$Res call({
+ bool googleEnabled, String googleWebClientId
+});
+
+
+
+
+}
+/// @nodoc
+class _$AuthConfigCopyWithImpl<$Res>
+    implements $AuthConfigCopyWith<$Res> {
+  _$AuthConfigCopyWithImpl(this._self, this._then);
+
+  final AuthConfig _self;
+  final $Res Function(AuthConfig) _then;
+
+/// Create a copy of AuthConfig
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? googleEnabled = null,Object? googleWebClientId = null,}) {
+  return _then(AuthConfig(
+googleEnabled: null == googleEnabled ? _self.googleEnabled : googleEnabled // ignore: cast_nullable_to_non_nullable
+as bool,googleWebClientId: null == googleWebClientId ? _self.googleWebClientId : googleWebClientId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [AuthConfig].
+extension AuthConfigPatterns on AuthConfig {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AuthConfig value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AuthConfig() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AuthConfig value)  $default,){
+final _that = this;
+switch (_that) {
+case _AuthConfig():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AuthConfig value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AuthConfig() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool googleEnabled,  String googleWebClientId)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AuthConfig() when $default != null:
+return $default(_that.googleEnabled,_that.googleWebClientId);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool googleEnabled,  String googleWebClientId)  $default,) {final _that = this;
+switch (_that) {
+case _AuthConfig():
+return $default(_that.googleEnabled,_that.googleWebClientId);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool googleEnabled,  String googleWebClientId)?  $default,) {final _that = this;
+switch (_that) {
+case _AuthConfig() when $default != null:
+return $default(_that.googleEnabled,_that.googleWebClientId);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _AuthConfig implements AuthConfig {
+  const _AuthConfig({this.googleEnabled = false, this.googleWebClientId = ''});
+  factory _AuthConfig.fromJson(Map<String, dynamic> json) => _$AuthConfigFromJson(json);
+
+@override@JsonKey() final  bool googleEnabled;
+@override@JsonKey() final  String googleWebClientId;
+
+/// Create a copy of AuthConfig
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AuthConfigCopyWith<_AuthConfig> get copyWith => __$AuthConfigCopyWithImpl<_AuthConfig>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$AuthConfigToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthConfig&&(identical(other.googleEnabled, googleEnabled) || other.googleEnabled == googleEnabled)&&(identical(other.googleWebClientId, googleWebClientId) || other.googleWebClientId == googleWebClientId));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,googleEnabled,googleWebClientId);
+}
+
+@override
+String toString() {
+    return 'AuthConfig(googleEnabled: $googleEnabled, googleWebClientId: $googleWebClientId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AuthConfigCopyWith<$Res> implements $AuthConfigCopyWith<$Res> {
+  factory _$AuthConfigCopyWith(_AuthConfig value, $Res Function(_AuthConfig) _then) = __$AuthConfigCopyWithImpl;
+@override @useResult
+$Res call({
+ bool googleEnabled, String googleWebClientId
+});
+
+
+
+
+}
+/// @nodoc
+class __$AuthConfigCopyWithImpl<$Res>
+    implements _$AuthConfigCopyWith<$Res> {
+  __$AuthConfigCopyWithImpl(this._self, this._then);
+
+  final _AuthConfig _self;
+  final $Res Function(_AuthConfig) _then;
+
+/// Create a copy of AuthConfig
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? googleEnabled = null,Object? googleWebClientId = null,}) {
+  return _then(_AuthConfig(
+googleEnabled: null == googleEnabled ? _self.googleEnabled : googleEnabled // ignore: cast_nullable_to_non_nullable
+as bool,googleWebClientId: null == googleWebClientId ? _self.googleWebClientId : googleWebClientId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$PlatformConfig {
 
- String get brandName; String get shortName; String get supportPhone; String get defaultTimezone; String get mvpSport; LegalLinks get legal; DiscoveryConfig get discovery; PaymentConfig get payments; String get minSupportedAndroidVersion;
+ String get brandName; String get shortName; String get supportPhone; String get defaultTimezone; String get mvpSport; LegalLinks get legal; DiscoveryConfig get discovery; PaymentConfig get payments; AuthConfig get auth; String get minSupportedAndroidVersion;
 /// Create a copy of PlatformConfig
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -858,20 +1131,20 @@ $PlatformConfigCopyWith<PlatformConfig> get copyWith => _$PlatformConfigCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as PlatformConfig;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlatformConfig&&(identical(other.brandName, _this.brandName) || other.brandName == _this.brandName)&&(identical(other.shortName, _this.shortName) || other.shortName == _this.shortName)&&(identical(other.supportPhone, _this.supportPhone) || other.supportPhone == _this.supportPhone)&&(identical(other.defaultTimezone, _this.defaultTimezone) || other.defaultTimezone == _this.defaultTimezone)&&(identical(other.mvpSport, _this.mvpSport) || other.mvpSport == _this.mvpSport)&&(identical(other.legal, _this.legal) || other.legal == _this.legal)&&(identical(other.discovery, _this.discovery) || other.discovery == _this.discovery)&&(identical(other.payments, _this.payments) || other.payments == _this.payments)&&(identical(other.minSupportedAndroidVersion, _this.minSupportedAndroidVersion) || other.minSupportedAndroidVersion == _this.minSupportedAndroidVersion));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlatformConfig&&(identical(other.brandName, _this.brandName) || other.brandName == _this.brandName)&&(identical(other.shortName, _this.shortName) || other.shortName == _this.shortName)&&(identical(other.supportPhone, _this.supportPhone) || other.supportPhone == _this.supportPhone)&&(identical(other.defaultTimezone, _this.defaultTimezone) || other.defaultTimezone == _this.defaultTimezone)&&(identical(other.mvpSport, _this.mvpSport) || other.mvpSport == _this.mvpSport)&&(identical(other.legal, _this.legal) || other.legal == _this.legal)&&(identical(other.discovery, _this.discovery) || other.discovery == _this.discovery)&&(identical(other.payments, _this.payments) || other.payments == _this.payments)&&(identical(other.auth, _this.auth) || other.auth == _this.auth)&&(identical(other.minSupportedAndroidVersion, _this.minSupportedAndroidVersion) || other.minSupportedAndroidVersion == _this.minSupportedAndroidVersion));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PlatformConfig;
-  return Object.hash(runtimeType,_this.brandName,_this.shortName,_this.supportPhone,_this.defaultTimezone,_this.mvpSport,_this.legal,_this.discovery,_this.payments,_this.minSupportedAndroidVersion);
+  return Object.hash(runtimeType,_this.brandName,_this.shortName,_this.supportPhone,_this.defaultTimezone,_this.mvpSport,_this.legal,_this.discovery,_this.payments,_this.auth,_this.minSupportedAndroidVersion);
 }
 
 @override
 String toString() {
   final _this = this as PlatformConfig;
-  return 'PlatformConfig(brandName: ${_this.brandName}, shortName: ${_this.shortName}, supportPhone: ${_this.supportPhone}, defaultTimezone: ${_this.defaultTimezone}, mvpSport: ${_this.mvpSport}, legal: ${_this.legal}, discovery: ${_this.discovery}, payments: ${_this.payments}, minSupportedAndroidVersion: ${_this.minSupportedAndroidVersion})';
+  return 'PlatformConfig(brandName: ${_this.brandName}, shortName: ${_this.shortName}, supportPhone: ${_this.supportPhone}, defaultTimezone: ${_this.defaultTimezone}, mvpSport: ${_this.mvpSport}, legal: ${_this.legal}, discovery: ${_this.discovery}, payments: ${_this.payments}, auth: ${_this.auth}, minSupportedAndroidVersion: ${_this.minSupportedAndroidVersion})';
 }
 
 
@@ -882,11 +1155,11 @@ abstract mixin class $PlatformConfigCopyWith<$Res>  {
   factory $PlatformConfigCopyWith(PlatformConfig value, $Res Function(PlatformConfig) _then) = _$PlatformConfigCopyWithImpl;
 @useResult
 $Res call({
- String brandName, String shortName, String supportPhone, String defaultTimezone, String mvpSport, LegalLinks legal, DiscoveryConfig discovery, PaymentConfig payments, String minSupportedAndroidVersion
+ String brandName, String shortName, String supportPhone, String defaultTimezone, String mvpSport, LegalLinks legal, DiscoveryConfig discovery, PaymentConfig payments, AuthConfig auth, String minSupportedAndroidVersion
 });
 
 
-$LegalLinksCopyWith<$Res> get legal;$DiscoveryConfigCopyWith<$Res> get discovery;$PaymentConfigCopyWith<$Res> get payments;
+$LegalLinksCopyWith<$Res> get legal;$DiscoveryConfigCopyWith<$Res> get discovery;$PaymentConfigCopyWith<$Res> get payments;$AuthConfigCopyWith<$Res> get auth;
 
 }
 /// @nodoc
@@ -899,7 +1172,7 @@ class _$PlatformConfigCopyWithImpl<$Res>
 
 /// Create a copy of PlatformConfig
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? brandName = null,Object? shortName = null,Object? supportPhone = null,Object? defaultTimezone = null,Object? mvpSport = null,Object? legal = null,Object? discovery = null,Object? payments = null,Object? minSupportedAndroidVersion = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? brandName = null,Object? shortName = null,Object? supportPhone = null,Object? defaultTimezone = null,Object? mvpSport = null,Object? legal = null,Object? discovery = null,Object? payments = null,Object? auth = null,Object? minSupportedAndroidVersion = null,}) {
   return _then(PlatformConfig(
 brandName: null == brandName ? _self.brandName : brandName // ignore: cast_nullable_to_non_nullable
 as String,shortName: null == shortName ? _self.shortName : shortName // ignore: cast_nullable_to_non_nullable
@@ -909,7 +1182,8 @@ as String,mvpSport: null == mvpSport ? _self.mvpSport : mvpSport // ignore: cast
 as String,legal: null == legal ? _self.legal : legal // ignore: cast_nullable_to_non_nullable
 as LegalLinks,discovery: null == discovery ? _self.discovery : discovery // ignore: cast_nullable_to_non_nullable
 as DiscoveryConfig,payments: null == payments ? _self.payments : payments // ignore: cast_nullable_to_non_nullable
-as PaymentConfig,minSupportedAndroidVersion: null == minSupportedAndroidVersion ? _self.minSupportedAndroidVersion : minSupportedAndroidVersion // ignore: cast_nullable_to_non_nullable
+as PaymentConfig,auth: null == auth ? _self.auth : auth // ignore: cast_nullable_to_non_nullable
+as AuthConfig,minSupportedAndroidVersion: null == minSupportedAndroidVersion ? _self.minSupportedAndroidVersion : minSupportedAndroidVersion // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -939,6 +1213,15 @@ $PaymentConfigCopyWith<$Res> get payments {
   
   return $PaymentConfigCopyWith<$Res>(_self.payments, (value) {
     return _then(_self.copyWith(payments: value));
+  });
+}/// Create a copy of PlatformConfig
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AuthConfigCopyWith<$Res> get auth {
+  
+  return $AuthConfigCopyWith<$Res>(_self.auth, (value) {
+    return _then(_self.copyWith(auth: value));
   });
 }
 }
@@ -1022,10 +1305,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String brandName,  String shortName,  String supportPhone,  String defaultTimezone,  String mvpSport,  LegalLinks legal,  DiscoveryConfig discovery,  PaymentConfig payments,  String minSupportedAndroidVersion)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String brandName,  String shortName,  String supportPhone,  String defaultTimezone,  String mvpSport,  LegalLinks legal,  DiscoveryConfig discovery,  PaymentConfig payments,  AuthConfig auth,  String minSupportedAndroidVersion)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PlatformConfig() when $default != null:
-return $default(_that.brandName,_that.shortName,_that.supportPhone,_that.defaultTimezone,_that.mvpSport,_that.legal,_that.discovery,_that.payments,_that.minSupportedAndroidVersion);case _:
+return $default(_that.brandName,_that.shortName,_that.supportPhone,_that.defaultTimezone,_that.mvpSport,_that.legal,_that.discovery,_that.payments,_that.auth,_that.minSupportedAndroidVersion);case _:
   return orElse();
 
 }
@@ -1043,10 +1326,10 @@ return $default(_that.brandName,_that.shortName,_that.supportPhone,_that.default
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String brandName,  String shortName,  String supportPhone,  String defaultTimezone,  String mvpSport,  LegalLinks legal,  DiscoveryConfig discovery,  PaymentConfig payments,  String minSupportedAndroidVersion)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String brandName,  String shortName,  String supportPhone,  String defaultTimezone,  String mvpSport,  LegalLinks legal,  DiscoveryConfig discovery,  PaymentConfig payments,  AuthConfig auth,  String minSupportedAndroidVersion)  $default,) {final _that = this;
 switch (_that) {
 case _PlatformConfig():
-return $default(_that.brandName,_that.shortName,_that.supportPhone,_that.defaultTimezone,_that.mvpSport,_that.legal,_that.discovery,_that.payments,_that.minSupportedAndroidVersion);case _:
+return $default(_that.brandName,_that.shortName,_that.supportPhone,_that.defaultTimezone,_that.mvpSport,_that.legal,_that.discovery,_that.payments,_that.auth,_that.minSupportedAndroidVersion);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1063,10 +1346,10 @@ return $default(_that.brandName,_that.shortName,_that.supportPhone,_that.default
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String brandName,  String shortName,  String supportPhone,  String defaultTimezone,  String mvpSport,  LegalLinks legal,  DiscoveryConfig discovery,  PaymentConfig payments,  String minSupportedAndroidVersion)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String brandName,  String shortName,  String supportPhone,  String defaultTimezone,  String mvpSport,  LegalLinks legal,  DiscoveryConfig discovery,  PaymentConfig payments,  AuthConfig auth,  String minSupportedAndroidVersion)?  $default,) {final _that = this;
 switch (_that) {
 case _PlatformConfig() when $default != null:
-return $default(_that.brandName,_that.shortName,_that.supportPhone,_that.defaultTimezone,_that.mvpSport,_that.legal,_that.discovery,_that.payments,_that.minSupportedAndroidVersion);case _:
+return $default(_that.brandName,_that.shortName,_that.supportPhone,_that.defaultTimezone,_that.mvpSport,_that.legal,_that.discovery,_that.payments,_that.auth,_that.minSupportedAndroidVersion);case _:
   return null;
 
 }
@@ -1078,7 +1361,7 @@ return $default(_that.brandName,_that.shortName,_that.supportPhone,_that.default
 @JsonSerializable()
 
 class _PlatformConfig implements PlatformConfig {
-  const _PlatformConfig({this.brandName = 'Bookyourplace', this.shortName = 'BYT', this.supportPhone = '', this.defaultTimezone = 'Asia/Kolkata', this.mvpSport = 'cricket', this.legal = const LegalLinks(), this.discovery = const DiscoveryConfig(), this.payments = const PaymentConfig(), this.minSupportedAndroidVersion = '1.0.0'});
+  const _PlatformConfig({this.brandName = 'Bookyourplace', this.shortName = 'BYT', this.supportPhone = '', this.defaultTimezone = 'Asia/Kolkata', this.mvpSport = 'cricket', this.legal = const LegalLinks(), this.discovery = const DiscoveryConfig(), this.payments = const PaymentConfig(), this.auth = const AuthConfig(), this.minSupportedAndroidVersion = '1.0.0'});
   factory _PlatformConfig.fromJson(Map<String, dynamic> json) => _$PlatformConfigFromJson(json);
 
 @override@JsonKey() final  String brandName;
@@ -1089,6 +1372,7 @@ class _PlatformConfig implements PlatformConfig {
 @override@JsonKey() final  LegalLinks legal;
 @override@JsonKey() final  DiscoveryConfig discovery;
 @override@JsonKey() final  PaymentConfig payments;
+@override@JsonKey() final  AuthConfig auth;
 @override@JsonKey() final  String minSupportedAndroidVersion;
 
 /// Create a copy of PlatformConfig
@@ -1104,18 +1388,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlatformConfig&&(identical(other.brandName, brandName) || other.brandName == brandName)&&(identical(other.shortName, shortName) || other.shortName == shortName)&&(identical(other.supportPhone, supportPhone) || other.supportPhone == supportPhone)&&(identical(other.defaultTimezone, defaultTimezone) || other.defaultTimezone == defaultTimezone)&&(identical(other.mvpSport, mvpSport) || other.mvpSport == mvpSport)&&(identical(other.legal, legal) || other.legal == legal)&&(identical(other.discovery, discovery) || other.discovery == discovery)&&(identical(other.payments, payments) || other.payments == payments)&&(identical(other.minSupportedAndroidVersion, minSupportedAndroidVersion) || other.minSupportedAndroidVersion == minSupportedAndroidVersion));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlatformConfig&&(identical(other.brandName, brandName) || other.brandName == brandName)&&(identical(other.shortName, shortName) || other.shortName == shortName)&&(identical(other.supportPhone, supportPhone) || other.supportPhone == supportPhone)&&(identical(other.defaultTimezone, defaultTimezone) || other.defaultTimezone == defaultTimezone)&&(identical(other.mvpSport, mvpSport) || other.mvpSport == mvpSport)&&(identical(other.legal, legal) || other.legal == legal)&&(identical(other.discovery, discovery) || other.discovery == discovery)&&(identical(other.payments, payments) || other.payments == payments)&&(identical(other.auth, auth) || other.auth == auth)&&(identical(other.minSupportedAndroidVersion, minSupportedAndroidVersion) || other.minSupportedAndroidVersion == minSupportedAndroidVersion));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,brandName,shortName,supportPhone,defaultTimezone,mvpSport,legal,discovery,payments,minSupportedAndroidVersion);
+    return Object.hash(runtimeType,brandName,shortName,supportPhone,defaultTimezone,mvpSport,legal,discovery,payments,auth,minSupportedAndroidVersion);
 }
 
 @override
 String toString() {
-    return 'PlatformConfig(brandName: $brandName, shortName: $shortName, supportPhone: $supportPhone, defaultTimezone: $defaultTimezone, mvpSport: $mvpSport, legal: $legal, discovery: $discovery, payments: $payments, minSupportedAndroidVersion: $minSupportedAndroidVersion)';
+    return 'PlatformConfig(brandName: $brandName, shortName: $shortName, supportPhone: $supportPhone, defaultTimezone: $defaultTimezone, mvpSport: $mvpSport, legal: $legal, discovery: $discovery, payments: $payments, auth: $auth, minSupportedAndroidVersion: $minSupportedAndroidVersion)';
 }
 
 
@@ -1126,11 +1410,11 @@ abstract mixin class _$PlatformConfigCopyWith<$Res> implements $PlatformConfigCo
   factory _$PlatformConfigCopyWith(_PlatformConfig value, $Res Function(_PlatformConfig) _then) = __$PlatformConfigCopyWithImpl;
 @override @useResult
 $Res call({
- String brandName, String shortName, String supportPhone, String defaultTimezone, String mvpSport, LegalLinks legal, DiscoveryConfig discovery, PaymentConfig payments, String minSupportedAndroidVersion
+ String brandName, String shortName, String supportPhone, String defaultTimezone, String mvpSport, LegalLinks legal, DiscoveryConfig discovery, PaymentConfig payments, AuthConfig auth, String minSupportedAndroidVersion
 });
 
 
-@override $LegalLinksCopyWith<$Res> get legal;@override $DiscoveryConfigCopyWith<$Res> get discovery;@override $PaymentConfigCopyWith<$Res> get payments;
+@override $LegalLinksCopyWith<$Res> get legal;@override $DiscoveryConfigCopyWith<$Res> get discovery;@override $PaymentConfigCopyWith<$Res> get payments;@override $AuthConfigCopyWith<$Res> get auth;
 
 }
 /// @nodoc
@@ -1143,7 +1427,7 @@ class __$PlatformConfigCopyWithImpl<$Res>
 
 /// Create a copy of PlatformConfig
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? brandName = null,Object? shortName = null,Object? supportPhone = null,Object? defaultTimezone = null,Object? mvpSport = null,Object? legal = null,Object? discovery = null,Object? payments = null,Object? minSupportedAndroidVersion = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? brandName = null,Object? shortName = null,Object? supportPhone = null,Object? defaultTimezone = null,Object? mvpSport = null,Object? legal = null,Object? discovery = null,Object? payments = null,Object? auth = null,Object? minSupportedAndroidVersion = null,}) {
   return _then(_PlatformConfig(
 brandName: null == brandName ? _self.brandName : brandName // ignore: cast_nullable_to_non_nullable
 as String,shortName: null == shortName ? _self.shortName : shortName // ignore: cast_nullable_to_non_nullable
@@ -1153,7 +1437,8 @@ as String,mvpSport: null == mvpSport ? _self.mvpSport : mvpSport // ignore: cast
 as String,legal: null == legal ? _self.legal : legal // ignore: cast_nullable_to_non_nullable
 as LegalLinks,discovery: null == discovery ? _self.discovery : discovery // ignore: cast_nullable_to_non_nullable
 as DiscoveryConfig,payments: null == payments ? _self.payments : payments // ignore: cast_nullable_to_non_nullable
-as PaymentConfig,minSupportedAndroidVersion: null == minSupportedAndroidVersion ? _self.minSupportedAndroidVersion : minSupportedAndroidVersion // ignore: cast_nullable_to_non_nullable
+as PaymentConfig,auth: null == auth ? _self.auth : auth // ignore: cast_nullable_to_non_nullable
+as AuthConfig,minSupportedAndroidVersion: null == minSupportedAndroidVersion ? _self.minSupportedAndroidVersion : minSupportedAndroidVersion // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -1184,6 +1469,15 @@ $PaymentConfigCopyWith<$Res> get payments {
   
   return $PaymentConfigCopyWith<$Res>(_self.payments, (value) {
     return _then(_self.copyWith(payments: value));
+  });
+}/// Create a copy of PlatformConfig
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AuthConfigCopyWith<$Res> get auth {
+  
+  return $AuthConfigCopyWith<$Res>(_self.auth, (value) {
+    return _then(_self.copyWith(auth: value));
   });
 }
 }

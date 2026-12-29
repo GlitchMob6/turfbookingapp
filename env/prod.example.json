@@ -1,5 +1,6 @@
 {
   "APP_ENV": "prod",
   "API_BASE_URL": "https://api.bookyourplace.example",
-  "CASHFREE_ENV": "PRODUCTION"
+  "CASHFREE_ENV": "PRODUCTION",
+  "GOOGLE_SERVER_CLIENT_ID": ""
 }

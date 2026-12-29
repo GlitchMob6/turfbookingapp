@@ -5,14 +5,17 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/errors/api_exception.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/storage/token_vault.dart';
+import '../../config/data/config_repository.dart';
 import '../domain/auth_models.dart';
+import 'google_auth_service.dart';
 
 class AuthRepository {
-  AuthRepository(this._dio, this._vault, this._passCache);
+  AuthRepository(this._dio, this._vault, this._passCache, this._googleAuth);
 
   final Dio _dio;
   final TokenVault _vault;
   final OfflinePassCache _passCache;
+  final GoogleAuthService _googleAuth;
 
   Future<({bool sent, int cooldownSeconds, String? devOtp})> requestOtp(
     String phoneE164,
@@ -24,8 +27,11 @@ class AuthRepository {
       );
       final data = res.data ?? const {};
       return (
-        sent: data['sent'] == true,
-        cooldownSeconds: (data['cooldownSeconds'] as num?)?.toInt() ?? 60,
+        sent: data['sent'] == true || data['ok'] == true,
+        cooldownSeconds:
+            (data['cooldownSeconds'] as num?)?.toInt() ??
+            (data['resendAfterSeconds'] as num?)?.toInt() ??
+            60,
         devOtp: data['devOtp'] as String?,
       );
     } catch (e) {
@@ -33,15 +39,25 @@ class AuthRepository {
     }
   }
 
-  Future<AuthUser> verifyOtp({
-    required String phoneE164,
-    required String code,
+  Future<AuthUser?> signInWithGoogle({
+    required String serverClientId,
+    String deviceName = 'Android',
+  }) async {
+    final idToken = await _googleAuth.requestIdToken(
+      serverClientId: serverClientId,
+    );
+    if (idToken == null) return null;
+    return googleSignIn(idToken: idToken, deviceName: deviceName);
+  }
+
+  Future<AuthUser> googleSignIn({
+    required String idToken,
     String deviceName = 'Android',
   }) async {
     try {
       final res = await _dio.post<Map<String, dynamic>>(
-        ApiPaths.otpVerify,
-        data: {'phone': phoneE164, 'code': code},
+        ApiPaths.googleAuth,
+        data: {'idToken': idToken, 'deviceName': deviceName},
         options: Options(
           headers: {'X-Auth-Mode': 'bearer', 'X-Device-Name': deviceName},
         ),
@@ -58,6 +74,27 @@ class AuthRepository {
         ...(data['user'] as Map<String, dynamic>),
         'role': 'CUSTOMER',
         'needsUsername': data['needsUsername'] == true,
+        'needsPhone': data['needsPhone'] == true,
+      });
+    } catch (e) {
+      throw mapDioError(e);
+    }
+  }
+
+  Future<AuthUser> linkPhone({
+    required String phoneE164,
+    required String code,
+  }) async {
+    try {
+      final res = await _dio.post<Map<String, dynamic>>(
+        ApiPaths.linkPhone,
+        data: {'phone': phoneE164, 'code': code},
+      );
+      final u = res.data!['user'] as Map<String, dynamic>;
+      return AuthUser.fromJson({
+        ...u,
+        'role': 'CUSTOMER',
+        'needsPhone': u['needsPhone'] == true,
       });
     } catch (e) {
       throw mapDioError(e);
@@ -144,6 +181,7 @@ class AuthRepository {
     } catch (_) {
       // Always wipe local credentials even when offline
     } finally {
+      await _googleAuth.signOut();
       await _vault.clear();
       await _passCache.clear();
     }
@@ -152,6 +190,7 @@ class AuthRepository {
   Future<void> deleteAccount() async {
     try {
       await _dio.delete<void>(ApiPaths.authAccount);
+      await _googleAuth.signOut();
       await _vault.clear();
       await _passCache.clear();
     } catch (e) {
@@ -165,6 +204,7 @@ final authRepositoryProvider = Provider<AuthRepository>(
     ref.watch(apiClientProvider),
     ref.watch(tokenVaultProvider),
     ref.watch(offlinePassCacheProvider),
+    ref.watch(googleAuthServiceProvider),
   ),
 );
 
@@ -189,13 +229,28 @@ class AuthController extends Notifier<AuthState> {
     }
   }
 
-  Future<AuthUser> verifyOtp({
+  Future<AuthUser?> signInWithGoogle() async {
+    final env = ref.read(envConfigProvider);
+    final cfg = ref.read(platformConfigProvider).valueOrNull;
+    final serverClientId = env.googleServerClientId.isNotEmpty
+        ? env.googleServerClientId
+        : (cfg?.auth.googleWebClientId ?? '');
+    final user = await ref
+        .read(authRepositoryProvider)
+        .signInWithGoogle(serverClientId: serverClientId);
+    if (user != null) {
+      state = AuthState.authenticated(user);
+    }
+    return user;
+  }
+
+  Future<AuthUser> linkPhone({
     required String phoneE164,
     required String code,
   }) async {
     final user = await ref
         .read(authRepositoryProvider)
-        .verifyOtp(phoneE164: phoneE164, code: code);
+        .linkPhone(phoneE164: phoneE164, code: code);
     state = AuthState.authenticated(user);
     return user;
   }

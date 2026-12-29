@@ -112,6 +112,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const UsernameSetupScreen(),
       ),
       GoRoute(
+        path: '/login/phone',
+        builder: (_, state) =>
+            LinkPhoneScreen(nextRoute: state.uri.queryParameters['next']),
+      ),
+      GoRoute(
         path: '/staff/login',
         builder: (_, _) => const StaffLoginScreen(),
       ),

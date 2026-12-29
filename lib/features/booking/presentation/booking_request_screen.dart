@@ -87,15 +87,19 @@ class _BookingRequestScreenState extends ConsumerState<BookingRequestScreen> {
 
   Future<void> _submit() async {
     final auth = ref.read(authControllerProvider);
+    final currentRoute = Uri.encodeComponent(
+      '/venues/${widget.venueId}/request'
+      '?packageId=${widget.packageId}'
+      '&date=${widget.businessDate}'
+      '&startAt=${Uri.encodeComponent(widget.startAtIso)}'
+      '&endAt=${Uri.encodeComponent(widget.endAtIso)}',
+    );
     if (auth is! AuthAuthenticated) {
-      final next = Uri.encodeComponent(
-        '/venues/${widget.venueId}/request'
-        '?packageId=${widget.packageId}'
-        '&date=${widget.businessDate}'
-        '&startAt=${Uri.encodeComponent(widget.startAtIso)}'
-        '&endAt=${Uri.encodeComponent(widget.endAtIso)}',
-      );
-      context.push('/login?next=$next');
+      context.push('/login?next=$currentRoute');
+      return;
+    }
+    if (auth.user.needsPhone || auth.user.phoneE164 == null) {
+      context.push('/login/phone?next=$currentRoute');
       return;
     }
 
@@ -143,6 +147,10 @@ class _BookingRequestScreenState extends ConsumerState<BookingRequestScreen> {
         );
       }
     } on ApiException catch (e) {
+      if (e.code == 'PHONE_REQUIRED' && mounted) {
+        context.push('/login/phone?next=$currentRoute');
+        return;
+      }
       if (mounted) setState(() => _error = e.message);
     } finally {
       if (mounted) setState(() => _submitting = false);

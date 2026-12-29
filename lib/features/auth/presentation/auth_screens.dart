@@ -6,9 +6,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../../../core/errors/api_exception.dart';
+import '../../../core/network/dio_client.dart';
 import '../../../core/theme/byt_theme.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/byt_widgets.dart';
+import '../../config/data/config_repository.dart';
 import '../data/auth_repository.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -20,6 +22,115 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
+  bool _loading = false;
+  String? _error;
+
+  Future<void> _googleSignIn() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final user = await ref
+          .read(authControllerProvider.notifier)
+          .signInWithGoogle();
+      if (!mounted || user == null) return;
+      if (user.needsUsername) {
+        context.go('/login/username');
+      } else {
+        final next = widget.nextRoute;
+        context.go(next != null && next.startsWith('/') ? next : '/');
+      }
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final env = ref.watch(envConfigProvider);
+    final cfg = ref.watch(platformConfigProvider).valueOrNull;
+    final showGoogle =
+        env.googleServerClientId.isNotEmpty ||
+        ((cfg?.auth.googleEnabled ?? false) &&
+            (cfg?.auth.googleWebClientId.isNotEmpty ?? false));
+    return Scaffold(
+      appBar: AppBar(title: const Text('Sign In')),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            Text(
+              'Welcome to Bookyourplace',
+              style: theme.textTheme.displayLarge,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Sign in with Google to browse venues, verify your mobile number, and request bookings.',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: BytColors.slate600,
+              ),
+            ),
+            const SizedBox(height: 28),
+            if (showGoogle)
+              BytLimeButton(
+                label: 'Continue with Google',
+                isLoading: _loading,
+                onPressed: _googleSignIn,
+              )
+            else
+              const Card(
+                color: BytColors.warningBg,
+                child: Padding(
+                  padding: EdgeInsets.all(14),
+                  child: Text(
+                    'Google Sign-In is not configured for this build.',
+                    style: TextStyle(color: BytColors.warningFg),
+                  ),
+                ),
+              ),
+            if (_error != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                _error!,
+                style: TextStyle(color: theme.colorScheme.error, fontSize: 13),
+              ),
+            ],
+            const SizedBox(height: 14),
+            Text(
+              'You will be asked to verify your mobile number once before booking a spot.',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: BytColors.slate600,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 36),
+            const Divider(),
+            Center(
+              child: TextButton(
+                onPressed: () => context.push('/staff/login'),
+                child: const Text('Venue Staff Sign In'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class LinkPhoneScreen extends ConsumerStatefulWidget {
+  const LinkPhoneScreen({this.nextRoute, super.key});
+  final String? nextRoute;
+
+  @override
+  ConsumerState<LinkPhoneScreen> createState() => _LinkPhoneScreenState();
+}
+
+class _LinkPhoneScreenState extends ConsumerState<LinkPhoneScreen> {
   final _phoneCtrl = TextEditingController();
   final _otpCtrl = TextEditingController();
   bool _otpSent = false;
@@ -77,7 +188,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
   }
 
-  Future<void> _verifyOtp() async {
+  Future<void> _verifyAndLink() async {
     final code = _otpCtrl.text.trim();
     if (!RegExp(r'^\d{6}$').hasMatch(code) || _normalizedPhone == null) {
       setState(() => _error = 'Enter the 6-digit OTP code.');
@@ -88,16 +199,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       _error = null;
     });
     try {
-      final user = await ref
+      await ref
           .read(authControllerProvider.notifier)
-          .verifyOtp(phoneE164: _normalizedPhone!, code: code);
+          .linkPhone(phoneE164: _normalizedPhone!, code: code);
       if (!mounted) return;
-      if (user.needsUsername) {
-        context.go('/login/username');
-      } else {
-        final next = widget.nextRoute;
-        context.go(next != null && next.startsWith('/') ? next : '/');
-      }
+      final next = widget.nextRoute;
+      context.go(next != null && next.startsWith('/') ? next : '/');
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
@@ -109,18 +216,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Sign In')),
+      appBar: AppBar(title: const Text('Verify Mobile Number')),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
             Text(
-              'Welcome to Bookyourplace',
-              style: theme.textTheme.displayLarge,
+              'Link your mobile number',
+              style: theme.textTheme.headlineMedium,
             ),
             const SizedBox(height: 8),
             Text(
-              'Use your mobile number to request bookings, view QR passes, and track refunds.',
+              'Required for Cashfree UPI checkout and venue contact before your match.',
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: BytColors.slate600,
               ),
@@ -171,9 +278,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             ],
             const SizedBox(height: 20),
             BytLimeButton(
-              label: _otpSent ? 'Verify & Continue' : 'Send OTP',
+              label: _otpSent ? 'Verify & Link Number' : 'Send OTP',
               isLoading: _loading,
-              onPressed: _otpSent ? _verifyOtp : _sendOtp,
+              onPressed: _otpSent ? _verifyAndLink : _sendOtp,
             ),
             if (_otpSent) ...[
               const SizedBox(height: 10),
@@ -184,14 +291,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
               ),
             ],
-            const SizedBox(height: 36),
-            const Divider(),
-            Center(
-              child: TextButton(
-                onPressed: () => context.push('/staff/login'),
-                child: const Text('Venue Staff Sign In'),
-              ),
-            ),
           ],
         ),
       ),

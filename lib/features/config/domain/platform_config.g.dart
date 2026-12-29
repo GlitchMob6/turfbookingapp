@@ -56,6 +56,17 @@ Map<String, dynamic> _$PaymentConfigToJson(_PaymentConfig instance) =>
       'cashfreeMockMode': instance.cashfreeMockMode,
     };
 
+_AuthConfig _$AuthConfigFromJson(Map<String, dynamic> json) => _AuthConfig(
+  googleEnabled: json['googleEnabled'] as bool? ?? false,
+  googleWebClientId: json['googleWebClientId'] as String? ?? '',
+);
+
+Map<String, dynamic> _$AuthConfigToJson(_AuthConfig instance) =>
+    <String, dynamic>{
+      'googleEnabled': instance.googleEnabled,
+      'googleWebClientId': instance.googleWebClientId,
+    };
+
 _PlatformConfig _$PlatformConfigFromJson(Map<String, dynamic> json) =>
     _PlatformConfig(
       brandName: json['brandName'] as String? ?? 'Bookyourplace',
@@ -72,6 +83,9 @@ _PlatformConfig _$PlatformConfigFromJson(Map<String, dynamic> json) =>
       payments: json['payments'] == null
           ? const PaymentConfig()
           : PaymentConfig.fromJson(json['payments'] as Map<String, dynamic>),
+      auth: json['auth'] == null
+          ? const AuthConfig()
+          : AuthConfig.fromJson(json['auth'] as Map<String, dynamic>),
       minSupportedAndroidVersion:
           json['minSupportedAndroidVersion'] as String? ?? '1.0.0',
     );
@@ -86,5 +100,6 @@ Map<String, dynamic> _$PlatformConfigToJson(_PlatformConfig instance) =>
       'legal': instance.legal,
       'discovery': instance.discovery,
       'payments': instance.payments,
+      'auth': instance.auth,
       'minSupportedAndroidVersion': instance.minSupportedAndroidVersion,
     };

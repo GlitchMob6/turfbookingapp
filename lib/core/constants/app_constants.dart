@@ -8,7 +8,8 @@ class ApiPaths {
       '/api/venues/$idOrSlug/reviews';
 
   static const otpRequest = '/api/auth/otp/request';
-  static const otpVerify = '/api/auth/otp/verify';
+  static const googleAuth = '/api/auth/google';
+  static const linkPhone = '/api/auth/phone/link';
   static const authMe = '/api/auth/me';
   static const authProfile = '/api/auth/profile';
   static const authRefresh = '/api/auth/refresh';

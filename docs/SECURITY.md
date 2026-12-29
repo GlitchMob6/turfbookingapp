@@ -34,6 +34,7 @@ Every API route enforces authorization **server-side** — client route guards a
 | **Commission fraud / hidden cash variance** | Staff recording lower collected amount silently | Changing `actual_collected_paise` from `remaining_due_paise` **requires a mandatory `variance_reason`**, issues a transparent digital receipt to customer, and allows `"Report a problem"` dispute escalation to Owner & Super Admin. |
 | **Unverified / fake reviews** | Reviewing without playing/paying | DB unique constraint on `reviews(booking_id)` + server check requiring `status == COMPLETED` and recorded payment. |
 | **Token theft / refresh replay** | Rooted device, backup extraction, intercepted token | JWTs/refresh tokens stored ONLY in `flutter_secure_storage` (Android Keystore); cloud backup excluded; `15m` access TTL; refresh rotation with `familyId` reuse detection (`401 REFRESH_REUSED` revokes entire family). |
+| **Google ID token spoofing / account takeover** | Forged JWT, wrong audience, unverified email linking | Web Crypto RS256 verification against cached Google JWKS; strict `iss`, `aud`, `exp`, `email_verified === true` checks; Customer-only endpoint; zero client secret; never auto-link on unverified phone claims. |
 | **OTP brute force / SMS pumping** | Automated `/auth/otp/*` abuse | CSPRNG 6-digit OTP, HMAC-SHA256 hashed (`OTP_PEPPER`), 5m TTL, max 5 guesses, 60s cooldown, distributed fixed-window Redis rate limits (phone + IP). |
 | **QR spoofing / malicious QR** | Forged QR or embedded URL | Compact HMAC-signed payload (`BYT1:<code>:<sig12>`), zero PII inside QR, strict regex parse, timing-safe server check + assigned-venue check. Never launch URLs from QR codes. |
 | **MITM / cleartext traffic** | Untrusted Wi-Fi | `staging`/`prod` enforce HTTPS only (`cleartextTrafficPermitted="false"`). Only `dev` allows `10.0.2.2`/`localhost`/`127.0.0.1`. |
@@ -76,7 +77,8 @@ Every API route enforces authorization **server-side** — client route guards a
 ### Data Safety Mapping
 | Data Type | Collected | Shared With | Purpose | Deletion Behavior |
 |---|---|---|---|---|
-| Mobile number (`+91`) | Yes | SMS OTP provider | Auth, notifications | Anonymized on account deletion |
+| Mobile number (`+91`) | Yes (optional at Google login, required before booking/Cashfree) | SMS OTP provider, Cashfree PG | Auth, notifications, UPI checkout | Anonymized on account deletion |
+| Google account email / subject / avatar | Optional (Google Sign-In customers only) | Google Identity Services / Credential Manager | Authentication | Anonymized (`email`, `googleSub`, `avatarUrl` cleared) on account deletion |
 | Username / display name | Yes | Venue for booking ops | Personalization, check-in | Anonymized on account deletion |
 | Location (optional) | Optional | None (discovery query only) | Nearby venue recommendations | Not persisted long-term |
 | Payment refs & receipts | Yes | Cashfree PG | Reservation fees, refunds, receipts | Retained anonymized for statutory tax/audit compliance |

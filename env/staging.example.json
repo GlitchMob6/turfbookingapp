@@ -1,5 +1,6 @@
 {
   "APP_ENV": "staging",
   "API_BASE_URL": "https://staging-api.bookyourplace.example",
-  "CASHFREE_ENV": "SANDBOX"
+  "CASHFREE_ENV": "SANDBOX",
+  "GOOGLE_SERVER_CLIENT_ID": ""
 }

@@ -18,7 +18,7 @@
 | `src/lib/rate-limit.ts` | Upstash Redis **fixed-window** limiter (in-memory fallback) | Keep (rename keys/tunables as needed for OTP, login, requests, lookup). |
 | `src/lib/cache.ts` | Upstash Redis REST cache (`avail:v1:<date>`) | Scope cache keys by venue: `avail:v2:<venueId>:<businessDate>`. |
 | `src/lib/env.ts` | `DEV_*` fallbacks + `RAZORPAY_*` vars | Add `JWT_SECRET`, `QR_SIGNING_SECRET`, `CASHFREE_APP_ID`, `CASHFREE_SECRET_KEY`, `CASHFREE_WEBHOOK_SECRET`, `CASHFREE_ENV`, `CASHFREE_MOCK_MODE`, `FCM_*`. |
-| `next.config.ts` | `Permissions-Policy: geolocation=()` and Razorpay CSP | Update CSP to Cashfree origins + allow `geolocation=(self)` for web discovery. |
+| `next.config.ts` | `Permissions-Policy: geolocation=()` and Razorpay CSP | Update CSP to Cashfree + Google Identity Services (`https://accounts.google.com`) origins + allow `geolocation=(self)` for web discovery. |
 | `worker.ts` & `wrangler.jsonc` | `* * * * *` cron calling `/api/internal/expire-holds` | Expand scheduled jobs: checkout-hold expiry, **15m approval-deadline expiry (+ 100% auto-refund)**, Owner/Manager approval reminders, **30m/10m attendance reminders & 5m auto-cancel**, match reminders, refund retries. |
 
 ---
@@ -45,7 +45,7 @@
 17. **`change_requests`**: Owner requests to change payment arrangement / reservation-fee mode pending Super Admin approval.
 18. **`platform_policies`**: Super Admin global min/max bounds, enabled discovery filters, default commission (`2%`), cancelled commission (`0%`), approval deadline (`15m`), attendance timings (`30/10/5m`), free-booking warning/restriction thresholds.
 19. **`sessions`** extensions: `auth_kind` (`COOKIE | REFRESH`), `family_id`, `replaced_by_session_id`, `device_name`, `role`.
-20. **`users`** extensions: `deleted_at`, `warning_count`, `free_booking_restricted_until`.
+20. **`users`** extensions: `phone_e164` nullable (for Google-only accounts prior to OTP phone link), `email` (unique lowercase), `google_sub` (unique), `avatar_url`, `auth_provider` (`PHONE_OTP | GOOGLE | BOTH`), `deleted_at`, `warning_count`, `free_booking_restricted_until`.
 21. **`device_tokens`**: `subject_type`, `subject_id`, `fcm_token` (unique), `platform`, `app_version`, `last_seen_at`.
 
 ---

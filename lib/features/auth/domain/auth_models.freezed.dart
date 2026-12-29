@@ -301,7 +301,7 @@ as List<String>,
 /// @nodoc
 mixin _$AuthUser {
 
- String get id; String get role; String? get phoneE164; String? get username; String? get email; String? get name; bool get needsUsername; int get warningCount; bool get freeBookingRestricted; List<StaffAssignedVenue> get assignedVenues;
+ String get id; String get role; String? get phoneE164; String? get username; String? get email; String? get avatarUrl; String? get name; bool get needsUsername; bool get needsPhone; int get warningCount; bool get freeBookingRestricted; List<StaffAssignedVenue> get assignedVenues;
 /// Create a copy of AuthUser
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -315,20 +315,20 @@ $AuthUserCopyWith<AuthUser> get copyWith => _$AuthUserCopyWithImpl<AuthUser>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as AuthUser;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthUser&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.phoneE164, _this.phoneE164) || other.phoneE164 == _this.phoneE164)&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.needsUsername, _this.needsUsername) || other.needsUsername == _this.needsUsername)&&(identical(other.warningCount, _this.warningCount) || other.warningCount == _this.warningCount)&&(identical(other.freeBookingRestricted, _this.freeBookingRestricted) || other.freeBookingRestricted == _this.freeBookingRestricted)&&const DeepCollectionEquality().equals(other.assignedVenues, _this.assignedVenues));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthUser&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.phoneE164, _this.phoneE164) || other.phoneE164 == _this.phoneE164)&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.avatarUrl, _this.avatarUrl) || other.avatarUrl == _this.avatarUrl)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.needsUsername, _this.needsUsername) || other.needsUsername == _this.needsUsername)&&(identical(other.needsPhone, _this.needsPhone) || other.needsPhone == _this.needsPhone)&&(identical(other.warningCount, _this.warningCount) || other.warningCount == _this.warningCount)&&(identical(other.freeBookingRestricted, _this.freeBookingRestricted) || other.freeBookingRestricted == _this.freeBookingRestricted)&&const DeepCollectionEquality().equals(other.assignedVenues, _this.assignedVenues));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as AuthUser;
-  return Object.hash(runtimeType,_this.id,_this.role,_this.phoneE164,_this.username,_this.email,_this.name,_this.needsUsername,_this.warningCount,_this.freeBookingRestricted,const DeepCollectionEquality().hash(_this.assignedVenues));
+  return Object.hash(runtimeType,_this.id,_this.role,_this.phoneE164,_this.username,_this.email,_this.avatarUrl,_this.name,_this.needsUsername,_this.needsPhone,_this.warningCount,_this.freeBookingRestricted,const DeepCollectionEquality().hash(_this.assignedVenues));
 }
 
 @override
 String toString() {
   final _this = this as AuthUser;
-  return 'AuthUser(id: ${_this.id}, role: ${_this.role}, phoneE164: ${_this.phoneE164}, username: ${_this.username}, email: ${_this.email}, name: ${_this.name}, needsUsername: ${_this.needsUsername}, warningCount: ${_this.warningCount}, freeBookingRestricted: ${_this.freeBookingRestricted}, assignedVenues: ${_this.assignedVenues})';
+  return 'AuthUser(id: ${_this.id}, role: ${_this.role}, phoneE164: ${_this.phoneE164}, username: ${_this.username}, email: ${_this.email}, avatarUrl: ${_this.avatarUrl}, name: ${_this.name}, needsUsername: ${_this.needsUsername}, needsPhone: ${_this.needsPhone}, warningCount: ${_this.warningCount}, freeBookingRestricted: ${_this.freeBookingRestricted}, assignedVenues: ${_this.assignedVenues})';
 }
 
 
@@ -339,7 +339,7 @@ abstract mixin class $AuthUserCopyWith<$Res>  {
   factory $AuthUserCopyWith(AuthUser value, $Res Function(AuthUser) _then) = _$AuthUserCopyWithImpl;
 @useResult
 $Res call({
- String id, String role, String? phoneE164, String? username, String? email, String? name, bool needsUsername, int warningCount, bool freeBookingRestricted, List<StaffAssignedVenue> assignedVenues
+ String id, String role, String? phoneE164, String? username, String? email, String? avatarUrl, String? name, bool needsUsername, bool needsPhone, int warningCount, bool freeBookingRestricted, List<StaffAssignedVenue> assignedVenues
 });
 
 
@@ -356,15 +356,17 @@ class _$AuthUserCopyWithImpl<$Res>
 
 /// Create a copy of AuthUser
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? role = null,Object? phoneE164 = freezed,Object? username = freezed,Object? email = freezed,Object? name = freezed,Object? needsUsername = null,Object? warningCount = null,Object? freeBookingRestricted = null,Object? assignedVenues = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? role = null,Object? phoneE164 = freezed,Object? username = freezed,Object? email = freezed,Object? avatarUrl = freezed,Object? name = freezed,Object? needsUsername = null,Object? needsPhone = null,Object? warningCount = null,Object? freeBookingRestricted = null,Object? assignedVenues = null,}) {
   return _then(AuthUser(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as String,phoneE164: freezed == phoneE164 ? _self.phoneE164 : phoneE164 // ignore: cast_nullable_to_non_nullable
 as String?,username: freezed == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String?,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
 as String?,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,needsUsername: null == needsUsername ? _self.needsUsername : needsUsername // ignore: cast_nullable_to_non_nullable
+as bool,needsPhone: null == needsPhone ? _self.needsPhone : needsPhone // ignore: cast_nullable_to_non_nullable
 as bool,warningCount: null == warningCount ? _self.warningCount : warningCount // ignore: cast_nullable_to_non_nullable
 as int,freeBookingRestricted: null == freeBookingRestricted ? _self.freeBookingRestricted : freeBookingRestricted // ignore: cast_nullable_to_non_nullable
 as bool,assignedVenues: null == assignedVenues ? _self.assignedVenues : assignedVenues // ignore: cast_nullable_to_non_nullable
@@ -453,10 +455,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String role,  String? phoneE164,  String? username,  String? email,  String? name,  bool needsUsername,  int warningCount,  bool freeBookingRestricted,  List<StaffAssignedVenue> assignedVenues)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String role,  String? phoneE164,  String? username,  String? email,  String? avatarUrl,  String? name,  bool needsUsername,  bool needsPhone,  int warningCount,  bool freeBookingRestricted,  List<StaffAssignedVenue> assignedVenues)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuthUser() when $default != null:
-return $default(_that.id,_that.role,_that.phoneE164,_that.username,_that.email,_that.name,_that.needsUsername,_that.warningCount,_that.freeBookingRestricted,_that.assignedVenues);case _:
+return $default(_that.id,_that.role,_that.phoneE164,_that.username,_that.email,_that.avatarUrl,_that.name,_that.needsUsername,_that.needsPhone,_that.warningCount,_that.freeBookingRestricted,_that.assignedVenues);case _:
   return orElse();
 
 }
@@ -474,10 +476,10 @@ return $default(_that.id,_that.role,_that.phoneE164,_that.username,_that.email,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String role,  String? phoneE164,  String? username,  String? email,  String? name,  bool needsUsername,  int warningCount,  bool freeBookingRestricted,  List<StaffAssignedVenue> assignedVenues)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String role,  String? phoneE164,  String? username,  String? email,  String? avatarUrl,  String? name,  bool needsUsername,  bool needsPhone,  int warningCount,  bool freeBookingRestricted,  List<StaffAssignedVenue> assignedVenues)  $default,) {final _that = this;
 switch (_that) {
 case _AuthUser():
-return $default(_that.id,_that.role,_that.phoneE164,_that.username,_that.email,_that.name,_that.needsUsername,_that.warningCount,_that.freeBookingRestricted,_that.assignedVenues);case _:
+return $default(_that.id,_that.role,_that.phoneE164,_that.username,_that.email,_that.avatarUrl,_that.name,_that.needsUsername,_that.needsPhone,_that.warningCount,_that.freeBookingRestricted,_that.assignedVenues);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -494,10 +496,10 @@ return $default(_that.id,_that.role,_that.phoneE164,_that.username,_that.email,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String role,  String? phoneE164,  String? username,  String? email,  String? name,  bool needsUsername,  int warningCount,  bool freeBookingRestricted,  List<StaffAssignedVenue> assignedVenues)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String role,  String? phoneE164,  String? username,  String? email,  String? avatarUrl,  String? name,  bool needsUsername,  bool needsPhone,  int warningCount,  bool freeBookingRestricted,  List<StaffAssignedVenue> assignedVenues)?  $default,) {final _that = this;
 switch (_that) {
 case _AuthUser() when $default != null:
-return $default(_that.id,_that.role,_that.phoneE164,_that.username,_that.email,_that.name,_that.needsUsername,_that.warningCount,_that.freeBookingRestricted,_that.assignedVenues);case _:
+return $default(_that.id,_that.role,_that.phoneE164,_that.username,_that.email,_that.avatarUrl,_that.name,_that.needsUsername,_that.needsPhone,_that.warningCount,_that.freeBookingRestricted,_that.assignedVenues);case _:
   return null;
 
 }
@@ -509,7 +511,7 @@ return $default(_that.id,_that.role,_that.phoneE164,_that.username,_that.email,_
 @JsonSerializable()
 
 class _AuthUser implements AuthUser {
-  const _AuthUser({required this.id, required this.role, this.phoneE164, this.username, this.email, this.name, this.needsUsername = false, this.warningCount = 0, this.freeBookingRestricted = false,  List<StaffAssignedVenue> assignedVenues = const []}): _assignedVenues = assignedVenues;
+  const _AuthUser({required this.id, required this.role, this.phoneE164, this.username, this.email, this.avatarUrl, this.name, this.needsUsername = false, this.needsPhone = false, this.warningCount = 0, this.freeBookingRestricted = false,  List<StaffAssignedVenue> assignedVenues = const []}): _assignedVenues = assignedVenues;
   factory _AuthUser.fromJson(Map<String, dynamic> json) => _$AuthUserFromJson(json);
 
 @override final  String id;
@@ -517,8 +519,10 @@ class _AuthUser implements AuthUser {
 @override final  String? phoneE164;
 @override final  String? username;
 @override final  String? email;
+@override final  String? avatarUrl;
 @override final  String? name;
 @override@JsonKey() final  bool needsUsername;
+@override@JsonKey() final  bool needsPhone;
 @override@JsonKey() final  int warningCount;
 @override@JsonKey() final  bool freeBookingRestricted;
  final  List<StaffAssignedVenue> _assignedVenues;
@@ -542,18 +546,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthUser&&(identical(other.id, id) || other.id == id)&&(identical(other.role, role) || other.role == role)&&(identical(other.phoneE164, phoneE164) || other.phoneE164 == phoneE164)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.name, name) || other.name == name)&&(identical(other.needsUsername, needsUsername) || other.needsUsername == needsUsername)&&(identical(other.warningCount, warningCount) || other.warningCount == warningCount)&&(identical(other.freeBookingRestricted, freeBookingRestricted) || other.freeBookingRestricted == freeBookingRestricted)&&const DeepCollectionEquality().equals(other.assignedVenues, _assignedVenues));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthUser&&(identical(other.id, id) || other.id == id)&&(identical(other.role, role) || other.role == role)&&(identical(other.phoneE164, phoneE164) || other.phoneE164 == phoneE164)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.name, name) || other.name == name)&&(identical(other.needsUsername, needsUsername) || other.needsUsername == needsUsername)&&(identical(other.needsPhone, needsPhone) || other.needsPhone == needsPhone)&&(identical(other.warningCount, warningCount) || other.warningCount == warningCount)&&(identical(other.freeBookingRestricted, freeBookingRestricted) || other.freeBookingRestricted == freeBookingRestricted)&&const DeepCollectionEquality().equals(other.assignedVenues, _assignedVenues));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,role,phoneE164,username,email,name,needsUsername,warningCount,freeBookingRestricted,const DeepCollectionEquality().hash(_assignedVenues));
+    return Object.hash(runtimeType,id,role,phoneE164,username,email,avatarUrl,name,needsUsername,needsPhone,warningCount,freeBookingRestricted,const DeepCollectionEquality().hash(_assignedVenues));
 }
 
 @override
 String toString() {
-    return 'AuthUser(id: $id, role: $role, phoneE164: $phoneE164, username: $username, email: $email, name: $name, needsUsername: $needsUsername, warningCount: $warningCount, freeBookingRestricted: $freeBookingRestricted, assignedVenues: $assignedVenues)';
+    return 'AuthUser(id: $id, role: $role, phoneE164: $phoneE164, username: $username, email: $email, avatarUrl: $avatarUrl, name: $name, needsUsername: $needsUsername, needsPhone: $needsPhone, warningCount: $warningCount, freeBookingRestricted: $freeBookingRestricted, assignedVenues: $assignedVenues)';
 }
 
 
@@ -564,7 +568,7 @@ abstract mixin class _$AuthUserCopyWith<$Res> implements $AuthUserCopyWith<$Res>
   factory _$AuthUserCopyWith(_AuthUser value, $Res Function(_AuthUser) _then) = __$AuthUserCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String role, String? phoneE164, String? username, String? email, String? name, bool needsUsername, int warningCount, bool freeBookingRestricted, List<StaffAssignedVenue> assignedVenues
+ String id, String role, String? phoneE164, String? username, String? email, String? avatarUrl, String? name, bool needsUsername, bool needsPhone, int warningCount, bool freeBookingRestricted, List<StaffAssignedVenue> assignedVenues
 });
 
 
@@ -581,15 +585,17 @@ class __$AuthUserCopyWithImpl<$Res>
 
 /// Create a copy of AuthUser
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? role = null,Object? phoneE164 = freezed,Object? username = freezed,Object? email = freezed,Object? name = freezed,Object? needsUsername = null,Object? warningCount = null,Object? freeBookingRestricted = null,Object? assignedVenues = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? role = null,Object? phoneE164 = freezed,Object? username = freezed,Object? email = freezed,Object? avatarUrl = freezed,Object? name = freezed,Object? needsUsername = null,Object? needsPhone = null,Object? warningCount = null,Object? freeBookingRestricted = null,Object? assignedVenues = null,}) {
   return _then(_AuthUser(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as String,phoneE164: freezed == phoneE164 ? _self.phoneE164 : phoneE164 // ignore: cast_nullable_to_non_nullable
 as String?,username: freezed == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String?,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
 as String?,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,needsUsername: null == needsUsername ? _self.needsUsername : needsUsername // ignore: cast_nullable_to_non_nullable
+as bool,needsPhone: null == needsPhone ? _self.needsPhone : needsPhone // ignore: cast_nullable_to_non_nullable
 as bool,warningCount: null == warningCount ? _self.warningCount : warningCount // ignore: cast_nullable_to_non_nullable
 as int,freeBookingRestricted: null == freeBookingRestricted ? _self.freeBookingRestricted : freeBookingRestricted // ignore: cast_nullable_to_non_nullable
 as bool,assignedVenues: null == assignedVenues ? _self._assignedVenues : assignedVenues // ignore: cast_nullable_to_non_nullable

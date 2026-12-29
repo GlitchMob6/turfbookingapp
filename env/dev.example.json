@@ -1,5 +1,6 @@
 {
   "APP_ENV": "dev",
   "API_BASE_URL": "http://10.0.2.2:3000",
-  "CASHFREE_ENV": "SANDBOX"
+  "CASHFREE_ENV": "SANDBOX",
+  "GOOGLE_SERVER_CLIENT_ID": ""
 }

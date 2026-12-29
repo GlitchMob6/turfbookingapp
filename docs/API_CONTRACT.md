@@ -30,8 +30,11 @@
 | HTTP | `code` | Meaning / Client Handling |
 |---|---|---|
 | `400` | `BAD_REQUEST` / `VALIDATION_ERROR` | Inline field error |
+| `400` | `PHONE_REQUIRED` | Google-only customer must verify a mobile number (needed for Cashfree UPI orders & venue contact) before booking |
 | `401` | `UNAUTHORIZED` / `TOKEN_EXPIRED` | Trigger single-flight `POST /auth/refresh` |
 | `401` | `REFRESH_INVALID` / `REFRESH_REUSED` / `SESSION_REVOKED` | Wipe vault + pass cache + FCM token; redirect to login |
+| `401` | `GOOGLE_TOKEN_INVALID` | Google ID token signature, issuer, audience, or expiry failed verification |
+| `403` | `GOOGLE_EMAIL_UNVERIFIED` | Google ID token does not contain `email_verified: true` |
 | `403` | `MOBILE_ROLE_NOT_ALLOWED` | `OWNER` / `MANAGER` / `SUPER_ADMIN` blocked on mobile → Web Portal notice |
 | `403` | `PERMISSION_DENIED` | Manager/Staff lacks required permission key or venue assignment |
 | `403` | `TENANT_ACCESS_DENIED` | Attempted cross-owner or cross-venue access |
@@ -39,6 +42,7 @@
 | `403` | `USER_BLOCKED` | Account blocked; display support contact |
 | `404` | `NOT_FOUND` | Missing resource or non-owned entity |
 | `409` | `RESOURCE_CONFLICT` | Overlapping physical resource allocation (`23P01`) → refresh availability |
+| `409` | `PHONE_ALREADY_IN_USE` | Mobile number is already registered to another customer account |
 | `409` | `INVALID_STATE_TRANSITION` | Illegal booking status change (e.g., approving already-expired request) |
 | `409` | `ACTIVE_BOOKINGS_EXIST` | Account deletion blocked by active bookings/disputes/unpaid obligations |
 | `409` | `REVIEW_NOT_ELIGIBLE` | Booking not `COMPLETED` + paid, or review already submitted |
@@ -47,6 +51,7 @@
 | `423` | `ACCOUNT_LOCKED` | Password login lockout backoff |
 | `429` | `RATE_LIMITED` | Show retry countdown (`Retry-After`) |
 | `500` | `INTERNAL_ERROR` | Generic retry + non-fatal Crashlytics |
+| `503` | `GOOGLE_AUTH_DISABLED` | Server has no `GOOGLE_CLIENT_ID` configured |
 
 ---
 
@@ -99,6 +104,10 @@ Returns platform branding, legal URLs, enabled discovery filters, platform defau
     "provider": "CASHFREE",
     "cashfreeMockMode": false
   },
+  "auth": {
+    "googleEnabled": true,
+    "googleWebClientId": "<public-web-client-id>.apps.googleusercontent.com"
+  },
   "minSupportedAndroidVersion": "1.0.0"
 }
 ```
@@ -136,12 +145,23 @@ Response (`200`): Server-computed `durationMinutes`, `subtotalPaise`, `discountP
 
 ## 4. Authentication & Account Endpoints
 
-### `POST /auth/otp/request` *(Existing — adapted)*
-Request: `{ "phone": "+91XXXXXXXXXX" }` → `{ "sent": true, "cooldownSeconds": 60 }`. *(`devOtp` only in local mock mode.)*
+### `POST /auth/otp/request` (`CUSTOMER` — Mobile Verification Only)
+Request: `{ "phone": "+91XXXXXXXXXX" }` → `{ "ok": true, "resendAfterSeconds": 60 }`. Requires an authenticated customer session (used strictly for verifying & linking a mobile number before booking). *(`devOtp` only in local mock mode.)*
 
-### `POST /auth/otp/verify` *(Adapted for JWT)*
-Request: `{ "phone": "+91XXXXXXXXXX", "code": "123456", "deviceName": "Android" }`  
-Response (`200`): `accessToken` (`15m`), `accessTokenExpiresAt`, `refreshToken` (`90d`), `refreshTokenExpiresAt`, `needsUsername`, `user: { id, role: "CUSTOMER", phoneE164, username, freeBookingRestricted, warningCount }`.
+### `POST /auth/otp/verify` *(Removed — `410 OTP_LOGIN_DISABLED`)*
+Standalone mobile OTP login has been removed. Players sign in via `POST /auth/google` and verify their mobile number via `POST /auth/phone/link`.
+
+### `POST /auth/google` *(Customer-Only Google Sign-In)*
+Request: `{ "idToken": "<google-rs256-id-token>", "deviceName": "Android" }`  
+- Cryptographically verifies RS256 ID token against Google JWKS (`iss`, `aud`, `exp`, `email_verified: true`).
+- **Customer only** — never grants `OWNER` / `MANAGER` / `STAFF` / `SUPER_ADMIN` privileges.
+- Links existing `users` row strictly by exact `googleSub` or verified lowercase `email`; never auto-links unverified phone claims.
+- Web mode sets HttpOnly `gp_user_session` cookie; Android (`X-Auth-Mode: bearer`) returns `accessToken` (`15m`) + `refreshToken` (`90d`) + `user` with `needsUsername` and `needsPhone`.
+
+### `POST /auth/phone/link` (`CUSTOMER`)
+Request: `{ "phone": "+91XXXXXXXXXX", "code": "123456" }`  
+- Consumes a verified OTP challenge for `phone` and links it to the authenticated customer account (`authProvider` updated to `BOTH` if previously `GOOGLE`).
+- Returns `409 PHONE_ALREADY_IN_USE` if that phone already belongs to a different account.
 
 ### `POST /auth/staff/login` *(Mobile Staff Only)*
 Request: `{ "email": "...", "password": "...", "totpCode": "..." }`  

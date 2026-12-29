@@ -5,11 +5,13 @@ class EnvConfig {
     required this.env,
     required this.apiBaseUrl,
     required this.cashfreeEnv,
+    this.googleServerClientId = '',
   });
 
   final AppEnv env;
   final String apiBaseUrl;
   final String cashfreeEnv;
+  final String googleServerClientId;
 
   bool get isDev => env == AppEnv.dev;
   bool get isProd => env == AppEnv.prod;
@@ -23,6 +25,10 @@ class EnvConfig {
     const rawCashfreeEnv = String.fromEnvironment(
       'CASHFREE_ENV',
       defaultValue: 'SANDBOX',
+    );
+    const rawGoogleServerClientId = String.fromEnvironment(
+      'GOOGLE_SERVER_CLIENT_ID',
+      defaultValue: '',
     );
 
     final parsedEnv = switch (rawEnv.toLowerCase()) {
@@ -44,6 +50,7 @@ class EnvConfig {
           ? rawBaseUrl.substring(0, rawBaseUrl.length - 1)
           : rawBaseUrl,
       cashfreeEnv: parsedEnv == AppEnv.prod ? 'PRODUCTION' : rawCashfreeEnv,
+      googleServerClientId: rawGoogleServerClientId.trim(),
     );
   }
 }

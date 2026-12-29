@@ -23,8 +23,7 @@ class AuthInterceptor extends Interceptor {
   Completer<StoredSessionTokens?>? _refreshInFlight;
 
   static bool _isPublicAuthPath(String path) {
-    return path.contains(ApiPaths.otpRequest) ||
-        path.contains(ApiPaths.otpVerify) ||
+    return path.contains(ApiPaths.googleAuth) ||
         path.contains(ApiPaths.staffLogin) ||
         path.contains(ApiPaths.authRefresh) ||
         path.contains(ApiPaths.config);

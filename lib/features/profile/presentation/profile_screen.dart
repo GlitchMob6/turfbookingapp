@@ -42,7 +42,7 @@ class ProfileScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 14),
                     BytLimeButton(
-                      label: 'Sign In with Mobile OTP',
+                      label: 'Sign In with Google',
                       onPressed: () => context.push('/login'),
                     ),
                     TextButton(
@@ -113,6 +113,15 @@ class ProfileScreen extends ConsumerWidget {
               ),
           ],
           if (user != null) ...[
+            if (user.needsPhone || user.phoneE164 == null)
+              ListTile(
+                leading: const Icon(Icons.phone_android_rounded),
+                title: const Text('Verify Mobile Number'),
+                subtitle: const Text(
+                  'Required for Cashfree UPI checkout & bookings',
+                ),
+                onTap: () => context.push('/login/phone?next=/profile'),
+              ),
             const Divider(height: 24),
             ListTile(
               leading: const Icon(Icons.delete_outline_rounded),

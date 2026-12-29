@@ -48,6 +48,17 @@ abstract class PaymentConfig with _$PaymentConfig {
 }
 
 @freezed
+abstract class AuthConfig with _$AuthConfig {
+  const factory AuthConfig({
+    @Default(false) bool googleEnabled,
+    @Default('') String googleWebClientId,
+  }) = _AuthConfig;
+
+  factory AuthConfig.fromJson(Map<String, dynamic> json) =>
+      _$AuthConfigFromJson(json);
+}
+
+@freezed
 abstract class PlatformConfig with _$PlatformConfig {
   const factory PlatformConfig({
     @Default('Bookyourplace') String brandName,
@@ -58,6 +69,7 @@ abstract class PlatformConfig with _$PlatformConfig {
     @Default(LegalLinks()) LegalLinks legal,
     @Default(DiscoveryConfig()) DiscoveryConfig discovery,
     @Default(PaymentConfig()) PaymentConfig payments,
+    @Default(AuthConfig()) AuthConfig auth,
     @Default('1.0.0') String minSupportedAndroidVersion,
   }) = _PlatformConfig;
 
