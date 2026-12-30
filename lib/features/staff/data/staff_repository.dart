@@ -123,6 +123,36 @@ class StaffRepository {
       throw mapDioError(e);
     }
   }
+
+  Future<MarketplaceBooking> approveBooking(String bookingId) async {
+    try {
+      final res = await _dio.post<Map<String, dynamic>>(
+        ApiPaths.ownerApprove(bookingId),
+      );
+      return MarketplaceBooking.fromJson(
+        res.data!['booking'] as Map<String, dynamic>,
+      );
+    } catch (e) {
+      throw mapDioError(e);
+    }
+  }
+
+  Future<MarketplaceBooking> rejectBooking({
+    required String bookingId,
+    required String reason,
+  }) async {
+    try {
+      final res = await _dio.post<Map<String, dynamic>>(
+        ApiPaths.ownerReject(bookingId),
+        data: {'reason': reason.trim()},
+      );
+      return MarketplaceBooking.fromJson(
+        res.data!['booking'] as Map<String, dynamic>,
+      );
+    } catch (e) {
+      throw mapDioError(e);
+    }
+  }
 }
 
 final staffRepositoryProvider = Provider<StaffRepository>(

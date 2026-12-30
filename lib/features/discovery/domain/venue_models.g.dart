@@ -6,6 +6,34 @@ part of 'venue_models.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+_QuickSlotItem _$QuickSlotItemFromJson(Map<String, dynamic> json) =>
+    _QuickSlotItem(
+      venueId: json['venueId'] as String,
+      venueSlug: json['venueSlug'] as String,
+      packageId: json['packageId'] as String,
+      packageName: json['packageName'] as String? ?? '',
+      businessDate: json['businessDate'] as String,
+      startAtIso: json['startAtIso'] as String,
+      endAtIso: json['endAtIso'] as String,
+      ratePerHourPaise: (json['ratePerHourPaise'] as num?)?.toInt() ?? 0,
+      isPeak: json['isPeak'] as bool? ?? false,
+      timezone: json['timezone'] as String? ?? 'Asia/Kolkata',
+    );
+
+Map<String, dynamic> _$QuickSlotItemToJson(_QuickSlotItem instance) =>
+    <String, dynamic>{
+      'venueId': instance.venueId,
+      'venueSlug': instance.venueSlug,
+      'packageId': instance.packageId,
+      'packageName': instance.packageName,
+      'businessDate': instance.businessDate,
+      'startAtIso': instance.startAtIso,
+      'endAtIso': instance.endAtIso,
+      'ratePerHourPaise': instance.ratePerHourPaise,
+      'isPeak': instance.isPeak,
+      'timezone': instance.timezone,
+    };
+
 _VenueSummary _$VenueSummaryFromJson(
   Map<String, dynamic> json,
 ) => _VenueSummary(
@@ -32,6 +60,12 @@ _VenueSummary _$VenueSummaryFromJson(
   reservationFeeMode: json['reservationFeeMode'] as String? ?? 'OPTIONAL',
   approvalDeadlineMinutes:
       (json['approvalDeadlineMinutes'] as num?)?.toInt() ?? 15,
+  openCountToday: (json['openCountToday'] as num?)?.toInt() ?? 0,
+  quickSlots:
+      (json['quickSlots'] as List<dynamic>?)
+          ?.map((e) => QuickSlotItem.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
   distanceKm: (json['distanceKm'] as num?)?.toDouble(),
 );
 
@@ -53,6 +87,8 @@ Map<String, dynamic> _$VenueSummaryToJson(_VenueSummary instance) =>
       'startingPricePaise': instance.startingPricePaise,
       'reservationFeeMode': instance.reservationFeeMode,
       'approvalDeadlineMinutes': instance.approvalDeadlineMinutes,
+      'openCountToday': instance.openCountToday,
+      'quickSlots': instance.quickSlots,
       'distanceKm': instance.distanceKm,
     };
 
@@ -116,7 +152,7 @@ Map<String, dynamic> _$CancelTierToJson(_CancelTier instance) =>
 _VenuePolicies _$VenuePoliciesFromJson(Map<String, dynamic> json) =>
     _VenuePolicies(
       advanceBookingDays: (json['advanceBookingDays'] as num?)?.toInt() ?? 7,
-      slotStepMinutes: (json['slotStepMinutes'] as num?)?.toInt() ?? 30,
+      slotStepMinutes: (json['slotStepMinutes'] as num?)?.toInt() ?? 60,
       minBookingMinutes: (json['minBookingMinutes'] as num?)?.toInt() ?? 60,
       maxBookingMinutes: (json['maxBookingMinutes'] as num?)?.toInt() ?? 360,
       lateArrivalGraceMinutes:
@@ -169,6 +205,7 @@ _VenueDetailPayload _$VenueDetailPayloadFromJson(
   address: json['address'] as String? ?? '',
   city: json['city'] as String? ?? '',
   locality: json['locality'] as String? ?? '',
+  googleMapsUrl: json['googleMapsUrl'] as String?,
   lat: (json['lat'] as num?)?.toDouble(),
   lng: (json['lng'] as num?)?.toDouble(),
   timezone: json['timezone'] as String? ?? 'Asia/Kolkata',
@@ -210,6 +247,7 @@ Map<String, dynamic> _$VenueDetailPayloadToJson(_VenueDetailPayload instance) =>
       'address': instance.address,
       'city': instance.city,
       'locality': instance.locality,
+      'googleMapsUrl': instance.googleMapsUrl,
       'lat': instance.lat,
       'lng': instance.lng,
       'timezone': instance.timezone,
@@ -246,6 +284,11 @@ _PackageSlotRate _$PackageSlotRateFromJson(Map<String, dynamic> json) =>
     _PackageSlotRate(
       offsetMinutes: (json['offsetMinutes'] as num).toInt(),
       ratePerHourPaise: (json['ratePerHourPaise'] as num?)?.toInt() ?? 0,
+      effectiveRatePerHourPaise:
+          (json['effectiveRatePerHourPaise'] as num?)?.toInt() ?? 0,
+      effectiveSlotPricePaise:
+          (json['effectiveSlotPricePaise'] as num?)?.toInt() ?? 0,
+      resourceFactor: (json['resourceFactor'] as num?)?.toInt() ?? 1,
       isPeak: json['isPeak'] as bool? ?? false,
     );
 
@@ -253,6 +296,9 @@ Map<String, dynamic> _$PackageSlotRateToJson(_PackageSlotRate instance) =>
     <String, dynamic>{
       'offsetMinutes': instance.offsetMinutes,
       'ratePerHourPaise': instance.ratePerHourPaise,
+      'effectiveRatePerHourPaise': instance.effectiveRatePerHourPaise,
+      'effectiveSlotPricePaise': instance.effectiveSlotPricePaise,
+      'resourceFactor': instance.resourceFactor,
       'isPeak': instance.isPeak,
     };
 

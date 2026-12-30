@@ -116,7 +116,7 @@ Returns platform branding, legal URLs, enabled discovery filters, platform defau
 Database + Redis readiness probe.
 
 ### `GET /venues`
-Query params: `lat`, `lng`, `city`, `locality`, `q`, `sport`, `date`, `startTime`, `endTime`, `minPricePaise`, `maxPricePaise`, `minRating`, `amenities`, `openNow`, `sort` (default **`rating_desc`**), `page`, `limit`.  
+Query params: `lat`, `lng`, `city`, `locality`, `q`, `sport`, `date`, `startTime`, `endTime`, `minPricePaise`, `maxPricePaise`, `minRating`, `amenities`, `openNow`, `includeQuickSlots` (`true` adds `openCountToday` + up to 3 `quickSlots[]`), `sort` (default **`rating_desc`**), `page`, `limit`.  
 Response: paginated list of active venues with summary rating, review count, distance (if coords given), starting price, sports, amenities, thumbnail, and timezone.
 
 ### `GET /venues/:idOrSlug`

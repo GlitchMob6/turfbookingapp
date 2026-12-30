@@ -183,88 +183,92 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Digital Receipt')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    r.bookingCode,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: 10),
-                  line(
-                    'Original total',
-                    MoneyFormatter.formatPaise(r.totalPaise),
-                  ),
-                  line(
-                    'Reservation fee deducted',
-                    '− ${MoneyFormatter.formatPaise(r.reservationFeePaise)}',
-                  ),
-                  line(
-                    'Remaining due',
-                    MoneyFormatter.formatPaise(r.remainingDuePaise),
-                  ),
-                  const Divider(),
-                  line(
-                    'Actual collected (${r.collectionMethod})',
-                    MoneyFormatter.formatPaise(r.actualCollectedPaise),
-                  ),
-                  if (r.variancePaise != 0) ...[
-                    line(
-                      'Variance',
-                      MoneyFormatter.formatPaise(r.variancePaise),
+      body: RefreshIndicator(
+        onRefresh: _load,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(16),
+          children: [
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      r.bookingCode,
+                      style: Theme.of(context).textTheme.titleLarge,
                     ),
-                    if (r.varianceReason != null)
-                      Text(
-                        'Reason: ${r.varianceReason}',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: BytColors.slate600,
-                        ),
+                    const SizedBox(height: 10),
+                    line(
+                      'Original total',
+                      MoneyFormatter.formatPaise(r.totalPaise),
+                    ),
+                    line(
+                      'Reservation fee deducted',
+                      '− ${MoneyFormatter.formatPaise(r.reservationFeePaise)}',
+                    ),
+                    line(
+                      'Remaining due',
+                      MoneyFormatter.formatPaise(r.remainingDuePaise),
+                    ),
+                    const Divider(),
+                    line(
+                      'Actual collected (${r.collectionMethod})',
+                      MoneyFormatter.formatPaise(r.actualCollectedPaise),
+                    ),
+                    if (r.variancePaise != 0) ...[
+                      line(
+                        'Variance',
+                        MoneyFormatter.formatPaise(r.variancePaise),
                       ),
+                      if (r.varianceReason != null)
+                        Text(
+                          'Reason: ${r.varianceReason}',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: BytColors.slate600,
+                          ),
+                        ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 16),
-          if (r.customerAckStatus == 'PENDING') ...[
-            BytLimeButton(
-              label: 'Everything correct',
-              icon: Icons.check_rounded,
-              isLoading: _busy,
-              onPressed: _acknowledge,
-            ),
-            const SizedBox(height: 10),
-            OutlinedButton.icon(
-              onPressed: _busy ? null : _openDisputeSheet,
-              icon: const Icon(Icons.report_problem_outlined),
-              label: const Text('Report a problem'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: BytColors.disputeFg,
+            const SizedBox(height: 16),
+            if (r.customerAckStatus == 'PENDING') ...[
+              BytLimeButton(
+                label: 'Everything correct',
+                icon: Icons.check_rounded,
+                isLoading: _busy,
+                onPressed: _acknowledge,
               ),
-            ),
-          ] else
-            StatusPill(
-              label: r.customerAckStatus == 'DISPUTED'
-                  ? 'Dispute opened — under review'
-                  : 'Receipt confirmed',
-              icon: r.customerAckStatus == 'DISPUTED'
-                  ? Icons.report_problem_outlined
-                  : Icons.verified_rounded,
-              background: r.customerAckStatus == 'DISPUTED'
-                  ? BytColors.disputeBg
-                  : BytColors.successBg,
-              foreground: r.customerAckStatus == 'DISPUTED'
-                  ? BytColors.disputeFg
-                  : BytColors.successFg,
-            ),
-        ],
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                onPressed: _busy ? null : _openDisputeSheet,
+                icon: const Icon(Icons.report_problem_outlined),
+                label: const Text('Report a problem'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: BytColors.disputeFg,
+                ),
+              ),
+            ] else
+              StatusPill(
+                label: r.customerAckStatus == 'DISPUTED'
+                    ? 'Dispute opened — under review'
+                    : 'Receipt confirmed',
+                icon: r.customerAckStatus == 'DISPUTED'
+                    ? Icons.report_problem_outlined
+                    : Icons.verified_rounded,
+                background: r.customerAckStatus == 'DISPUTED'
+                    ? BytColors.disputeBg
+                    : BytColors.successBg,
+                foreground: r.customerAckStatus == 'DISPUTED'
+                    ? BytColors.disputeFg
+                    : BytColors.successFg,
+              ),
+          ],
+        ),
       ),
     );
   }

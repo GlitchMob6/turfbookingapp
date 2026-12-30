@@ -4,44 +4,44 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('formatSlotBlockLabel', () {
-    test('formats 1-hour blocks from 5–6 through 23–00 and 00–01', () {
+    test('formats 1-hour blocks as 6:00am to 7:00am style', () {
       expect(
         formatSlotBlockLabel(
           DateTime(2026, 12, 27, 5, 0),
           DateTime(2026, 12, 27, 6, 0),
         ),
-        '5–6',
+        '5:00am to 6:00am',
       );
       expect(
         formatSlotBlockLabel(
           DateTime(2026, 12, 27, 11, 0),
           DateTime(2026, 12, 27, 12, 0),
         ),
-        '11–12',
+        '11:00am to 12:00pm',
       );
       expect(
         formatSlotBlockLabel(
           DateTime(2026, 12, 27, 23, 0),
           DateTime(2026, 12, 28, 0, 0),
         ),
-        '23–00',
+        '11:00pm to 12:00am',
       );
       expect(
         formatSlotBlockLabel(
           DateTime(2026, 12, 28, 0, 0),
           DateTime(2026, 12, 28, 1, 0),
         ),
-        '00–01',
+        '12:00am to 1:00am',
       );
     });
 
-    test('falls back to clock ranges for sub-hour venues', () {
+    test('formats sub-hour venues consistently', () {
       expect(
         formatSlotBlockLabel(
           DateTime(2026, 12, 27, 14, 0),
           DateTime(2026, 12, 27, 14, 30),
         ),
-        '14:00–14:30',
+        '2:00pm to 2:30pm',
       );
     });
   });

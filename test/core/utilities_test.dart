@@ -60,7 +60,7 @@ void main() {
       final end = DateTime.utc(2026, 12, 26, 14, 0); // 19:30 IST
       expect(
         VenueTimeHelper.formatTimeRange(start, end, 'Asia/Kolkata'),
-        '06:00 PM – 07:30 PM IST',
+        '6:00pm to 7:30pm IST',
       );
       expect(
         VenueTimeHelper.formatCountdown(

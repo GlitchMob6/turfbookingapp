@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -29,6 +30,8 @@ class _StaffOpsHomeScreenState extends ConsumerState<StaffOpsHomeScreen>
   String _selectedDate = _todayIso();
   List<MarketplaceBooking> _bookings = const [];
   bool _loading = false;
+  bool _initialLoaded = false;
+  final Set<String> _knownPendingIds = <String>{};
   String? _error;
   Timer? _pollTimer;
 
@@ -87,7 +90,40 @@ class _StaffOpsHomeScreenState extends ConsumerState<StaffOpsHomeScreen>
       final list = await ref
           .read(staffRepositoryProvider)
           .fetchVenueBookings(venueId: venue.venueId, date: _selectedDate);
-      if (mounted) setState(() => _bookings = list);
+      if (!mounted) return;
+      final pendingNow = list
+          .where((b) => b.status == BookingStatus.pendingApproval)
+          .toList();
+      final fresh = _initialLoaded
+          ? pendingNow.where((b) => !_knownPendingIds.contains(b.id)).toList()
+          : const <MarketplaceBooking>[];
+      _knownPendingIds
+        ..clear()
+        ..addAll(pendingNow.map((b) => b.id));
+      _initialLoaded = true;
+      setState(() => _bookings = list);
+      if (fresh.isNotEmpty) {
+        final latest = fresh.first;
+        HapticFeedback.mediumImpact();
+        SystemSound.play(SystemSoundType.alert);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            backgroundColor: BytColors.navy900,
+            content: Text(
+              'New request: ${latest.bookingCode} (${MoneyFormatter.formatPaise(latest.totalPaise)})',
+              style: const TextStyle(color: Colors.white),
+            ),
+            action: SnackBarAction(
+              label: 'Review',
+              textColor: BytColors.lime400,
+              onPressed: () => context
+                  .push('/staff/bookings/${latest.id}', extra: latest)
+                  .then((_) => _load(silent: true)),
+            ),
+          ),
+        );
+      }
     } on ApiException catch (e) {
       if (!silent && mounted) setState(() => _error = e.message);
     } finally {
@@ -106,6 +142,9 @@ class _StaffOpsHomeScreenState extends ConsumerState<StaffOpsHomeScreen>
     final venue = _activeVenue(user);
     final perms = venue?.permissions ?? const <String>[];
     final canScan = perms.contains('checkin.qr');
+    final pendingCount = _bookings
+        .where((b) => b.status == BookingStatus.pendingApproval)
+        .length;
 
     return Scaffold(
       appBar: AppBar(
@@ -157,9 +196,24 @@ class _StaffOpsHomeScreenState extends ConsumerState<StaffOpsHomeScreen>
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        'Bookings · ${VenueTimeHelper.formatDateShort(_selectedDate)}',
-                        style: Theme.of(context).textTheme.titleMedium,
+                      Flexible(
+                        child: Wrap(
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: 8,
+                          children: [
+                            Text(
+                              'Bookings · ${VenueTimeHelper.formatDateShort(_selectedDate)}',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            if (pendingCount > 0)
+                              StatusPill(
+                                label: '$pendingCount pending',
+                                icon: Icons.notifications_active_rounded,
+                                background: BytColors.warningBg,
+                                foreground: BytColors.warningFg,
+                              ),
+                          ],
+                        ),
                       ),
                       TextButton.icon(
                         icon: const Icon(
@@ -196,16 +250,35 @@ class _StaffOpsHomeScreenState extends ConsumerState<StaffOpsHomeScreen>
                   child: _loading
                       ? const Center(child: CircularProgressIndicator())
                       : _error != null
-                      ? ErrorRetryView(message: _error!, onRetry: _load)
+                      ? RefreshIndicator(
+                          onRefresh: _load,
+                          child: ListView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            children: [
+                              const SizedBox(height: 80),
+                              ErrorRetryView(message: _error!, onRetry: _load),
+                            ],
+                          ),
+                        )
                       : _bookings.isEmpty
-                      ? const EmptyStateView(
-                          icon: Icons.event_available_rounded,
-                          title: 'No bookings for this date',
-                          subtitle: 'Pull down to refresh.',
+                      ? RefreshIndicator(
+                          onRefresh: _load,
+                          child: ListView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            children: const [
+                              SizedBox(height: 80),
+                              EmptyStateView(
+                                icon: Icons.event_available_rounded,
+                                title: 'No bookings for this date',
+                                subtitle: 'Pull down to refresh.',
+                              ),
+                            ],
+                          ),
                         )
                       : RefreshIndicator(
                           onRefresh: _load,
                           child: ListView.separated(
+                            physics: const AlwaysScrollableScrollPhysics(),
                             padding: const EdgeInsets.all(16),
                             itemCount: _bookings.length,
                             separatorBuilder: (_, _) =>
@@ -343,6 +416,52 @@ class _StaffBookingDetailScreenState
     );
   }
 
+  Future<void> _openRejectSheet(MarketplaceBooking b) async {
+    final reasonCtrl = TextEditingController();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Decline Booking Request'),
+        content: TextField(
+          controller: reasonCtrl,
+          maxLength: 300,
+          maxLines: 2,
+          decoration: const InputDecoration(
+            labelText: 'Reason (min 3 chars — 100% refund)',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: BytColors.dangerFg,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Decline'),
+          ),
+        ],
+      ),
+    );
+    final reason = reasonCtrl.text.trim();
+    reasonCtrl.dispose();
+    if (confirmed != true) return;
+    if (reason.length < 3) {
+      if (mounted) {
+        setState(() => _error = 'Please enter a reason (at least 3 chars).');
+      }
+      return;
+    }
+    await _run(
+      () => ref
+          .read(staffRepositoryProvider)
+          .rejectBooking(bookingId: b.id, reason: reason),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final b = _booking;
@@ -362,6 +481,10 @@ class _StaffBookingDetailScreenState
     final feeDeducted = b.reservationFeeStatus == 'PAID'
         ? b.reservationFeePaise
         : 0;
+    final canApprove =
+        (perms.contains('bookings.approve') ||
+            perms.contains('bookings.view')) &&
+        b.status == BookingStatus.pendingApproval;
     final canCheckIn =
         perms.contains('checkin.qr') &&
         (b.status == BookingStatus.approved ||
@@ -376,68 +499,104 @@ class _StaffBookingDetailScreenState
 
     return Scaffold(
       appBar: AppBar(title: Text(b.bookingCode)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: StatusPill(
-              label: label,
-              icon: icon,
-              background: bg,
-              foreground: fg,
+      body: RefreshIndicator(
+        onRefresh: () async {
+          try {
+            final list = await ref
+                .read(staffRepositoryProvider)
+                .fetchVenueBookings(venueId: b.venueId, date: b.businessDate);
+            final match = list.where((x) => x.id == b.id).firstOrNull;
+            if (match != null && mounted) {
+              setState(() => _booking = match);
+            }
+          } on ApiException catch (e) {
+            if (mounted) setState(() => _error = e.message);
+          }
+        },
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(16),
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: StatusPill(
+                label: label,
+                icon: icon,
+                background: bg,
+                foreground: fg,
+              ),
             ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            '${VenueTimeHelper.formatDateShort(b.businessDate)} • '
-            '${VenueTimeHelper.formatTimeRange(b.startAt, b.endAt, b.venueTimezone)}',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: 14),
-          PostpaidBreakdownCard(
-            totalPaise: b.totalPaise,
-            feePaise: feeDeducted,
-          ),
-          if (_error != null) ...[
             const SizedBox(height: 12),
             Text(
-              _error!,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+              '${VenueTimeHelper.formatDateShort(b.businessDate)} • '
+              '${VenueTimeHelper.formatTimeRange(b.startAt, b.endAt, b.venueTimezone)}',
+              style: Theme.of(context).textTheme.titleMedium,
             ),
-          ],
-          const SizedBox(height: 16),
-          if (canCheckIn)
-            BytLimeButton(
-              label: 'Check In Player',
-              icon: Icons.check_circle_outline_rounded,
-              isLoading: _busy,
-              onPressed: () =>
-                  _run(() => ref.read(staffRepositoryProvider).checkIn(b.id)),
+            const SizedBox(height: 14),
+            PostpaidBreakdownCard(
+              totalPaise: b.totalPaise,
+              feePaise: feeDeducted,
             ),
-          if (canComplete)
-            BytLimeButton(
-              label: 'Complete & Record Collection',
-              icon: Icons.payments_outlined,
-              isLoading: _busy,
-              onPressed: () => _openCompleteSheet(b),
-            ),
-          if (canNoShow) ...[
-            const SizedBox(height: 10),
-            OutlinedButton.icon(
-              onPressed: _busy
-                  ? null
-                  : () => _run(
-                      () => ref.read(staffRepositoryProvider).markNoShow(b.id),
-                    ),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: BytColors.dangerFg,
+            if (_error != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                _error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
-              icon: const Icon(Icons.person_off_rounded),
-              label: const Text('Mark No-Show'),
-            ),
+            ],
+            const SizedBox(height: 16),
+            if (canApprove) ...[
+              BytLimeButton(
+                label: 'Approve Booking',
+                icon: Icons.check_circle_outline_rounded,
+                isLoading: _busy,
+                onPressed: () => _run(
+                  () => ref.read(staffRepositoryProvider).approveBooking(b.id),
+                ),
+              ),
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                onPressed: _busy ? null : () => _openRejectSheet(b),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: BytColors.dangerFg,
+                ),
+                icon: const Icon(Icons.cancel_outlined),
+                label: const Text('Decline (100% Refund)'),
+              ),
+            ],
+            if (canCheckIn)
+              BytLimeButton(
+                label: 'Check In Player',
+                icon: Icons.check_circle_outline_rounded,
+                isLoading: _busy,
+                onPressed: () =>
+                    _run(() => ref.read(staffRepositoryProvider).checkIn(b.id)),
+              ),
+            if (canComplete)
+              BytLimeButton(
+                label: 'Complete & Record Collection',
+                icon: Icons.payments_outlined,
+                isLoading: _busy,
+                onPressed: () => _openCompleteSheet(b),
+              ),
+            if (canNoShow) ...[
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                onPressed: _busy
+                    ? null
+                    : () => _run(
+                        () =>
+                            ref.read(staffRepositoryProvider).markNoShow(b.id),
+                      ),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: BytColors.dangerFg,
+                ),
+                icon: const Icon(Icons.person_off_rounded),
+                label: const Text('Mark No-Show'),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -480,9 +639,13 @@ class _CompleteCollectionSheetState extends State<CompleteCollectionSheet> {
   }
 
   int? _parsePaise() {
-    final rupees = num.tryParse(_amountCtrl.text.trim());
-    if (rupees == null || rupees < 0) return null;
-    return (rupees * 100).round();
+    final raw = _amountCtrl.text.trim();
+    final match = RegExp(r'^(\d+)(?:\.(\d{1,2}))?$').firstMatch(raw);
+    if (match == null) return null;
+    final rupees = int.parse(match.group(1)!);
+    final frac = (match.group(2) ?? '').padRight(2, '0');
+    final paise = frac.isEmpty ? 0 : int.parse(frac);
+    return rupees * 100 + paise;
   }
 
   void _submit() {

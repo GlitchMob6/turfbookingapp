@@ -21,25 +21,17 @@ class SlotRange {
   int get hashCode => Object.hash(startIdx, endIdx);
 }
 
-/// Formats a single slot block label.
-///
-/// For exact 1-hour blocks, returns compact hour ranges such as `5–6`, `6–7`,
-/// `11–12`, `22–23`, `23–00`, `00–01`. For sub-hour or custom durations,
-/// falls back to `HH:MM–HH:MM` so configurable venues remain unambiguous.
+/// Formats a single slot block label in 12-hour format such as
+/// `6:00am to 7:00am`, `11:00am to 12:00pm`, `12:00am to 1:00am`.
 String formatSlotBlockLabel(DateTime startLocal, DateTime endLocal) {
-  final diffMin = endLocal.difference(startLocal).inMinutes;
-  if (diffMin == 60 && startLocal.minute == 0 && endLocal.minute == 0) {
-    final s = startLocal.hour == 0 ? '00' : '${startLocal.hour}';
-    final e = endLocal.hour == 0
-        ? '00'
-        : (startLocal.hour == 0 && endLocal.hour == 1)
-        ? '01'
-        : '${endLocal.hour}';
-    return '$s–$e';
+  String fmtClock12(DateTime dt) {
+    final h12 = dt.hour % 12 == 0 ? 12 : dt.hour % 12;
+    final mm = dt.minute.toString().padLeft(2, '0');
+    final suffix = dt.hour < 12 ? 'am' : 'pm';
+    return '$h12:$mm$suffix';
   }
-  String fmtClock(DateTime dt) =>
-      '${dt.hour}:${dt.minute.toString().padLeft(2, '0')}';
-  return '${fmtClock(startLocal)}–${fmtClock(endLocal)}';
+
+  return '${fmtClock12(startLocal)} to ${fmtClock12(endLocal)}';
 }
 
 /// Formats a compact step label for the `±` duration stepper (`1h`, `30m`, etc.).

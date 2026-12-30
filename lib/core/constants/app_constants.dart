@@ -20,6 +20,10 @@ class ApiPaths {
   static const marketplaceQuote = '/api/marketplace/quote';
   static const marketplaceBookings = '/api/marketplace/bookings';
   static String bookingDetail(String id) => '/api/marketplace/bookings/$id';
+  static String bookingVerifyPayment(String id) =>
+      '/api/marketplace/bookings/$id/verify-payment';
+  static String bookingMockPay(String id) =>
+      '/api/marketplace/bookings/$id/mock-pay';
   static String bookingCancel(String id) =>
       '/api/marketplace/bookings/$id/cancel';
   static String confirmAttendance(String id) =>
@@ -39,12 +43,14 @@ class ApiPaths {
   static String staffCheckIn(String id) => '/api/staff/bookings/$id/check-in';
   static String staffComplete(String id) => '/api/staff/bookings/$id/complete';
   static String staffNoShow(String id) => '/api/staff/bookings/$id/no-show';
+  static String ownerApprove(String id) => '/api/owner/bookings/$id/approve';
+  static String ownerReject(String id) => '/api/owner/bookings/$id/reject';
 }
 
 /// Centralized English UI strings ready for future ARB/l10n extraction.
 class AppStrings {
-  static const defaultBrandName = 'Bookyourplace';
-  static const defaultShortName = 'BYT';
+  static const defaultBrandName = 'BookYourPlay';
+  static const defaultShortName = 'BYP';
 
   static const approvalRequiredNotice =
       'Every booking requires manual approval from the venue owner or manager '
@@ -61,6 +67,6 @@ class AppStrings {
   static const webPortalRedirectTitle = 'Use the Web Portal';
   static const webPortalRedirectBody =
       'Owner, Manager, and Super Admin accounts are managed on the '
-      'Bookyourplace Web Portal. This Android app supports Customers and '
+      'BookYourPlay Web Portal. This Android app supports Customers and '
       'Venue Staff only.';
 }

@@ -69,8 +69,8 @@ Map<String, dynamic> _$AuthConfigToJson(_AuthConfig instance) =>
 
 _PlatformConfig _$PlatformConfigFromJson(Map<String, dynamic> json) =>
     _PlatformConfig(
-      brandName: json['brandName'] as String? ?? 'Bookyourplace',
-      shortName: json['shortName'] as String? ?? 'BYT',
+      brandName: json['brandName'] as String? ?? 'BookYourPlay',
+      shortName: json['shortName'] as String? ?? 'BYP',
       supportPhone: json['supportPhone'] as String? ?? '',
       defaultTimezone: json['defaultTimezone'] as String? ?? 'Asia/Kolkata',
       mvpSport: json['mvpSport'] as String? ?? 'cricket',

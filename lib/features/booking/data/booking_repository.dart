@@ -124,6 +124,47 @@ class BookingRepository {
     }
   }
 
+  Future<({bool paid, String outcome, MarketplaceBooking booking})>
+  verifyPayment(String bookingId) async {
+    try {
+      final res = await _dio.post<Map<String, dynamic>>(
+        ApiPaths.bookingVerifyPayment(bookingId),
+      );
+      final data = res.data!;
+      return (
+        paid: data['paid'] == true,
+        outcome: (data['outcome'] as String?) ?? '',
+        booking: MarketplaceBooking.fromJson(
+          data['booking'] as Map<String, dynamic>,
+        ),
+      );
+    } catch (e) {
+      throw mapDioError(e);
+    }
+  }
+
+  Future<({bool paid, String outcome, MarketplaceBooking booking})> mockPay({
+    required String bookingId,
+    required String outcome, // SUCCESS | FAIL | LATE_CAPTURE_AFTER_EXPIRY
+  }) async {
+    try {
+      final res = await _dio.post<Map<String, dynamic>>(
+        ApiPaths.bookingMockPay(bookingId),
+        data: {'outcome': outcome},
+      );
+      final data = res.data!;
+      return (
+        paid: data['paid'] == true,
+        outcome: (data['outcome'] as String?) ?? '',
+        booking: MarketplaceBooking.fromJson(
+          data['booking'] as Map<String, dynamic>,
+        ),
+      );
+    } catch (e) {
+      throw mapDioError(e);
+    }
+  }
+
   Future<MarketplaceBooking> confirmAttendance(String id) async {
     try {
       final res = await _dio.post<Map<String, dynamic>>(

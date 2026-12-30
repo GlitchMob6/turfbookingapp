@@ -1361,7 +1361,7 @@ return $default(_that.brandName,_that.shortName,_that.supportPhone,_that.default
 @JsonSerializable()
 
 class _PlatformConfig implements PlatformConfig {
-  const _PlatformConfig({this.brandName = 'Bookyourplace', this.shortName = 'BYT', this.supportPhone = '', this.defaultTimezone = 'Asia/Kolkata', this.mvpSport = 'cricket', this.legal = const LegalLinks(), this.discovery = const DiscoveryConfig(), this.payments = const PaymentConfig(), this.auth = const AuthConfig(), this.minSupportedAndroidVersion = '1.0.0'});
+  const _PlatformConfig({this.brandName = 'BookYourPlay', this.shortName = 'BYP', this.supportPhone = '', this.defaultTimezone = 'Asia/Kolkata', this.mvpSport = 'cricket', this.legal = const LegalLinks(), this.discovery = const DiscoveryConfig(), this.payments = const PaymentConfig(), this.auth = const AuthConfig(), this.minSupportedAndroidVersion = '1.0.0'});
   factory _PlatformConfig.fromJson(Map<String, dynamic> json) => _$PlatformConfigFromJson(json);
 
 @override@JsonKey() final  String brandName;

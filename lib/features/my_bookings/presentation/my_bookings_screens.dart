@@ -117,10 +117,12 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
     _future = ref.read(bookingRepositoryProvider).fetchMyBookings();
   }
 
-  void _reload() {
+  Future<void> _reload() async {
+    final next = ref.read(bookingRepositoryProvider).fetchMyBookings();
     setState(() {
-      _future = ref.read(bookingRepositoryProvider).fetchMyBookings();
+      _future = next;
     });
+    await next;
   }
 
   @override
@@ -134,20 +136,39 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
             return const Center(child: CircularProgressIndicator());
           }
           if (snap.hasError) {
-            return ErrorRetryView(
-              message: snap.error.toString(),
-              onRetry: _reload,
+            return RefreshIndicator(
+              onRefresh: _reload,
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                children: [
+                  const SizedBox(height: 80),
+                  ErrorRetryView(
+                    message: snap.error.toString(),
+                    onRetry: _reload,
+                  ),
+                ],
+              ),
             );
           }
           final payload = snap.data!;
           if (payload.items.isEmpty) {
-            return EmptyStateView(
-              icon: Icons.sports_cricket_outlined,
-              title: 'No bookings yet',
-              subtitle: 'Discover nearby venues and request your first match.',
-              action: BytLimeButton(
-                label: 'Browse Venues',
-                onPressed: () => context.go('/'),
+            return RefreshIndicator(
+              onRefresh: _reload,
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                children: [
+                  const SizedBox(height: 80),
+                  EmptyStateView(
+                    icon: Icons.sports_cricket_outlined,
+                    title: 'No bookings yet',
+                    subtitle:
+                        'Discover nearby venues and request your first match.',
+                    action: BytLimeButton(
+                      label: 'Browse Venues',
+                      onPressed: () => context.go('/'),
+                    ),
+                  ),
+                ],
               ),
             );
           }
@@ -159,8 +180,9 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
                 ),
               Expanded(
                 child: RefreshIndicator(
-                  onRefresh: () async => _reload(),
+                  onRefresh: _reload,
                   child: ListView.separated(
+                    physics: const AlwaysScrollableScrollPhysics(),
                     padding: const EdgeInsets.all(16),
                     itemCount: payload.items.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 12),
@@ -169,14 +191,21 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
                       final (label, icon, bg, fg) = statusMeta(b.status);
                       return Card(
                         child: ListTile(
-                          onTap: () => context.push('/bookings/${b.id}'),
+                          onTap: () => context.push(
+                            b.status == BookingStatus.pendingPayment
+                                ? '/bookings/${b.id}/checkout'
+                                : '/bookings/${b.id}',
+                          ),
                           title: Text(
-                            b.bookingCode,
+                            b.venueName.isNotEmpty
+                                ? '${b.venueName} · ${b.bookingCode}'
+                                : b.bookingCode,
                             style: const TextStyle(fontWeight: FontWeight.w700),
                           ),
                           subtitle: Text(
                             '${VenueTimeHelper.formatDateShort(b.businessDate)} • '
-                            '${VenueTimeHelper.formatTimeRange(b.startAt, b.endAt, b.venueTimezone)}',
+                            '${VenueTimeHelper.formatTimeRange(b.startAt, b.endAt, b.venueTimezone)}'
+                            '${b.status == BookingStatus.pendingPayment ? '\nTap to complete payment' : ''}',
                           ),
                           trailing: StatusPill(
                             label: label,
@@ -321,6 +350,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
       body: RefreshIndicator(
         onRefresh: _load,
         child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(16),
           children: [
             Align(
@@ -333,11 +363,23 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
               ),
             ),
             const SizedBox(height: 12),
+            if (b.venueName.isNotEmpty) ...[
+              Text(b.venueName, style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 4),
+            ],
             Text(
               '${VenueTimeHelper.formatDateShort(b.businessDate)} • '
               '${VenueTimeHelper.formatTimeRange(b.startAt, b.endAt, b.venueTimezone)}',
               style: Theme.of(context).textTheme.titleMedium,
             ),
+            if (b.status == BookingStatus.pendingPayment) ...[
+              const SizedBox(height: 12),
+              BytLimeButton(
+                label:
+                    'Complete Payment (${MoneyFormatter.formatPaise(b.reservationFeePaise)})',
+                onPressed: () => context.push('/bookings/${b.id}/checkout'),
+              ),
+            ],
             if (b.status == BookingStatus.pendingApproval &&
                 remainingApproval != null) ...[
               const SizedBox(height: 12),
@@ -386,7 +428,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                       const SizedBox(height: 8),
                       OutlinedButton.icon(
                         onPressed: () => Share.share(
-                          'Bookyourplace Booking Pass\n'
+                          'BookYourPlay Booking Pass\n'
                           'Code: ${b.bookingCode}\n'
                           'When: ${VenueTimeHelper.formatDateShort(b.businessDate)} '
                           '${VenueTimeHelper.formatTimeRange(b.startAt, b.endAt, b.venueTimezone)}',

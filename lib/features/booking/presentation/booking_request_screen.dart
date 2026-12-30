@@ -5,15 +5,15 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../../../core/errors/api_exception.dart';
-import '../../../core/network/dio_client.dart';
 import '../../../core/theme/byt_theme.dart';
+import '../../../core/time/venue_time_helper.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/byt_widgets.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../auth/domain/auth_models.dart';
-import '../../config/data/config_repository.dart';
 import '../data/booking_repository.dart';
 import '../domain/booking_models.dart';
+import 'checkout_screen.dart';
 
 class BookingRequestScreen extends ConsumerStatefulWidget {
   const BookingRequestScreen({
@@ -122,20 +122,13 @@ class _BookingRequestScreenState extends ConsumerState<BookingRequestScreen> {
           );
       if (!mounted) return;
 
-      final env = ref.read(envConfigProvider);
-      final cfg = ref.read(platformConfigProvider).valueOrNull;
-      if (res.payment != null &&
-          env.isDev &&
-          (cfg?.payments.cashfreeMockMode ?? false)) {
-        // Explicit dev-only notice; real Cashfree Flutter SDK wiring runs once
-        // merchant/settlement verification clears.
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Dev mock payment session created. Awaiting webhook verification before approval queue.',
-            ),
-          ),
+      if (res.payment != null ||
+          res.booking.status == BookingStatus.pendingPayment) {
+        context.go(
+          '/bookings/${res.booking.id}/checkout',
+          extra: CheckoutScreenArgs(booking: res.booking, payment: res.payment),
         );
+        return;
       }
 
       context.go('/bookings/${res.booking.id}');
@@ -169,73 +162,162 @@ class _BookingRequestScreenState extends ConsumerState<BookingRequestScreen> {
               message: _error ?? 'Could not compute quote.',
               onRetry: _fetchQuote,
             )
-          : ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                PostpaidBreakdownCard(
-                  totalPaise: _quote!.totalPaise,
-                  feePaise: _payFee ? _quote!.suggestedReservationFeePaise : 0,
-                ),
-                const SizedBox(height: 12),
-                if (_quote!.reservationFeeMode == 'OPTIONAL' &&
-                    _quote!.suggestedReservationFeePaise > 0)
+          : RefreshIndicator(
+              onRefresh: _fetchQuote,
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.all(16),
+                children: [
                   Card(
-                    child: SwitchListTile(
-                      value: _payFee,
-                      onChanged: (v) => setState(() => _payFee = v),
-                      title: Text(
-                        'Pay ${MoneyFormatter.formatPaise(_quote!.suggestedReservationFeePaise)} reservation fee now',
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            VenueTimeHelper.formatDateShort(
+                              widget.businessDate,
+                            ),
+                            style: theme.textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '${VenueTimeHelper.formatTimeRange(DateTime.parse(widget.startAtIso), DateTime.parse(widget.endAtIso), 'Asia/Kolkata')} · '
+                            '${(_quote!.durationMinutes / 60).toStringAsFixed(_quote!.durationMinutes % 60 == 0 ? 0 : 1)} hr',
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: BytColors.slate600,
+                            ),
+                          ),
+                          if (_quote!.breakdown.isNotEmpty) ...[
+                            const Divider(height: 16),
+                            for (final line in _quote!.breakdown)
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 2,
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      '${line.label} (${MoneyFormatter.formatPaise(line.ratePerHourPaise)}/hr base)',
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        color: BytColors.slate600,
+                                      ),
+                                    ),
+                                    Text(
+                                      MoneyFormatter.formatPaise(
+                                        line.amountPaise,
+                                      ),
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        fontFeatures: [
+                                          FontFeature.tabularFigures(),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
+                          if (_quote!.discountPaise > 0) ...[
+                            const SizedBox(height: 4),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Text(
+                                  'Bundle discount',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: BytColors.lime800,
+                                  ),
+                                ),
+                                Text(
+                                  '− ${MoneyFormatter.formatPaise(_quote!.discountPaise)}',
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    color: BytColors.lime800,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ],
                       ),
-                      subtitle: const Text(AppStrings.postpaidNote),
                     ),
                   ),
-                if (_quote!.reservationFeeMode == 'MANDATORY')
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 8),
-                    child: Text(
-                      'This venue requires the reservation fee above when submitting a request.',
-                      style: TextStyle(fontSize: 13),
-                    ),
+                  const SizedBox(height: 12),
+                  PostpaidBreakdownCard(
+                    totalPaise: _quote!.totalPaise,
+                    feePaise: _payFee
+                        ? _quote!.suggestedReservationFeePaise
+                        : 0,
                   ),
-                const SizedBox(height: 12),
-                const Card(
-                  color: BytColors.pendingBg,
-                  child: Padding(
-                    padding: EdgeInsets.all(14),
-                    child: Text(
-                      AppStrings.approvalRequiredNotice,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: BytColors.pendingFg,
+                  const SizedBox(height: 12),
+                  if (_quote!.reservationFeeMode == 'OPTIONAL' &&
+                      _quote!.suggestedReservationFeePaise > 0)
+                    Card(
+                      child: SwitchListTile(
+                        value: _payFee,
+                        onChanged: (v) => setState(() => _payFee = v),
+                        title: Text(
+                          'Pay ${MoneyFormatter.formatPaise(_quote!.suggestedReservationFeePaise)} reservation fee now',
+                        ),
+                        subtitle: const Text(AppStrings.postpaidNote),
+                      ),
+                    ),
+                  if (_quote!.reservationFeeMode == 'MANDATORY')
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        'This venue requires the reservation fee above when submitting a request.',
+                        style: TextStyle(fontSize: 13),
+                      ),
+                    ),
+                  const SizedBox(height: 12),
+                  const Card(
+                    color: BytColors.pendingBg,
+                    child: Padding(
+                      padding: EdgeInsets.all(14),
+                      child: Text(
+                        AppStrings.approvalRequiredNotice,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: BytColors.pendingFg,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 14),
-                TextField(
-                  controller: _notesCtrl,
-                  maxLength: 240,
-                  maxLines: 2,
-                  decoration: const InputDecoration(
-                    labelText: 'Notes for venue (optional)',
+                  const SizedBox(height: 14),
+                  TextField(
+                    controller: _notesCtrl,
+                    maxLength: 240,
+                    maxLines: 2,
+                    decoration: const InputDecoration(
+                      labelText: 'Notes for venue (optional)',
+                    ),
                   ),
-                ),
-                if (_error != null) ...[
-                  const SizedBox(height: 10),
-                  Text(
-                    _error!,
-                    style: TextStyle(color: theme.colorScheme.error),
+                  if (_error != null) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      _error!,
+                      style: TextStyle(color: theme.colorScheme.error),
+                    ),
+                  ],
+                  const SizedBox(height: 18),
+                  BytLimeButton(
+                    label: _payFee
+                        ? 'Continue to Checkout'
+                        : 'Submit Booking Request',
+                    isLoading: _submitting,
+                    onPressed: _submit,
                   ),
                 ],
-                const SizedBox(height: 18),
-                BytLimeButton(
-                  label: _payFee
-                      ? 'Submit Request & Pay Fee'
-                      : 'Submit Booking Request',
-                  isLoading: _submitting,
-                  onPressed: _submit,
-                ),
-              ],
+              ),
             ),
     );
   }

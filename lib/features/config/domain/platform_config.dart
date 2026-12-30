@@ -61,8 +61,8 @@ abstract class AuthConfig with _$AuthConfig {
 @freezed
 abstract class PlatformConfig with _$PlatformConfig {
   const factory PlatformConfig({
-    @Default('Bookyourplace') String brandName,
-    @Default('BYT') String shortName,
+    @Default('BookYourPlay') String brandName,
+    @Default('BYP') String shortName,
     @Default('') String supportPhone,
     @Default('Asia/Kolkata') String defaultTimezone,
     @Default('cricket') String mvpSport,

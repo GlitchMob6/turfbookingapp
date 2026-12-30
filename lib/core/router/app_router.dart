@@ -7,6 +7,7 @@ import '../../features/auth/domain/auth_models.dart';
 import '../../features/auth/presentation/auth_screens.dart';
 import '../../features/booking/domain/booking_models.dart';
 import '../../features/booking/presentation/booking_request_screen.dart';
+import '../../features/booking/presentation/checkout_screen.dart';
 import '../../features/discovery/presentation/discovery_screen.dart';
 import '../../features/my_bookings/presentation/my_bookings_screens.dart';
 import '../../features/profile/presentation/profile_screen.dart';
@@ -68,8 +69,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/', builder: (_, _) => const DiscoveryScreen()),
       GoRoute(
         path: '/venues/:idOrSlug',
-        builder: (_, state) =>
-            VenueDetailScreen(idOrSlug: state.pathParameters['idOrSlug']!),
+        builder: (_, state) => VenueDetailScreen(
+          idOrSlug: state.pathParameters['idOrSlug']!,
+          initialDate: state.uri.queryParameters['date'],
+          initialPkgId: state.uri.queryParameters['pkg'],
+          initialSlotIso: state.uri.queryParameters['slot'],
+        ),
       ),
       GoRoute(
         path: '/venues/:idOrSlug/request',
@@ -86,6 +91,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/bookings/:id',
         builder: (_, state) =>
             BookingDetailScreen(bookingId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/bookings/:id/checkout',
+        builder: (_, state) {
+          final args = state.extra is CheckoutScreenArgs
+              ? state.extra as CheckoutScreenArgs
+              : null;
+          return CheckoutScreen(
+            bookingId: state.pathParameters['id']!,
+            initialBooking: args?.booking,
+            initialPayment: args?.payment,
+          );
+        },
       ),
       GoRoute(
         path: '/bookings/:id/receipt',

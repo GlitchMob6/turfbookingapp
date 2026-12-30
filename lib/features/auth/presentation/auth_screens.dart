@@ -9,6 +9,7 @@ import '../../../core/errors/api_exception.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/theme/byt_theme.dart';
 import '../../../core/utils/formatters.dart';
+import '../../../core/widgets/byp_logo.dart';
 import '../../../core/widgets/byt_widgets.dart';
 import '../../config/data/config_repository.dart';
 import '../data/auth_repository.dart';
@@ -63,8 +64,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: BypLogoBadge(width: 68, height: 40, borderRadius: 10),
+            ),
+            const SizedBox(height: 16),
             Text(
-              'Welcome to Bookyourplace',
+              'Welcome to BookYourPlay',
               style: theme.textTheme.displayLarge,
             ),
             const SizedBox(height: 8),

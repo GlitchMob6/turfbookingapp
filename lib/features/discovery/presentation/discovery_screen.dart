@@ -4,11 +4,19 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/network/dio_client.dart';
 import '../../../core/theme/byt_theme.dart';
+import '../../../core/time/venue_time_helper.dart';
 import '../../../core/utils/formatters.dart';
+import '../../../core/widgets/byp_logo.dart';
 import '../../../core/widgets/byt_widgets.dart';
 import '../../config/data/config_repository.dart';
 import '../data/discovery_repository.dart';
 import '../domain/venue_models.dart';
+
+const _feeCopy = <String, String>{
+  'NONE': 'Pay at ground',
+  'OPTIONAL': 'Optional advance',
+  'MANDATORY': 'Small advance',
+};
 
 class DiscoveryScreen extends ConsumerStatefulWidget {
   const DiscoveryScreen({super.key});
@@ -28,9 +36,14 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
     super.dispose();
   }
 
-  void _applyFilter({String? query, String? city, String? amenity}) {
+  void _applyFilter({
+    String? query,
+    String? city,
+    String? amenity,
+    String? sort,
+  }) {
     final current = ref.read(discoveryFilterProvider);
-    var nextAmenities = [...current.amenities];
+    final nextAmenities = [...current.amenities];
     if (amenity != null) {
       if (nextAmenities.contains(amenity)) {
         nextAmenities.remove(amenity);
@@ -42,6 +55,7 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
       query: query,
       city: city,
       amenities: nextAmenities,
+      sort: sort,
     );
   }
 
@@ -59,25 +73,11 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
       appBar: AppBar(
         title: Row(
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: BytColors.navy900,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                config?.shortName ?? 'BYT',
-                style: const TextStyle(
-                  color: BytColors.lime400,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 13,
-                ),
-              ),
-            ),
+            const BypLogoBadge(),
             const SizedBox(width: 8),
             Flexible(
               child: Text(
-                config?.brandName ?? 'Bookyourplace',
+                config?.brandName ?? 'BookYourPlay',
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -107,9 +107,10 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
                   flex: 3,
                   child: TextField(
                     controller: _searchCtrl,
+                    onChanged: (_) => setState(() {}),
                     onSubmitted: (v) => _applyFilter(query: v),
                     decoration: InputDecoration(
-                      hintText: 'Search venues or locality',
+                      hintText: 'Search turfs or area',
                       prefixIcon: const Icon(Icons.search_rounded),
                       isDense: true,
                       suffixIcon: _searchCtrl.text.isNotEmpty
@@ -146,16 +147,23 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               children: [
-                const Padding(
-                  padding: EdgeInsets.only(right: 8),
-                  child: StatusPill(
-                    label: 'Highest Rated',
-                    icon: Icons.star_rounded,
-                    background: BytColors.limeTint,
-                    foreground: BytColors.lime800,
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: const Text('Top rated'),
+                    selected: filter.sort == 'rating_desc',
+                    onSelected: (_) => _applyFilter(sort: 'rating_desc'),
                   ),
                 ),
-                if (enabledFilters.contains('amenities')) ...[
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: const Text('Price: Low to high'),
+                    selected: filter.sort == 'price_asc',
+                    onSelected: (_) => _applyFilter(sort: 'price_asc'),
+                  ),
+                ),
+                if (enabledFilters.contains('amenities'))
                   for (final am in const ['Floodlights', 'Parking'])
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
@@ -165,12 +173,6 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
                         onSelected: (_) => _applyFilter(amenity: am),
                       ),
                     ),
-                ],
-                if (enabledFilters.contains('sports'))
-                  const Padding(
-                    padding: EdgeInsets.only(right: 8),
-                    child: Chip(label: Text('Cricket')),
-                  ),
               ],
             ),
           ),
@@ -178,33 +180,67 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
           Expanded(
             child: venuesAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (err, _) => ErrorRetryView(
-                message: err.toString(),
-                onRetry: () => ref.invalidate(venuesListProvider),
+              error: (err, _) => RefreshIndicator(
+                onRefresh: () async {
+                  ref.invalidate(venuesListProvider);
+                  try {
+                    await ref.read(venuesListProvider.future);
+                  } catch (_) {}
+                },
+                child: ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  children: [
+                    const SizedBox(height: 80),
+                    ErrorRetryView(
+                      message: err.toString(),
+                      onRetry: () => ref.invalidate(venuesListProvider),
+                    ),
+                  ],
+                ),
               ),
               data: (venues) {
                 if (venues.isEmpty) {
-                  return EmptyStateView(
-                    icon: Icons.sports_cricket_rounded,
-                    title: 'No venues found',
-                    subtitle: 'Try clearing your search or entering another city/locality.',
-                    action: OutlinedButton(
-                      onPressed: () {
-                        _searchCtrl.clear();
-                        _cityCtrl.clear();
-                        ref.read(discoveryFilterProvider.notifier).state =
-                            const DiscoveryFilter();
-                      },
-                      child: const Text('Reset Filters'),
+                  return RefreshIndicator(
+                    onRefresh: () async {
+                      ref.invalidate(venuesListProvider);
+                      try {
+                        await ref.read(venuesListProvider.future);
+                      } catch (_) {}
+                    },
+                    child: ListView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      children: [
+                        const SizedBox(height: 80),
+                        EmptyStateView(
+                          icon: Icons.sports_cricket_rounded,
+                          title: 'No grounds match your search',
+                          subtitle: 'Try another area or clear your filters to see open slots.',
+                          action: OutlinedButton(
+                            onPressed: () {
+                              _searchCtrl.clear();
+                              _cityCtrl.clear();
+                              ref.read(discoveryFilterProvider.notifier).state =
+                                  const DiscoveryFilter();
+                            },
+                            child: const Text('Reset Filters'),
+                          ),
+                        ),
+                      ],
                     ),
                   );
                 }
                 return RefreshIndicator(
-                  onRefresh: () async => ref.invalidate(venuesListProvider),
+                  onRefresh: () async {
+                    ref.invalidate(venuesListProvider);
+                    try {
+                      await ref.read(venuesListProvider.future);
+                    } catch (_) {}
+                  },
                   child: ListView.separated(
+                    physics: const AlwaysScrollableScrollPhysics(),
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
                     itemCount: venues.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 12),
+                    separatorBuilder: (_, _) => const SizedBox(height: 14),
                     itemBuilder: (context, idx) =>
                         _VenueCard(venue: venues[idx]),
                   ),
@@ -222,105 +258,243 @@ class _VenueCard extends StatelessWidget {
   const _VenueCard({required this.venue});
   final VenueSummary venue;
 
+  String _formatQuickSlot(QuickSlotItem slot) {
+    final s = VenueTimeHelper.toDisplayLocal(
+      DateTime.parse(slot.startAtIso),
+      slot.timezone,
+    );
+    final e = VenueTimeHelper.toDisplayLocal(
+      DateTime.parse(slot.endAtIso),
+      slot.timezone,
+    );
+    return '${VenueTimeHelper.formatClock12(s)} to ${VenueTimeHelper.formatClock12(e)}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final cover = venue.photos.isNotEmpty ? venue.photos.first : null;
+    final splitPerPlayer = venue.startingPricePaise != null
+        ? venue.startingPricePaise! ~/ 1200
+        : null;
+
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => context.push('/venues/${venue.slug}'),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AspectRatio(
+              aspectRatio: 16 / 9,
+              child: Stack(
+                fit: StackFit.expand,
                 children: [
-                  Expanded(
-                    child: Text(venue.name, style: theme.textTheme.titleLarge),
-                  ),
-                  StatusPill(
-                    label:
-                        '${venue.ratingAvg.toStringAsFixed(1)} (${venue.ratingCount})',
-                    icon: Icons.star_rounded,
-                    background: BytColors.limeTint,
-                    foreground: BytColors.lime800,
-                  ),
+                  if (cover != null && cover.startsWith('https://'))
+                    Image.network(
+                      cover,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => Container(
+                        color: BytColors.navy900,
+                        child: const Icon(
+                          Icons.sports_cricket_rounded,
+                          color: BytColors.lime400,
+                          size: 42,
+                        ),
+                      ),
+                    )
+                  else
+                    Container(
+                      color: BytColors.navy900,
+                      child: const Icon(
+                        Icons.sports_cricket_rounded,
+                        color: BytColors.lime400,
+                        size: 42,
+                      ),
+                    ),
+                  if (venue.openCountToday > 0)
+                    Positioned(
+                      left: 12,
+                      bottom: 12,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: BytColors.navy900.withValues(alpha: 0.9),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 6,
+                              height: 6,
+                              decoration: const BoxDecoration(
+                                color: BytColors.lime400,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              '${venue.openCountToday} open today',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                 ],
               ),
-              const SizedBox(height: 6),
-              Row(
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
-                    Icons.location_on_outlined,
-                    size: 16,
-                    color: BytColors.slate600,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          venue.name,
+                          style: theme.textTheme.titleLarge,
+                        ),
+                      ),
+                      venue.ratingCount > 0
+                          ? StatusPill(
+                              label:
+                                  '${venue.ratingAvg.toStringAsFixed(1)} (${venue.ratingCount})',
+                              icon: Icons.star_rounded,
+                              background: BytColors.limeTint,
+                              foreground: BytColors.lime800,
+                            )
+                          : const StatusPill(
+                              label: 'New',
+                              icon: Icons.fiber_new_rounded,
+                              background: BytColors.slate200,
+                              foreground: BytColors.slate600,
+                            ),
+                    ],
                   ),
-                  const SizedBox(width: 4),
-                  Expanded(
-                    child: Text(
-                      [
-                        venue.locality,
-                        venue.city,
-                      ].where((s) => s.isNotEmpty).join(', '),
-                      style: theme.textTheme.bodyMedium?.copyWith(
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.location_on_outlined,
+                        size: 15,
+                        color: BytColors.slate600,
+                      ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          [
+                            venue.locality,
+                            venue.city,
+                          ].where((s) => s.isNotEmpty).join(', '),
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: BytColors.slate600,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (venue.description.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      venue.description,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
                         color: BytColors.slate600,
                       ),
                     ),
-                  ),
-                ],
-              ),
-              if (venue.amenities.isNotEmpty) ...[
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: venue.amenities
-                      .take(4)
-                      .map(
-                        (a) => Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 3,
-                          ),
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.outline.withValues(
-                              alpha: 0.35,
+                  ],
+                  if (venue.quickSlots.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Next open slots',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: BytColors.slate600,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: venue.quickSlots.map((slot) {
+                        final uri = Uri(
+                          path: '/venues/${venue.slug}',
+                          queryParameters: {
+                            'date': slot.businessDate,
+                            'pkg': slot.packageId,
+                            'slot': slot.startAtIso,
+                          },
+                        );
+                        return ActionChip(
+                          label: Text(
+                            _formatQuickSlot(slot),
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
                             ),
-                            borderRadius: BorderRadius.circular(8),
                           ),
-                          child: Text(a, style: const TextStyle(fontSize: 11)),
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () => context.push(uri.toString()),
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                  const Divider(height: 22),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            venue.startingPricePaise != null
+                                ? '${MoneyFormatter.formatPaise(venue.startingPricePaise!)}/hr'
+                                : 'See rates',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 16,
+                              fontFeatures: [FontFeature.tabularFigures()],
+                            ),
+                          ),
+                          Text(
+                            splitPerPlayer != null
+                                ? '~₹$splitPerPlayer/player · ${_feeCopy[venue.reservationFeeMode] ?? 'Pay at ground'}'
+                                : (_feeCopy[venue.reservationFeeMode] ??
+                                      'Pay at ground'),
+                            style: const TextStyle(
+                              fontSize: 11,
+                              color: BytColors.slate600,
+                            ),
+                          ),
+                        ],
+                      ),
+                      FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: BytColors.navy900,
+                          foregroundColor: Colors.white,
+                          minimumSize: const Size(84, 40),
                         ),
-                      )
-                      .toList(),
-                ),
-              ],
-              const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    venue.startingPricePaise != null
-                        ? 'From ${MoneyFormatter.formatPaise(venue.startingPricePaise!)}/hr'
-                        : 'View packages',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 15,
-                      fontFeatures: [FontFeature.tabularFigures()],
-                    ),
-                  ),
-                  Text(
-                    'Requires approval (~${venue.approvalDeadlineMinutes}m)',
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: BytColors.lime700,
-                    ),
+                        onPressed: () => context.push('/venues/${venue.slug}'),
+                        child: const Text('Book'),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

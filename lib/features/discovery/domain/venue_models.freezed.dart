@@ -14,9 +14,306 @@ part of 'venue_models.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
+mixin _$QuickSlotItem {
+
+ String get venueId; String get venueSlug; String get packageId; String get packageName; String get businessDate; String get startAtIso; String get endAtIso; int get ratePerHourPaise; bool get isPeak; String get timezone;
+/// Create a copy of QuickSlotItem
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$QuickSlotItemCopyWith<QuickSlotItem> get copyWith => _$QuickSlotItemCopyWithImpl<QuickSlotItem>(this as QuickSlotItem, _$identity);
+
+  /// Serializes this QuickSlotItem to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as QuickSlotItem;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuickSlotItem&&(identical(other.venueId, _this.venueId) || other.venueId == _this.venueId)&&(identical(other.venueSlug, _this.venueSlug) || other.venueSlug == _this.venueSlug)&&(identical(other.packageId, _this.packageId) || other.packageId == _this.packageId)&&(identical(other.packageName, _this.packageName) || other.packageName == _this.packageName)&&(identical(other.businessDate, _this.businessDate) || other.businessDate == _this.businessDate)&&(identical(other.startAtIso, _this.startAtIso) || other.startAtIso == _this.startAtIso)&&(identical(other.endAtIso, _this.endAtIso) || other.endAtIso == _this.endAtIso)&&(identical(other.ratePerHourPaise, _this.ratePerHourPaise) || other.ratePerHourPaise == _this.ratePerHourPaise)&&(identical(other.isPeak, _this.isPeak) || other.isPeak == _this.isPeak)&&(identical(other.timezone, _this.timezone) || other.timezone == _this.timezone));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as QuickSlotItem;
+  return Object.hash(runtimeType,_this.venueId,_this.venueSlug,_this.packageId,_this.packageName,_this.businessDate,_this.startAtIso,_this.endAtIso,_this.ratePerHourPaise,_this.isPeak,_this.timezone);
+}
+
+@override
+String toString() {
+  final _this = this as QuickSlotItem;
+  return 'QuickSlotItem(venueId: ${_this.venueId}, venueSlug: ${_this.venueSlug}, packageId: ${_this.packageId}, packageName: ${_this.packageName}, businessDate: ${_this.businessDate}, startAtIso: ${_this.startAtIso}, endAtIso: ${_this.endAtIso}, ratePerHourPaise: ${_this.ratePerHourPaise}, isPeak: ${_this.isPeak}, timezone: ${_this.timezone})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $QuickSlotItemCopyWith<$Res>  {
+  factory $QuickSlotItemCopyWith(QuickSlotItem value, $Res Function(QuickSlotItem) _then) = _$QuickSlotItemCopyWithImpl;
+@useResult
+$Res call({
+ String venueId, String venueSlug, String packageId, String packageName, String businessDate, String startAtIso, String endAtIso, int ratePerHourPaise, bool isPeak, String timezone
+});
+
+
+
+
+}
+/// @nodoc
+class _$QuickSlotItemCopyWithImpl<$Res>
+    implements $QuickSlotItemCopyWith<$Res> {
+  _$QuickSlotItemCopyWithImpl(this._self, this._then);
+
+  final QuickSlotItem _self;
+  final $Res Function(QuickSlotItem) _then;
+
+/// Create a copy of QuickSlotItem
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? venueId = null,Object? venueSlug = null,Object? packageId = null,Object? packageName = null,Object? businessDate = null,Object? startAtIso = null,Object? endAtIso = null,Object? ratePerHourPaise = null,Object? isPeak = null,Object? timezone = null,}) {
+  return _then(QuickSlotItem(
+venueId: null == venueId ? _self.venueId : venueId // ignore: cast_nullable_to_non_nullable
+as String,venueSlug: null == venueSlug ? _self.venueSlug : venueSlug // ignore: cast_nullable_to_non_nullable
+as String,packageId: null == packageId ? _self.packageId : packageId // ignore: cast_nullable_to_non_nullable
+as String,packageName: null == packageName ? _self.packageName : packageName // ignore: cast_nullable_to_non_nullable
+as String,businessDate: null == businessDate ? _self.businessDate : businessDate // ignore: cast_nullable_to_non_nullable
+as String,startAtIso: null == startAtIso ? _self.startAtIso : startAtIso // ignore: cast_nullable_to_non_nullable
+as String,endAtIso: null == endAtIso ? _self.endAtIso : endAtIso // ignore: cast_nullable_to_non_nullable
+as String,ratePerHourPaise: null == ratePerHourPaise ? _self.ratePerHourPaise : ratePerHourPaise // ignore: cast_nullable_to_non_nullable
+as int,isPeak: null == isPeak ? _self.isPeak : isPeak // ignore: cast_nullable_to_non_nullable
+as bool,timezone: null == timezone ? _self.timezone : timezone // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [QuickSlotItem].
+extension QuickSlotItemPatterns on QuickSlotItem {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _QuickSlotItem value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _QuickSlotItem() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _QuickSlotItem value)  $default,){
+final _that = this;
+switch (_that) {
+case _QuickSlotItem():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _QuickSlotItem value)?  $default,){
+final _that = this;
+switch (_that) {
+case _QuickSlotItem() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String venueId,  String venueSlug,  String packageId,  String packageName,  String businessDate,  String startAtIso,  String endAtIso,  int ratePerHourPaise,  bool isPeak,  String timezone)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _QuickSlotItem() when $default != null:
+return $default(_that.venueId,_that.venueSlug,_that.packageId,_that.packageName,_that.businessDate,_that.startAtIso,_that.endAtIso,_that.ratePerHourPaise,_that.isPeak,_that.timezone);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String venueId,  String venueSlug,  String packageId,  String packageName,  String businessDate,  String startAtIso,  String endAtIso,  int ratePerHourPaise,  bool isPeak,  String timezone)  $default,) {final _that = this;
+switch (_that) {
+case _QuickSlotItem():
+return $default(_that.venueId,_that.venueSlug,_that.packageId,_that.packageName,_that.businessDate,_that.startAtIso,_that.endAtIso,_that.ratePerHourPaise,_that.isPeak,_that.timezone);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String venueId,  String venueSlug,  String packageId,  String packageName,  String businessDate,  String startAtIso,  String endAtIso,  int ratePerHourPaise,  bool isPeak,  String timezone)?  $default,) {final _that = this;
+switch (_that) {
+case _QuickSlotItem() when $default != null:
+return $default(_that.venueId,_that.venueSlug,_that.packageId,_that.packageName,_that.businessDate,_that.startAtIso,_that.endAtIso,_that.ratePerHourPaise,_that.isPeak,_that.timezone);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _QuickSlotItem implements QuickSlotItem {
+  const _QuickSlotItem({required this.venueId, required this.venueSlug, required this.packageId, this.packageName = '', required this.businessDate, required this.startAtIso, required this.endAtIso, this.ratePerHourPaise = 0, this.isPeak = false, this.timezone = 'Asia/Kolkata'});
+  factory _QuickSlotItem.fromJson(Map<String, dynamic> json) => _$QuickSlotItemFromJson(json);
+
+@override final  String venueId;
+@override final  String venueSlug;
+@override final  String packageId;
+@override@JsonKey() final  String packageName;
+@override final  String businessDate;
+@override final  String startAtIso;
+@override final  String endAtIso;
+@override@JsonKey() final  int ratePerHourPaise;
+@override@JsonKey() final  bool isPeak;
+@override@JsonKey() final  String timezone;
+
+/// Create a copy of QuickSlotItem
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$QuickSlotItemCopyWith<_QuickSlotItem> get copyWith => __$QuickSlotItemCopyWithImpl<_QuickSlotItem>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$QuickSlotItemToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuickSlotItem&&(identical(other.venueId, venueId) || other.venueId == venueId)&&(identical(other.venueSlug, venueSlug) || other.venueSlug == venueSlug)&&(identical(other.packageId, packageId) || other.packageId == packageId)&&(identical(other.packageName, packageName) || other.packageName == packageName)&&(identical(other.businessDate, businessDate) || other.businessDate == businessDate)&&(identical(other.startAtIso, startAtIso) || other.startAtIso == startAtIso)&&(identical(other.endAtIso, endAtIso) || other.endAtIso == endAtIso)&&(identical(other.ratePerHourPaise, ratePerHourPaise) || other.ratePerHourPaise == ratePerHourPaise)&&(identical(other.isPeak, isPeak) || other.isPeak == isPeak)&&(identical(other.timezone, timezone) || other.timezone == timezone));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,venueId,venueSlug,packageId,packageName,businessDate,startAtIso,endAtIso,ratePerHourPaise,isPeak,timezone);
+}
+
+@override
+String toString() {
+    return 'QuickSlotItem(venueId: $venueId, venueSlug: $venueSlug, packageId: $packageId, packageName: $packageName, businessDate: $businessDate, startAtIso: $startAtIso, endAtIso: $endAtIso, ratePerHourPaise: $ratePerHourPaise, isPeak: $isPeak, timezone: $timezone)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$QuickSlotItemCopyWith<$Res> implements $QuickSlotItemCopyWith<$Res> {
+  factory _$QuickSlotItemCopyWith(_QuickSlotItem value, $Res Function(_QuickSlotItem) _then) = __$QuickSlotItemCopyWithImpl;
+@override @useResult
+$Res call({
+ String venueId, String venueSlug, String packageId, String packageName, String businessDate, String startAtIso, String endAtIso, int ratePerHourPaise, bool isPeak, String timezone
+});
+
+
+
+
+}
+/// @nodoc
+class __$QuickSlotItemCopyWithImpl<$Res>
+    implements _$QuickSlotItemCopyWith<$Res> {
+  __$QuickSlotItemCopyWithImpl(this._self, this._then);
+
+  final _QuickSlotItem _self;
+  final $Res Function(_QuickSlotItem) _then;
+
+/// Create a copy of QuickSlotItem
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? venueId = null,Object? venueSlug = null,Object? packageId = null,Object? packageName = null,Object? businessDate = null,Object? startAtIso = null,Object? endAtIso = null,Object? ratePerHourPaise = null,Object? isPeak = null,Object? timezone = null,}) {
+  return _then(_QuickSlotItem(
+venueId: null == venueId ? _self.venueId : venueId // ignore: cast_nullable_to_non_nullable
+as String,venueSlug: null == venueSlug ? _self.venueSlug : venueSlug // ignore: cast_nullable_to_non_nullable
+as String,packageId: null == packageId ? _self.packageId : packageId // ignore: cast_nullable_to_non_nullable
+as String,packageName: null == packageName ? _self.packageName : packageName // ignore: cast_nullable_to_non_nullable
+as String,businessDate: null == businessDate ? _self.businessDate : businessDate // ignore: cast_nullable_to_non_nullable
+as String,startAtIso: null == startAtIso ? _self.startAtIso : startAtIso // ignore: cast_nullable_to_non_nullable
+as String,endAtIso: null == endAtIso ? _self.endAtIso : endAtIso // ignore: cast_nullable_to_non_nullable
+as String,ratePerHourPaise: null == ratePerHourPaise ? _self.ratePerHourPaise : ratePerHourPaise // ignore: cast_nullable_to_non_nullable
+as int,isPeak: null == isPeak ? _self.isPeak : isPeak // ignore: cast_nullable_to_non_nullable
+as bool,timezone: null == timezone ? _self.timezone : timezone // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$VenueSummary {
 
- String get id; String get slug; String get name; String get description; String get city; String get locality; String get address; String get timezone; List<String> get photos; List<String> get amenities; List<String> get sports; double get ratingAvg; int get ratingCount; int? get startingPricePaise; String get reservationFeeMode; int get approvalDeadlineMinutes; double? get distanceKm;
+ String get id; String get slug; String get name; String get description; String get city; String get locality; String get address; String get timezone; List<String> get photos; List<String> get amenities; List<String> get sports; double get ratingAvg; int get ratingCount; int? get startingPricePaise; String get reservationFeeMode; int get approvalDeadlineMinutes; int get openCountToday; List<QuickSlotItem> get quickSlots; double? get distanceKm;
 /// Create a copy of VenueSummary
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +327,20 @@ $VenueSummaryCopyWith<VenueSummary> get copyWith => _$VenueSummaryCopyWithImpl<V
 @override
 bool operator ==(Object other) {
   final _this = this as VenueSummary;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VenueSummary&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.city, _this.city) || other.city == _this.city)&&(identical(other.locality, _this.locality) || other.locality == _this.locality)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.timezone, _this.timezone) || other.timezone == _this.timezone)&&const DeepCollectionEquality().equals(other.photos, _this.photos)&&const DeepCollectionEquality().equals(other.amenities, _this.amenities)&&const DeepCollectionEquality().equals(other.sports, _this.sports)&&(identical(other.ratingAvg, _this.ratingAvg) || other.ratingAvg == _this.ratingAvg)&&(identical(other.ratingCount, _this.ratingCount) || other.ratingCount == _this.ratingCount)&&(identical(other.startingPricePaise, _this.startingPricePaise) || other.startingPricePaise == _this.startingPricePaise)&&(identical(other.reservationFeeMode, _this.reservationFeeMode) || other.reservationFeeMode == _this.reservationFeeMode)&&(identical(other.approvalDeadlineMinutes, _this.approvalDeadlineMinutes) || other.approvalDeadlineMinutes == _this.approvalDeadlineMinutes)&&(identical(other.distanceKm, _this.distanceKm) || other.distanceKm == _this.distanceKm));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VenueSummary&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.city, _this.city) || other.city == _this.city)&&(identical(other.locality, _this.locality) || other.locality == _this.locality)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.timezone, _this.timezone) || other.timezone == _this.timezone)&&const DeepCollectionEquality().equals(other.photos, _this.photos)&&const DeepCollectionEquality().equals(other.amenities, _this.amenities)&&const DeepCollectionEquality().equals(other.sports, _this.sports)&&(identical(other.ratingAvg, _this.ratingAvg) || other.ratingAvg == _this.ratingAvg)&&(identical(other.ratingCount, _this.ratingCount) || other.ratingCount == _this.ratingCount)&&(identical(other.startingPricePaise, _this.startingPricePaise) || other.startingPricePaise == _this.startingPricePaise)&&(identical(other.reservationFeeMode, _this.reservationFeeMode) || other.reservationFeeMode == _this.reservationFeeMode)&&(identical(other.approvalDeadlineMinutes, _this.approvalDeadlineMinutes) || other.approvalDeadlineMinutes == _this.approvalDeadlineMinutes)&&(identical(other.openCountToday, _this.openCountToday) || other.openCountToday == _this.openCountToday)&&const DeepCollectionEquality().equals(other.quickSlots, _this.quickSlots)&&(identical(other.distanceKm, _this.distanceKm) || other.distanceKm == _this.distanceKm));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as VenueSummary;
-  return Object.hash(runtimeType,_this.id,_this.slug,_this.name,_this.description,_this.city,_this.locality,_this.address,_this.timezone,const DeepCollectionEquality().hash(_this.photos),const DeepCollectionEquality().hash(_this.amenities),const DeepCollectionEquality().hash(_this.sports),_this.ratingAvg,_this.ratingCount,_this.startingPricePaise,_this.reservationFeeMode,_this.approvalDeadlineMinutes,_this.distanceKm);
+  return Object.hashAll([runtimeType,_this.id,_this.slug,_this.name,_this.description,_this.city,_this.locality,_this.address,_this.timezone,const DeepCollectionEquality().hash(_this.photos),const DeepCollectionEquality().hash(_this.amenities),const DeepCollectionEquality().hash(_this.sports),_this.ratingAvg,_this.ratingCount,_this.startingPricePaise,_this.reservationFeeMode,_this.approvalDeadlineMinutes,_this.openCountToday,const DeepCollectionEquality().hash(_this.quickSlots),_this.distanceKm]);
 }
 
 @override
 String toString() {
   final _this = this as VenueSummary;
-  return 'VenueSummary(id: ${_this.id}, slug: ${_this.slug}, name: ${_this.name}, description: ${_this.description}, city: ${_this.city}, locality: ${_this.locality}, address: ${_this.address}, timezone: ${_this.timezone}, photos: ${_this.photos}, amenities: ${_this.amenities}, sports: ${_this.sports}, ratingAvg: ${_this.ratingAvg}, ratingCount: ${_this.ratingCount}, startingPricePaise: ${_this.startingPricePaise}, reservationFeeMode: ${_this.reservationFeeMode}, approvalDeadlineMinutes: ${_this.approvalDeadlineMinutes}, distanceKm: ${_this.distanceKm})';
+  return 'VenueSummary(id: ${_this.id}, slug: ${_this.slug}, name: ${_this.name}, description: ${_this.description}, city: ${_this.city}, locality: ${_this.locality}, address: ${_this.address}, timezone: ${_this.timezone}, photos: ${_this.photos}, amenities: ${_this.amenities}, sports: ${_this.sports}, ratingAvg: ${_this.ratingAvg}, ratingCount: ${_this.ratingCount}, startingPricePaise: ${_this.startingPricePaise}, reservationFeeMode: ${_this.reservationFeeMode}, approvalDeadlineMinutes: ${_this.approvalDeadlineMinutes}, openCountToday: ${_this.openCountToday}, quickSlots: ${_this.quickSlots}, distanceKm: ${_this.distanceKm})';
 }
 
 
@@ -54,7 +351,7 @@ abstract mixin class $VenueSummaryCopyWith<$Res>  {
   factory $VenueSummaryCopyWith(VenueSummary value, $Res Function(VenueSummary) _then) = _$VenueSummaryCopyWithImpl;
 @useResult
 $Res call({
- String id, String slug, String name, String description, String city, String locality, String address, String timezone, List<String> photos, List<String> amenities, List<String> sports, double ratingAvg, int ratingCount, int? startingPricePaise, String reservationFeeMode, int approvalDeadlineMinutes, double? distanceKm
+ String id, String slug, String name, String description, String city, String locality, String address, String timezone, List<String> photos, List<String> amenities, List<String> sports, double ratingAvg, int ratingCount, int? startingPricePaise, String reservationFeeMode, int approvalDeadlineMinutes, int openCountToday, List<QuickSlotItem> quickSlots, double? distanceKm
 });
 
 
@@ -71,7 +368,7 @@ class _$VenueSummaryCopyWithImpl<$Res>
 
 /// Create a copy of VenueSummary
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? description = null,Object? city = null,Object? locality = null,Object? address = null,Object? timezone = null,Object? photos = null,Object? amenities = null,Object? sports = null,Object? ratingAvg = null,Object? ratingCount = null,Object? startingPricePaise = freezed,Object? reservationFeeMode = null,Object? approvalDeadlineMinutes = null,Object? distanceKm = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? description = null,Object? city = null,Object? locality = null,Object? address = null,Object? timezone = null,Object? photos = null,Object? amenities = null,Object? sports = null,Object? ratingAvg = null,Object? ratingCount = null,Object? startingPricePaise = freezed,Object? reservationFeeMode = null,Object? approvalDeadlineMinutes = null,Object? openCountToday = null,Object? quickSlots = null,Object? distanceKm = freezed,}) {
   return _then(VenueSummary(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
@@ -89,7 +386,9 @@ as double,ratingCount: null == ratingCount ? _self.ratingCount : ratingCount // 
 as int,startingPricePaise: freezed == startingPricePaise ? _self.startingPricePaise : startingPricePaise // ignore: cast_nullable_to_non_nullable
 as int?,reservationFeeMode: null == reservationFeeMode ? _self.reservationFeeMode : reservationFeeMode // ignore: cast_nullable_to_non_nullable
 as String,approvalDeadlineMinutes: null == approvalDeadlineMinutes ? _self.approvalDeadlineMinutes : approvalDeadlineMinutes // ignore: cast_nullable_to_non_nullable
-as int,distanceKm: freezed == distanceKm ? _self.distanceKm : distanceKm // ignore: cast_nullable_to_non_nullable
+as int,openCountToday: null == openCountToday ? _self.openCountToday : openCountToday // ignore: cast_nullable_to_non_nullable
+as int,quickSlots: null == quickSlots ? _self.quickSlots : quickSlots // ignore: cast_nullable_to_non_nullable
+as List<QuickSlotItem>,distanceKm: freezed == distanceKm ? _self.distanceKm : distanceKm // ignore: cast_nullable_to_non_nullable
 as double?,
   ));
 }
@@ -175,10 +474,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String slug,  String name,  String description,  String city,  String locality,  String address,  String timezone,  List<String> photos,  List<String> amenities,  List<String> sports,  double ratingAvg,  int ratingCount,  int? startingPricePaise,  String reservationFeeMode,  int approvalDeadlineMinutes,  double? distanceKm)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String slug,  String name,  String description,  String city,  String locality,  String address,  String timezone,  List<String> photos,  List<String> amenities,  List<String> sports,  double ratingAvg,  int ratingCount,  int? startingPricePaise,  String reservationFeeMode,  int approvalDeadlineMinutes,  int openCountToday,  List<QuickSlotItem> quickSlots,  double? distanceKm)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VenueSummary() when $default != null:
-return $default(_that.id,_that.slug,_that.name,_that.description,_that.city,_that.locality,_that.address,_that.timezone,_that.photos,_that.amenities,_that.sports,_that.ratingAvg,_that.ratingCount,_that.startingPricePaise,_that.reservationFeeMode,_that.approvalDeadlineMinutes,_that.distanceKm);case _:
+return $default(_that.id,_that.slug,_that.name,_that.description,_that.city,_that.locality,_that.address,_that.timezone,_that.photos,_that.amenities,_that.sports,_that.ratingAvg,_that.ratingCount,_that.startingPricePaise,_that.reservationFeeMode,_that.approvalDeadlineMinutes,_that.openCountToday,_that.quickSlots,_that.distanceKm);case _:
   return orElse();
 
 }
@@ -196,10 +495,10 @@ return $default(_that.id,_that.slug,_that.name,_that.description,_that.city,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String slug,  String name,  String description,  String city,  String locality,  String address,  String timezone,  List<String> photos,  List<String> amenities,  List<String> sports,  double ratingAvg,  int ratingCount,  int? startingPricePaise,  String reservationFeeMode,  int approvalDeadlineMinutes,  double? distanceKm)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String slug,  String name,  String description,  String city,  String locality,  String address,  String timezone,  List<String> photos,  List<String> amenities,  List<String> sports,  double ratingAvg,  int ratingCount,  int? startingPricePaise,  String reservationFeeMode,  int approvalDeadlineMinutes,  int openCountToday,  List<QuickSlotItem> quickSlots,  double? distanceKm)  $default,) {final _that = this;
 switch (_that) {
 case _VenueSummary():
-return $default(_that.id,_that.slug,_that.name,_that.description,_that.city,_that.locality,_that.address,_that.timezone,_that.photos,_that.amenities,_that.sports,_that.ratingAvg,_that.ratingCount,_that.startingPricePaise,_that.reservationFeeMode,_that.approvalDeadlineMinutes,_that.distanceKm);case _:
+return $default(_that.id,_that.slug,_that.name,_that.description,_that.city,_that.locality,_that.address,_that.timezone,_that.photos,_that.amenities,_that.sports,_that.ratingAvg,_that.ratingCount,_that.startingPricePaise,_that.reservationFeeMode,_that.approvalDeadlineMinutes,_that.openCountToday,_that.quickSlots,_that.distanceKm);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -216,10 +515,10 @@ return $default(_that.id,_that.slug,_that.name,_that.description,_that.city,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String slug,  String name,  String description,  String city,  String locality,  String address,  String timezone,  List<String> photos,  List<String> amenities,  List<String> sports,  double ratingAvg,  int ratingCount,  int? startingPricePaise,  String reservationFeeMode,  int approvalDeadlineMinutes,  double? distanceKm)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String slug,  String name,  String description,  String city,  String locality,  String address,  String timezone,  List<String> photos,  List<String> amenities,  List<String> sports,  double ratingAvg,  int ratingCount,  int? startingPricePaise,  String reservationFeeMode,  int approvalDeadlineMinutes,  int openCountToday,  List<QuickSlotItem> quickSlots,  double? distanceKm)?  $default,) {final _that = this;
 switch (_that) {
 case _VenueSummary() when $default != null:
-return $default(_that.id,_that.slug,_that.name,_that.description,_that.city,_that.locality,_that.address,_that.timezone,_that.photos,_that.amenities,_that.sports,_that.ratingAvg,_that.ratingCount,_that.startingPricePaise,_that.reservationFeeMode,_that.approvalDeadlineMinutes,_that.distanceKm);case _:
+return $default(_that.id,_that.slug,_that.name,_that.description,_that.city,_that.locality,_that.address,_that.timezone,_that.photos,_that.amenities,_that.sports,_that.ratingAvg,_that.ratingCount,_that.startingPricePaise,_that.reservationFeeMode,_that.approvalDeadlineMinutes,_that.openCountToday,_that.quickSlots,_that.distanceKm);case _:
   return null;
 
 }
@@ -231,7 +530,7 @@ return $default(_that.id,_that.slug,_that.name,_that.description,_that.city,_tha
 @JsonSerializable()
 
 class _VenueSummary implements VenueSummary {
-  const _VenueSummary({required this.id, required this.slug, required this.name, this.description = '', this.city = '', this.locality = '', this.address = '', this.timezone = 'Asia/Kolkata',  List<String> photos = const [],  List<String> amenities = const [],  List<String> sports = const [], this.ratingAvg = 0, this.ratingCount = 0, this.startingPricePaise, this.reservationFeeMode = 'OPTIONAL', this.approvalDeadlineMinutes = 15, this.distanceKm}): _photos = photos,_amenities = amenities,_sports = sports;
+  const _VenueSummary({required this.id, required this.slug, required this.name, this.description = '', this.city = '', this.locality = '', this.address = '', this.timezone = 'Asia/Kolkata',  List<String> photos = const [],  List<String> amenities = const [],  List<String> sports = const [], this.ratingAvg = 0, this.ratingCount = 0, this.startingPricePaise, this.reservationFeeMode = 'OPTIONAL', this.approvalDeadlineMinutes = 15, this.openCountToday = 0,  List<QuickSlotItem> quickSlots = const [], this.distanceKm}): _photos = photos,_amenities = amenities,_sports = sports,_quickSlots = quickSlots;
   factory _VenueSummary.fromJson(Map<String, dynamic> json) => _$VenueSummaryFromJson(json);
 
 @override final  String id;
@@ -268,6 +567,14 @@ class _VenueSummary implements VenueSummary {
 @override final  int? startingPricePaise;
 @override@JsonKey() final  String reservationFeeMode;
 @override@JsonKey() final  int approvalDeadlineMinutes;
+@override@JsonKey() final  int openCountToday;
+ final  List<QuickSlotItem> _quickSlots;
+@override@JsonKey() List<QuickSlotItem> get quickSlots {
+  if (_quickSlots is EqualUnmodifiableListView) return _quickSlots;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_quickSlots);
+}
+
 @override final  double? distanceKm;
 
 /// Create a copy of VenueSummary
@@ -283,18 +590,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VenueSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.city, city) || other.city == city)&&(identical(other.locality, locality) || other.locality == locality)&&(identical(other.address, address) || other.address == address)&&(identical(other.timezone, timezone) || other.timezone == timezone)&&const DeepCollectionEquality().equals(other.photos, _photos)&&const DeepCollectionEquality().equals(other.amenities, _amenities)&&const DeepCollectionEquality().equals(other.sports, _sports)&&(identical(other.ratingAvg, ratingAvg) || other.ratingAvg == ratingAvg)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount)&&(identical(other.startingPricePaise, startingPricePaise) || other.startingPricePaise == startingPricePaise)&&(identical(other.reservationFeeMode, reservationFeeMode) || other.reservationFeeMode == reservationFeeMode)&&(identical(other.approvalDeadlineMinutes, approvalDeadlineMinutes) || other.approvalDeadlineMinutes == approvalDeadlineMinutes)&&(identical(other.distanceKm, distanceKm) || other.distanceKm == distanceKm));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VenueSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.city, city) || other.city == city)&&(identical(other.locality, locality) || other.locality == locality)&&(identical(other.address, address) || other.address == address)&&(identical(other.timezone, timezone) || other.timezone == timezone)&&const DeepCollectionEquality().equals(other.photos, _photos)&&const DeepCollectionEquality().equals(other.amenities, _amenities)&&const DeepCollectionEquality().equals(other.sports, _sports)&&(identical(other.ratingAvg, ratingAvg) || other.ratingAvg == ratingAvg)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount)&&(identical(other.startingPricePaise, startingPricePaise) || other.startingPricePaise == startingPricePaise)&&(identical(other.reservationFeeMode, reservationFeeMode) || other.reservationFeeMode == reservationFeeMode)&&(identical(other.approvalDeadlineMinutes, approvalDeadlineMinutes) || other.approvalDeadlineMinutes == approvalDeadlineMinutes)&&(identical(other.openCountToday, openCountToday) || other.openCountToday == openCountToday)&&const DeepCollectionEquality().equals(other.quickSlots, _quickSlots)&&(identical(other.distanceKm, distanceKm) || other.distanceKm == distanceKm));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,slug,name,description,city,locality,address,timezone,const DeepCollectionEquality().hash(_photos),const DeepCollectionEquality().hash(_amenities),const DeepCollectionEquality().hash(_sports),ratingAvg,ratingCount,startingPricePaise,reservationFeeMode,approvalDeadlineMinutes,distanceKm);
+    return Object.hashAll([runtimeType,id,slug,name,description,city,locality,address,timezone,const DeepCollectionEquality().hash(_photos),const DeepCollectionEquality().hash(_amenities),const DeepCollectionEquality().hash(_sports),ratingAvg,ratingCount,startingPricePaise,reservationFeeMode,approvalDeadlineMinutes,openCountToday,const DeepCollectionEquality().hash(_quickSlots),distanceKm]);
 }
 
 @override
 String toString() {
-    return 'VenueSummary(id: $id, slug: $slug, name: $name, description: $description, city: $city, locality: $locality, address: $address, timezone: $timezone, photos: $photos, amenities: $amenities, sports: $sports, ratingAvg: $ratingAvg, ratingCount: $ratingCount, startingPricePaise: $startingPricePaise, reservationFeeMode: $reservationFeeMode, approvalDeadlineMinutes: $approvalDeadlineMinutes, distanceKm: $distanceKm)';
+    return 'VenueSummary(id: $id, slug: $slug, name: $name, description: $description, city: $city, locality: $locality, address: $address, timezone: $timezone, photos: $photos, amenities: $amenities, sports: $sports, ratingAvg: $ratingAvg, ratingCount: $ratingCount, startingPricePaise: $startingPricePaise, reservationFeeMode: $reservationFeeMode, approvalDeadlineMinutes: $approvalDeadlineMinutes, openCountToday: $openCountToday, quickSlots: $quickSlots, distanceKm: $distanceKm)';
 }
 
 
@@ -305,7 +612,7 @@ abstract mixin class _$VenueSummaryCopyWith<$Res> implements $VenueSummaryCopyWi
   factory _$VenueSummaryCopyWith(_VenueSummary value, $Res Function(_VenueSummary) _then) = __$VenueSummaryCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String slug, String name, String description, String city, String locality, String address, String timezone, List<String> photos, List<String> amenities, List<String> sports, double ratingAvg, int ratingCount, int? startingPricePaise, String reservationFeeMode, int approvalDeadlineMinutes, double? distanceKm
+ String id, String slug, String name, String description, String city, String locality, String address, String timezone, List<String> photos, List<String> amenities, List<String> sports, double ratingAvg, int ratingCount, int? startingPricePaise, String reservationFeeMode, int approvalDeadlineMinutes, int openCountToday, List<QuickSlotItem> quickSlots, double? distanceKm
 });
 
 
@@ -322,7 +629,7 @@ class __$VenueSummaryCopyWithImpl<$Res>
 
 /// Create a copy of VenueSummary
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? description = null,Object? city = null,Object? locality = null,Object? address = null,Object? timezone = null,Object? photos = null,Object? amenities = null,Object? sports = null,Object? ratingAvg = null,Object? ratingCount = null,Object? startingPricePaise = freezed,Object? reservationFeeMode = null,Object? approvalDeadlineMinutes = null,Object? distanceKm = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? description = null,Object? city = null,Object? locality = null,Object? address = null,Object? timezone = null,Object? photos = null,Object? amenities = null,Object? sports = null,Object? ratingAvg = null,Object? ratingCount = null,Object? startingPricePaise = freezed,Object? reservationFeeMode = null,Object? approvalDeadlineMinutes = null,Object? openCountToday = null,Object? quickSlots = null,Object? distanceKm = freezed,}) {
   return _then(_VenueSummary(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
@@ -340,7 +647,9 @@ as double,ratingCount: null == ratingCount ? _self.ratingCount : ratingCount // 
 as int,startingPricePaise: freezed == startingPricePaise ? _self.startingPricePaise : startingPricePaise // ignore: cast_nullable_to_non_nullable
 as int?,reservationFeeMode: null == reservationFeeMode ? _self.reservationFeeMode : reservationFeeMode // ignore: cast_nullable_to_non_nullable
 as String,approvalDeadlineMinutes: null == approvalDeadlineMinutes ? _self.approvalDeadlineMinutes : approvalDeadlineMinutes // ignore: cast_nullable_to_non_nullable
-as int,distanceKm: freezed == distanceKm ? _self.distanceKm : distanceKm // ignore: cast_nullable_to_non_nullable
+as int,openCountToday: null == openCountToday ? _self.openCountToday : openCountToday // ignore: cast_nullable_to_non_nullable
+as int,quickSlots: null == quickSlots ? _self._quickSlots : quickSlots // ignore: cast_nullable_to_non_nullable
+as List<QuickSlotItem>,distanceKm: freezed == distanceKm ? _self.distanceKm : distanceKm // ignore: cast_nullable_to_non_nullable
 as double?,
   ));
 }
@@ -1410,7 +1719,7 @@ return $default(_that.advanceBookingDays,_that.slotStepMinutes,_that.minBookingM
 @JsonSerializable()
 
 class _VenuePolicies implements VenuePolicies {
-  const _VenuePolicies({this.advanceBookingDays = 7, this.slotStepMinutes = 30, this.minBookingMinutes = 60, this.maxBookingMinutes = 360, this.lateArrivalGraceMinutes = 15, this.approvalDeadlineMinutes = 15, this.reservationFeeMode = 'OPTIONAL',  List<CancelTier> cancelPolicy = const []}): _cancelPolicy = cancelPolicy;
+  const _VenuePolicies({this.advanceBookingDays = 7, this.slotStepMinutes = 60, this.minBookingMinutes = 60, this.maxBookingMinutes = 360, this.lateArrivalGraceMinutes = 15, this.approvalDeadlineMinutes = 15, this.reservationFeeMode = 'OPTIONAL',  List<CancelTier> cancelPolicy = const []}): _cancelPolicy = cancelPolicy;
   factory _VenuePolicies.fromJson(Map<String, dynamic> json) => _$VenuePoliciesFromJson(json);
 
 @override@JsonKey() final  int advanceBookingDays;
@@ -1780,7 +2089,7 @@ as DateTime,
 /// @nodoc
 mixin _$VenueDetailPayload {
 
- String get id; String get slug; String get name; String get description; String get address; String get city; String get locality; double? get lat; double? get lng; String get timezone; String get supportPhone; List<String> get photos; List<String> get amenities; double get ratingAvg; int get ratingCount; VenuePolicies get policies; List<VenueResource> get resources; List<VenuePackage> get packages; List<VerifiedReview> get recentReviews;
+ String get id; String get slug; String get name; String get description; String get address; String get city; String get locality; String? get googleMapsUrl; double? get lat; double? get lng; String get timezone; String get supportPhone; List<String> get photos; List<String> get amenities; double get ratingAvg; int get ratingCount; VenuePolicies get policies; List<VenueResource> get resources; List<VenuePackage> get packages; List<VerifiedReview> get recentReviews;
 /// Create a copy of VenueDetailPayload
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1794,20 +2103,20 @@ $VenueDetailPayloadCopyWith<VenueDetailPayload> get copyWith => _$VenueDetailPay
 @override
 bool operator ==(Object other) {
   final _this = this as VenueDetailPayload;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VenueDetailPayload&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.city, _this.city) || other.city == _this.city)&&(identical(other.locality, _this.locality) || other.locality == _this.locality)&&(identical(other.lat, _this.lat) || other.lat == _this.lat)&&(identical(other.lng, _this.lng) || other.lng == _this.lng)&&(identical(other.timezone, _this.timezone) || other.timezone == _this.timezone)&&(identical(other.supportPhone, _this.supportPhone) || other.supportPhone == _this.supportPhone)&&const DeepCollectionEquality().equals(other.photos, _this.photos)&&const DeepCollectionEquality().equals(other.amenities, _this.amenities)&&(identical(other.ratingAvg, _this.ratingAvg) || other.ratingAvg == _this.ratingAvg)&&(identical(other.ratingCount, _this.ratingCount) || other.ratingCount == _this.ratingCount)&&(identical(other.policies, _this.policies) || other.policies == _this.policies)&&const DeepCollectionEquality().equals(other.resources, _this.resources)&&const DeepCollectionEquality().equals(other.packages, _this.packages)&&const DeepCollectionEquality().equals(other.recentReviews, _this.recentReviews));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VenueDetailPayload&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.city, _this.city) || other.city == _this.city)&&(identical(other.locality, _this.locality) || other.locality == _this.locality)&&(identical(other.googleMapsUrl, _this.googleMapsUrl) || other.googleMapsUrl == _this.googleMapsUrl)&&(identical(other.lat, _this.lat) || other.lat == _this.lat)&&(identical(other.lng, _this.lng) || other.lng == _this.lng)&&(identical(other.timezone, _this.timezone) || other.timezone == _this.timezone)&&(identical(other.supportPhone, _this.supportPhone) || other.supportPhone == _this.supportPhone)&&const DeepCollectionEquality().equals(other.photos, _this.photos)&&const DeepCollectionEquality().equals(other.amenities, _this.amenities)&&(identical(other.ratingAvg, _this.ratingAvg) || other.ratingAvg == _this.ratingAvg)&&(identical(other.ratingCount, _this.ratingCount) || other.ratingCount == _this.ratingCount)&&(identical(other.policies, _this.policies) || other.policies == _this.policies)&&const DeepCollectionEquality().equals(other.resources, _this.resources)&&const DeepCollectionEquality().equals(other.packages, _this.packages)&&const DeepCollectionEquality().equals(other.recentReviews, _this.recentReviews));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as VenueDetailPayload;
-  return Object.hashAll([runtimeType,_this.id,_this.slug,_this.name,_this.description,_this.address,_this.city,_this.locality,_this.lat,_this.lng,_this.timezone,_this.supportPhone,const DeepCollectionEquality().hash(_this.photos),const DeepCollectionEquality().hash(_this.amenities),_this.ratingAvg,_this.ratingCount,_this.policies,const DeepCollectionEquality().hash(_this.resources),const DeepCollectionEquality().hash(_this.packages),const DeepCollectionEquality().hash(_this.recentReviews)]);
+  return Object.hashAll([runtimeType,_this.id,_this.slug,_this.name,_this.description,_this.address,_this.city,_this.locality,_this.googleMapsUrl,_this.lat,_this.lng,_this.timezone,_this.supportPhone,const DeepCollectionEquality().hash(_this.photos),const DeepCollectionEquality().hash(_this.amenities),_this.ratingAvg,_this.ratingCount,_this.policies,const DeepCollectionEquality().hash(_this.resources),const DeepCollectionEquality().hash(_this.packages),const DeepCollectionEquality().hash(_this.recentReviews)]);
 }
 
 @override
 String toString() {
   final _this = this as VenueDetailPayload;
-  return 'VenueDetailPayload(id: ${_this.id}, slug: ${_this.slug}, name: ${_this.name}, description: ${_this.description}, address: ${_this.address}, city: ${_this.city}, locality: ${_this.locality}, lat: ${_this.lat}, lng: ${_this.lng}, timezone: ${_this.timezone}, supportPhone: ${_this.supportPhone}, photos: ${_this.photos}, amenities: ${_this.amenities}, ratingAvg: ${_this.ratingAvg}, ratingCount: ${_this.ratingCount}, policies: ${_this.policies}, resources: ${_this.resources}, packages: ${_this.packages}, recentReviews: ${_this.recentReviews})';
+  return 'VenueDetailPayload(id: ${_this.id}, slug: ${_this.slug}, name: ${_this.name}, description: ${_this.description}, address: ${_this.address}, city: ${_this.city}, locality: ${_this.locality}, googleMapsUrl: ${_this.googleMapsUrl}, lat: ${_this.lat}, lng: ${_this.lng}, timezone: ${_this.timezone}, supportPhone: ${_this.supportPhone}, photos: ${_this.photos}, amenities: ${_this.amenities}, ratingAvg: ${_this.ratingAvg}, ratingCount: ${_this.ratingCount}, policies: ${_this.policies}, resources: ${_this.resources}, packages: ${_this.packages}, recentReviews: ${_this.recentReviews})';
 }
 
 
@@ -1818,7 +2127,7 @@ abstract mixin class $VenueDetailPayloadCopyWith<$Res>  {
   factory $VenueDetailPayloadCopyWith(VenueDetailPayload value, $Res Function(VenueDetailPayload) _then) = _$VenueDetailPayloadCopyWithImpl;
 @useResult
 $Res call({
- String id, String slug, String name, String description, String address, String city, String locality, double? lat, double? lng, String timezone, String supportPhone, List<String> photos, List<String> amenities, double ratingAvg, int ratingCount, VenuePolicies policies, List<VenueResource> resources, List<VenuePackage> packages, List<VerifiedReview> recentReviews
+ String id, String slug, String name, String description, String address, String city, String locality, String? googleMapsUrl, double? lat, double? lng, String timezone, String supportPhone, List<String> photos, List<String> amenities, double ratingAvg, int ratingCount, VenuePolicies policies, List<VenueResource> resources, List<VenuePackage> packages, List<VerifiedReview> recentReviews
 });
 
 
@@ -1835,7 +2144,7 @@ class _$VenueDetailPayloadCopyWithImpl<$Res>
 
 /// Create a copy of VenueDetailPayload
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? description = null,Object? address = null,Object? city = null,Object? locality = null,Object? lat = freezed,Object? lng = freezed,Object? timezone = null,Object? supportPhone = null,Object? photos = null,Object? amenities = null,Object? ratingAvg = null,Object? ratingCount = null,Object? policies = null,Object? resources = null,Object? packages = null,Object? recentReviews = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? description = null,Object? address = null,Object? city = null,Object? locality = null,Object? googleMapsUrl = freezed,Object? lat = freezed,Object? lng = freezed,Object? timezone = null,Object? supportPhone = null,Object? photos = null,Object? amenities = null,Object? ratingAvg = null,Object? ratingCount = null,Object? policies = null,Object? resources = null,Object? packages = null,Object? recentReviews = null,}) {
   return _then(VenueDetailPayload(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
@@ -1844,7 +2153,8 @@ as String,description: null == description ? _self.description : description // 
 as String,address: null == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
 as String,city: null == city ? _self.city : city // ignore: cast_nullable_to_non_nullable
 as String,locality: null == locality ? _self.locality : locality // ignore: cast_nullable_to_non_nullable
-as String,lat: freezed == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
+as String,googleMapsUrl: freezed == googleMapsUrl ? _self.googleMapsUrl : googleMapsUrl // ignore: cast_nullable_to_non_nullable
+as String?,lat: freezed == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
 as double?,lng: freezed == lng ? _self.lng : lng // ignore: cast_nullable_to_non_nullable
 as double?,timezone: null == timezone ? _self.timezone : timezone // ignore: cast_nullable_to_non_nullable
 as String,supportPhone: null == supportPhone ? _self.supportPhone : supportPhone // ignore: cast_nullable_to_non_nullable
@@ -1950,10 +2260,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String slug,  String name,  String description,  String address,  String city,  String locality,  double? lat,  double? lng,  String timezone,  String supportPhone,  List<String> photos,  List<String> amenities,  double ratingAvg,  int ratingCount,  VenuePolicies policies,  List<VenueResource> resources,  List<VenuePackage> packages,  List<VerifiedReview> recentReviews)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String slug,  String name,  String description,  String address,  String city,  String locality,  String? googleMapsUrl,  double? lat,  double? lng,  String timezone,  String supportPhone,  List<String> photos,  List<String> amenities,  double ratingAvg,  int ratingCount,  VenuePolicies policies,  List<VenueResource> resources,  List<VenuePackage> packages,  List<VerifiedReview> recentReviews)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VenueDetailPayload() when $default != null:
-return $default(_that.id,_that.slug,_that.name,_that.description,_that.address,_that.city,_that.locality,_that.lat,_that.lng,_that.timezone,_that.supportPhone,_that.photos,_that.amenities,_that.ratingAvg,_that.ratingCount,_that.policies,_that.resources,_that.packages,_that.recentReviews);case _:
+return $default(_that.id,_that.slug,_that.name,_that.description,_that.address,_that.city,_that.locality,_that.googleMapsUrl,_that.lat,_that.lng,_that.timezone,_that.supportPhone,_that.photos,_that.amenities,_that.ratingAvg,_that.ratingCount,_that.policies,_that.resources,_that.packages,_that.recentReviews);case _:
   return orElse();
 
 }
@@ -1971,10 +2281,10 @@ return $default(_that.id,_that.slug,_that.name,_that.description,_that.address,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String slug,  String name,  String description,  String address,  String city,  String locality,  double? lat,  double? lng,  String timezone,  String supportPhone,  List<String> photos,  List<String> amenities,  double ratingAvg,  int ratingCount,  VenuePolicies policies,  List<VenueResource> resources,  List<VenuePackage> packages,  List<VerifiedReview> recentReviews)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String slug,  String name,  String description,  String address,  String city,  String locality,  String? googleMapsUrl,  double? lat,  double? lng,  String timezone,  String supportPhone,  List<String> photos,  List<String> amenities,  double ratingAvg,  int ratingCount,  VenuePolicies policies,  List<VenueResource> resources,  List<VenuePackage> packages,  List<VerifiedReview> recentReviews)  $default,) {final _that = this;
 switch (_that) {
 case _VenueDetailPayload():
-return $default(_that.id,_that.slug,_that.name,_that.description,_that.address,_that.city,_that.locality,_that.lat,_that.lng,_that.timezone,_that.supportPhone,_that.photos,_that.amenities,_that.ratingAvg,_that.ratingCount,_that.policies,_that.resources,_that.packages,_that.recentReviews);case _:
+return $default(_that.id,_that.slug,_that.name,_that.description,_that.address,_that.city,_that.locality,_that.googleMapsUrl,_that.lat,_that.lng,_that.timezone,_that.supportPhone,_that.photos,_that.amenities,_that.ratingAvg,_that.ratingCount,_that.policies,_that.resources,_that.packages,_that.recentReviews);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1991,10 +2301,10 @@ return $default(_that.id,_that.slug,_that.name,_that.description,_that.address,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String slug,  String name,  String description,  String address,  String city,  String locality,  double? lat,  double? lng,  String timezone,  String supportPhone,  List<String> photos,  List<String> amenities,  double ratingAvg,  int ratingCount,  VenuePolicies policies,  List<VenueResource> resources,  List<VenuePackage> packages,  List<VerifiedReview> recentReviews)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String slug,  String name,  String description,  String address,  String city,  String locality,  String? googleMapsUrl,  double? lat,  double? lng,  String timezone,  String supportPhone,  List<String> photos,  List<String> amenities,  double ratingAvg,  int ratingCount,  VenuePolicies policies,  List<VenueResource> resources,  List<VenuePackage> packages,  List<VerifiedReview> recentReviews)?  $default,) {final _that = this;
 switch (_that) {
 case _VenueDetailPayload() when $default != null:
-return $default(_that.id,_that.slug,_that.name,_that.description,_that.address,_that.city,_that.locality,_that.lat,_that.lng,_that.timezone,_that.supportPhone,_that.photos,_that.amenities,_that.ratingAvg,_that.ratingCount,_that.policies,_that.resources,_that.packages,_that.recentReviews);case _:
+return $default(_that.id,_that.slug,_that.name,_that.description,_that.address,_that.city,_that.locality,_that.googleMapsUrl,_that.lat,_that.lng,_that.timezone,_that.supportPhone,_that.photos,_that.amenities,_that.ratingAvg,_that.ratingCount,_that.policies,_that.resources,_that.packages,_that.recentReviews);case _:
   return null;
 
 }
@@ -2006,7 +2316,7 @@ return $default(_that.id,_that.slug,_that.name,_that.description,_that.address,_
 @JsonSerializable()
 
 class _VenueDetailPayload implements VenueDetailPayload {
-  const _VenueDetailPayload({required this.id, required this.slug, required this.name, this.description = '', this.address = '', this.city = '', this.locality = '', this.lat, this.lng, this.timezone = 'Asia/Kolkata', this.supportPhone = '',  List<String> photos = const [],  List<String> amenities = const [], this.ratingAvg = 0, this.ratingCount = 0, this.policies = const VenuePolicies(),  List<VenueResource> resources = const [],  List<VenuePackage> packages = const [],  List<VerifiedReview> recentReviews = const []}): _photos = photos,_amenities = amenities,_resources = resources,_packages = packages,_recentReviews = recentReviews;
+  const _VenueDetailPayload({required this.id, required this.slug, required this.name, this.description = '', this.address = '', this.city = '', this.locality = '', this.googleMapsUrl, this.lat, this.lng, this.timezone = 'Asia/Kolkata', this.supportPhone = '',  List<String> photos = const [],  List<String> amenities = const [], this.ratingAvg = 0, this.ratingCount = 0, this.policies = const VenuePolicies(),  List<VenueResource> resources = const [],  List<VenuePackage> packages = const [],  List<VerifiedReview> recentReviews = const []}): _photos = photos,_amenities = amenities,_resources = resources,_packages = packages,_recentReviews = recentReviews;
   factory _VenueDetailPayload.fromJson(Map<String, dynamic> json) => _$VenueDetailPayloadFromJson(json);
 
 @override final  String id;
@@ -2016,6 +2326,7 @@ class _VenueDetailPayload implements VenueDetailPayload {
 @override@JsonKey() final  String address;
 @override@JsonKey() final  String city;
 @override@JsonKey() final  String locality;
+@override final  String? googleMapsUrl;
 @override final  double? lat;
 @override final  double? lng;
 @override@JsonKey() final  String timezone;
@@ -2072,18 +2383,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VenueDetailPayload&&(identical(other.id, id) || other.id == id)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.address, address) || other.address == address)&&(identical(other.city, city) || other.city == city)&&(identical(other.locality, locality) || other.locality == locality)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.timezone, timezone) || other.timezone == timezone)&&(identical(other.supportPhone, supportPhone) || other.supportPhone == supportPhone)&&const DeepCollectionEquality().equals(other.photos, _photos)&&const DeepCollectionEquality().equals(other.amenities, _amenities)&&(identical(other.ratingAvg, ratingAvg) || other.ratingAvg == ratingAvg)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount)&&(identical(other.policies, policies) || other.policies == policies)&&const DeepCollectionEquality().equals(other.resources, _resources)&&const DeepCollectionEquality().equals(other.packages, _packages)&&const DeepCollectionEquality().equals(other.recentReviews, _recentReviews));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VenueDetailPayload&&(identical(other.id, id) || other.id == id)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.address, address) || other.address == address)&&(identical(other.city, city) || other.city == city)&&(identical(other.locality, locality) || other.locality == locality)&&(identical(other.googleMapsUrl, googleMapsUrl) || other.googleMapsUrl == googleMapsUrl)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.timezone, timezone) || other.timezone == timezone)&&(identical(other.supportPhone, supportPhone) || other.supportPhone == supportPhone)&&const DeepCollectionEquality().equals(other.photos, _photos)&&const DeepCollectionEquality().equals(other.amenities, _amenities)&&(identical(other.ratingAvg, ratingAvg) || other.ratingAvg == ratingAvg)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount)&&(identical(other.policies, policies) || other.policies == policies)&&const DeepCollectionEquality().equals(other.resources, _resources)&&const DeepCollectionEquality().equals(other.packages, _packages)&&const DeepCollectionEquality().equals(other.recentReviews, _recentReviews));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,id,slug,name,description,address,city,locality,lat,lng,timezone,supportPhone,const DeepCollectionEquality().hash(_photos),const DeepCollectionEquality().hash(_amenities),ratingAvg,ratingCount,policies,const DeepCollectionEquality().hash(_resources),const DeepCollectionEquality().hash(_packages),const DeepCollectionEquality().hash(_recentReviews)]);
+    return Object.hashAll([runtimeType,id,slug,name,description,address,city,locality,googleMapsUrl,lat,lng,timezone,supportPhone,const DeepCollectionEquality().hash(_photos),const DeepCollectionEquality().hash(_amenities),ratingAvg,ratingCount,policies,const DeepCollectionEquality().hash(_resources),const DeepCollectionEquality().hash(_packages),const DeepCollectionEquality().hash(_recentReviews)]);
 }
 
 @override
 String toString() {
-    return 'VenueDetailPayload(id: $id, slug: $slug, name: $name, description: $description, address: $address, city: $city, locality: $locality, lat: $lat, lng: $lng, timezone: $timezone, supportPhone: $supportPhone, photos: $photos, amenities: $amenities, ratingAvg: $ratingAvg, ratingCount: $ratingCount, policies: $policies, resources: $resources, packages: $packages, recentReviews: $recentReviews)';
+    return 'VenueDetailPayload(id: $id, slug: $slug, name: $name, description: $description, address: $address, city: $city, locality: $locality, googleMapsUrl: $googleMapsUrl, lat: $lat, lng: $lng, timezone: $timezone, supportPhone: $supportPhone, photos: $photos, amenities: $amenities, ratingAvg: $ratingAvg, ratingCount: $ratingCount, policies: $policies, resources: $resources, packages: $packages, recentReviews: $recentReviews)';
 }
 
 
@@ -2094,7 +2405,7 @@ abstract mixin class _$VenueDetailPayloadCopyWith<$Res> implements $VenueDetailP
   factory _$VenueDetailPayloadCopyWith(_VenueDetailPayload value, $Res Function(_VenueDetailPayload) _then) = __$VenueDetailPayloadCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String slug, String name, String description, String address, String city, String locality, double? lat, double? lng, String timezone, String supportPhone, List<String> photos, List<String> amenities, double ratingAvg, int ratingCount, VenuePolicies policies, List<VenueResource> resources, List<VenuePackage> packages, List<VerifiedReview> recentReviews
+ String id, String slug, String name, String description, String address, String city, String locality, String? googleMapsUrl, double? lat, double? lng, String timezone, String supportPhone, List<String> photos, List<String> amenities, double ratingAvg, int ratingCount, VenuePolicies policies, List<VenueResource> resources, List<VenuePackage> packages, List<VerifiedReview> recentReviews
 });
 
 
@@ -2111,7 +2422,7 @@ class __$VenueDetailPayloadCopyWithImpl<$Res>
 
 /// Create a copy of VenueDetailPayload
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? description = null,Object? address = null,Object? city = null,Object? locality = null,Object? lat = freezed,Object? lng = freezed,Object? timezone = null,Object? supportPhone = null,Object? photos = null,Object? amenities = null,Object? ratingAvg = null,Object? ratingCount = null,Object? policies = null,Object? resources = null,Object? packages = null,Object? recentReviews = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? description = null,Object? address = null,Object? city = null,Object? locality = null,Object? googleMapsUrl = freezed,Object? lat = freezed,Object? lng = freezed,Object? timezone = null,Object? supportPhone = null,Object? photos = null,Object? amenities = null,Object? ratingAvg = null,Object? ratingCount = null,Object? policies = null,Object? resources = null,Object? packages = null,Object? recentReviews = null,}) {
   return _then(_VenueDetailPayload(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
@@ -2120,7 +2431,8 @@ as String,description: null == description ? _self.description : description // 
 as String,address: null == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
 as String,city: null == city ? _self.city : city // ignore: cast_nullable_to_non_nullable
 as String,locality: null == locality ? _self.locality : locality // ignore: cast_nullable_to_non_nullable
-as String,lat: freezed == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
+as String,googleMapsUrl: freezed == googleMapsUrl ? _self.googleMapsUrl : googleMapsUrl // ignore: cast_nullable_to_non_nullable
+as String?,lat: freezed == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
 as double?,lng: freezed == lng ? _self.lng : lng // ignore: cast_nullable_to_non_nullable
 as double?,timezone: null == timezone ? _self.timezone : timezone // ignore: cast_nullable_to_non_nullable
 as String,supportPhone: null == supportPhone ? _self.supportPhone : supportPhone // ignore: cast_nullable_to_non_nullable
@@ -2431,7 +2743,7 @@ as bool,
 /// @nodoc
 mixin _$PackageSlotRate {
 
- int get offsetMinutes; int get ratePerHourPaise; bool get isPeak;
+ int get offsetMinutes; int get ratePerHourPaise; int get effectiveRatePerHourPaise; int get effectiveSlotPricePaise; int get resourceFactor; bool get isPeak;
 /// Create a copy of PackageSlotRate
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2445,20 +2757,20 @@ $PackageSlotRateCopyWith<PackageSlotRate> get copyWith => _$PackageSlotRateCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as PackageSlotRate;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PackageSlotRate&&(identical(other.offsetMinutes, _this.offsetMinutes) || other.offsetMinutes == _this.offsetMinutes)&&(identical(other.ratePerHourPaise, _this.ratePerHourPaise) || other.ratePerHourPaise == _this.ratePerHourPaise)&&(identical(other.isPeak, _this.isPeak) || other.isPeak == _this.isPeak));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PackageSlotRate&&(identical(other.offsetMinutes, _this.offsetMinutes) || other.offsetMinutes == _this.offsetMinutes)&&(identical(other.ratePerHourPaise, _this.ratePerHourPaise) || other.ratePerHourPaise == _this.ratePerHourPaise)&&(identical(other.effectiveRatePerHourPaise, _this.effectiveRatePerHourPaise) || other.effectiveRatePerHourPaise == _this.effectiveRatePerHourPaise)&&(identical(other.effectiveSlotPricePaise, _this.effectiveSlotPricePaise) || other.effectiveSlotPricePaise == _this.effectiveSlotPricePaise)&&(identical(other.resourceFactor, _this.resourceFactor) || other.resourceFactor == _this.resourceFactor)&&(identical(other.isPeak, _this.isPeak) || other.isPeak == _this.isPeak));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PackageSlotRate;
-  return Object.hash(runtimeType,_this.offsetMinutes,_this.ratePerHourPaise,_this.isPeak);
+  return Object.hash(runtimeType,_this.offsetMinutes,_this.ratePerHourPaise,_this.effectiveRatePerHourPaise,_this.effectiveSlotPricePaise,_this.resourceFactor,_this.isPeak);
 }
 
 @override
 String toString() {
   final _this = this as PackageSlotRate;
-  return 'PackageSlotRate(offsetMinutes: ${_this.offsetMinutes}, ratePerHourPaise: ${_this.ratePerHourPaise}, isPeak: ${_this.isPeak})';
+  return 'PackageSlotRate(offsetMinutes: ${_this.offsetMinutes}, ratePerHourPaise: ${_this.ratePerHourPaise}, effectiveRatePerHourPaise: ${_this.effectiveRatePerHourPaise}, effectiveSlotPricePaise: ${_this.effectiveSlotPricePaise}, resourceFactor: ${_this.resourceFactor}, isPeak: ${_this.isPeak})';
 }
 
 
@@ -2469,7 +2781,7 @@ abstract mixin class $PackageSlotRateCopyWith<$Res>  {
   factory $PackageSlotRateCopyWith(PackageSlotRate value, $Res Function(PackageSlotRate) _then) = _$PackageSlotRateCopyWithImpl;
 @useResult
 $Res call({
- int offsetMinutes, int ratePerHourPaise, bool isPeak
+ int offsetMinutes, int ratePerHourPaise, int effectiveRatePerHourPaise, int effectiveSlotPricePaise, int resourceFactor, bool isPeak
 });
 
 
@@ -2486,10 +2798,13 @@ class _$PackageSlotRateCopyWithImpl<$Res>
 
 /// Create a copy of PackageSlotRate
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? offsetMinutes = null,Object? ratePerHourPaise = null,Object? isPeak = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? offsetMinutes = null,Object? ratePerHourPaise = null,Object? effectiveRatePerHourPaise = null,Object? effectiveSlotPricePaise = null,Object? resourceFactor = null,Object? isPeak = null,}) {
   return _then(PackageSlotRate(
 offsetMinutes: null == offsetMinutes ? _self.offsetMinutes : offsetMinutes // ignore: cast_nullable_to_non_nullable
 as int,ratePerHourPaise: null == ratePerHourPaise ? _self.ratePerHourPaise : ratePerHourPaise // ignore: cast_nullable_to_non_nullable
+as int,effectiveRatePerHourPaise: null == effectiveRatePerHourPaise ? _self.effectiveRatePerHourPaise : effectiveRatePerHourPaise // ignore: cast_nullable_to_non_nullable
+as int,effectiveSlotPricePaise: null == effectiveSlotPricePaise ? _self.effectiveSlotPricePaise : effectiveSlotPricePaise // ignore: cast_nullable_to_non_nullable
+as int,resourceFactor: null == resourceFactor ? _self.resourceFactor : resourceFactor // ignore: cast_nullable_to_non_nullable
 as int,isPeak: null == isPeak ? _self.isPeak : isPeak // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -2576,10 +2891,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int offsetMinutes,  int ratePerHourPaise,  bool isPeak)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int offsetMinutes,  int ratePerHourPaise,  int effectiveRatePerHourPaise,  int effectiveSlotPricePaise,  int resourceFactor,  bool isPeak)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PackageSlotRate() when $default != null:
-return $default(_that.offsetMinutes,_that.ratePerHourPaise,_that.isPeak);case _:
+return $default(_that.offsetMinutes,_that.ratePerHourPaise,_that.effectiveRatePerHourPaise,_that.effectiveSlotPricePaise,_that.resourceFactor,_that.isPeak);case _:
   return orElse();
 
 }
@@ -2597,10 +2912,10 @@ return $default(_that.offsetMinutes,_that.ratePerHourPaise,_that.isPeak);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int offsetMinutes,  int ratePerHourPaise,  bool isPeak)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int offsetMinutes,  int ratePerHourPaise,  int effectiveRatePerHourPaise,  int effectiveSlotPricePaise,  int resourceFactor,  bool isPeak)  $default,) {final _that = this;
 switch (_that) {
 case _PackageSlotRate():
-return $default(_that.offsetMinutes,_that.ratePerHourPaise,_that.isPeak);case _:
+return $default(_that.offsetMinutes,_that.ratePerHourPaise,_that.effectiveRatePerHourPaise,_that.effectiveSlotPricePaise,_that.resourceFactor,_that.isPeak);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2617,10 +2932,10 @@ return $default(_that.offsetMinutes,_that.ratePerHourPaise,_that.isPeak);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int offsetMinutes,  int ratePerHourPaise,  bool isPeak)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int offsetMinutes,  int ratePerHourPaise,  int effectiveRatePerHourPaise,  int effectiveSlotPricePaise,  int resourceFactor,  bool isPeak)?  $default,) {final _that = this;
 switch (_that) {
 case _PackageSlotRate() when $default != null:
-return $default(_that.offsetMinutes,_that.ratePerHourPaise,_that.isPeak);case _:
+return $default(_that.offsetMinutes,_that.ratePerHourPaise,_that.effectiveRatePerHourPaise,_that.effectiveSlotPricePaise,_that.resourceFactor,_that.isPeak);case _:
   return null;
 
 }
@@ -2632,11 +2947,14 @@ return $default(_that.offsetMinutes,_that.ratePerHourPaise,_that.isPeak);case _:
 @JsonSerializable()
 
 class _PackageSlotRate implements PackageSlotRate {
-  const _PackageSlotRate({required this.offsetMinutes, this.ratePerHourPaise = 0, this.isPeak = false});
+  const _PackageSlotRate({required this.offsetMinutes, this.ratePerHourPaise = 0, this.effectiveRatePerHourPaise = 0, this.effectiveSlotPricePaise = 0, this.resourceFactor = 1, this.isPeak = false});
   factory _PackageSlotRate.fromJson(Map<String, dynamic> json) => _$PackageSlotRateFromJson(json);
 
 @override final  int offsetMinutes;
 @override@JsonKey() final  int ratePerHourPaise;
+@override@JsonKey() final  int effectiveRatePerHourPaise;
+@override@JsonKey() final  int effectiveSlotPricePaise;
+@override@JsonKey() final  int resourceFactor;
 @override@JsonKey() final  bool isPeak;
 
 /// Create a copy of PackageSlotRate
@@ -2652,18 +2970,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PackageSlotRate&&(identical(other.offsetMinutes, offsetMinutes) || other.offsetMinutes == offsetMinutes)&&(identical(other.ratePerHourPaise, ratePerHourPaise) || other.ratePerHourPaise == ratePerHourPaise)&&(identical(other.isPeak, isPeak) || other.isPeak == isPeak));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PackageSlotRate&&(identical(other.offsetMinutes, offsetMinutes) || other.offsetMinutes == offsetMinutes)&&(identical(other.ratePerHourPaise, ratePerHourPaise) || other.ratePerHourPaise == ratePerHourPaise)&&(identical(other.effectiveRatePerHourPaise, effectiveRatePerHourPaise) || other.effectiveRatePerHourPaise == effectiveRatePerHourPaise)&&(identical(other.effectiveSlotPricePaise, effectiveSlotPricePaise) || other.effectiveSlotPricePaise == effectiveSlotPricePaise)&&(identical(other.resourceFactor, resourceFactor) || other.resourceFactor == resourceFactor)&&(identical(other.isPeak, isPeak) || other.isPeak == isPeak));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,offsetMinutes,ratePerHourPaise,isPeak);
+    return Object.hash(runtimeType,offsetMinutes,ratePerHourPaise,effectiveRatePerHourPaise,effectiveSlotPricePaise,resourceFactor,isPeak);
 }
 
 @override
 String toString() {
-    return 'PackageSlotRate(offsetMinutes: $offsetMinutes, ratePerHourPaise: $ratePerHourPaise, isPeak: $isPeak)';
+    return 'PackageSlotRate(offsetMinutes: $offsetMinutes, ratePerHourPaise: $ratePerHourPaise, effectiveRatePerHourPaise: $effectiveRatePerHourPaise, effectiveSlotPricePaise: $effectiveSlotPricePaise, resourceFactor: $resourceFactor, isPeak: $isPeak)';
 }
 
 
@@ -2674,7 +2992,7 @@ abstract mixin class _$PackageSlotRateCopyWith<$Res> implements $PackageSlotRate
   factory _$PackageSlotRateCopyWith(_PackageSlotRate value, $Res Function(_PackageSlotRate) _then) = __$PackageSlotRateCopyWithImpl;
 @override @useResult
 $Res call({
- int offsetMinutes, int ratePerHourPaise, bool isPeak
+ int offsetMinutes, int ratePerHourPaise, int effectiveRatePerHourPaise, int effectiveSlotPricePaise, int resourceFactor, bool isPeak
 });
 
 
@@ -2691,10 +3009,13 @@ class __$PackageSlotRateCopyWithImpl<$Res>
 
 /// Create a copy of PackageSlotRate
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? offsetMinutes = null,Object? ratePerHourPaise = null,Object? isPeak = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? offsetMinutes = null,Object? ratePerHourPaise = null,Object? effectiveRatePerHourPaise = null,Object? effectiveSlotPricePaise = null,Object? resourceFactor = null,Object? isPeak = null,}) {
   return _then(_PackageSlotRate(
 offsetMinutes: null == offsetMinutes ? _self.offsetMinutes : offsetMinutes // ignore: cast_nullable_to_non_nullable
 as int,ratePerHourPaise: null == ratePerHourPaise ? _self.ratePerHourPaise : ratePerHourPaise // ignore: cast_nullable_to_non_nullable
+as int,effectiveRatePerHourPaise: null == effectiveRatePerHourPaise ? _self.effectiveRatePerHourPaise : effectiveRatePerHourPaise // ignore: cast_nullable_to_non_nullable
+as int,effectiveSlotPricePaise: null == effectiveSlotPricePaise ? _self.effectiveSlotPricePaise : effectiveSlotPricePaise // ignore: cast_nullable_to_non_nullable
+as int,resourceFactor: null == resourceFactor ? _self.resourceFactor : resourceFactor // ignore: cast_nullable_to_non_nullable
 as int,isPeak: null == isPeak ? _self.isPeak : isPeak // ignore: cast_nullable_to_non_nullable
 as bool,
   ));

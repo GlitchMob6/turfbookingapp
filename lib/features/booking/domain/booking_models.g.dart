@@ -6,6 +6,26 @@ part of 'booking_models.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+_QuoteBreakdownLine _$QuoteBreakdownLineFromJson(Map<String, dynamic> json) =>
+    _QuoteBreakdownLine(
+      label: json['label'] as String? ?? '',
+      offsetStartMinutes: (json['offsetStartMinutes'] as num?)?.toInt() ?? 0,
+      offsetEndMinutes: (json['offsetEndMinutes'] as num?)?.toInt() ?? 0,
+      ratePerHourPaise: (json['ratePerHourPaise'] as num?)?.toInt() ?? 0,
+      amountPaise: (json['amountPaise'] as num?)?.toInt() ?? 0,
+      isPeak: json['isPeak'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$QuoteBreakdownLineToJson(_QuoteBreakdownLine instance) =>
+    <String, dynamic>{
+      'label': instance.label,
+      'offsetStartMinutes': instance.offsetStartMinutes,
+      'offsetEndMinutes': instance.offsetEndMinutes,
+      'ratePerHourPaise': instance.ratePerHourPaise,
+      'amountPaise': instance.amountPaise,
+      'isPeak': instance.isPeak,
+    };
+
 _MarketplaceQuote _$MarketplaceQuoteFromJson(Map<String, dynamic> json) =>
     _MarketplaceQuote(
       venueId: json['venueId'] as String,
@@ -20,6 +40,13 @@ _MarketplaceQuote _$MarketplaceQuoteFromJson(Map<String, dynamic> json) =>
           (json['suggestedReservationFeePaise'] as num).toInt(),
       remainingPayableIfFeePaidPaise:
           (json['remainingPayableIfFeePaidPaise'] as num).toInt(),
+      breakdown:
+          (json['breakdown'] as List<dynamic>?)
+              ?.map(
+                (e) => QuoteBreakdownLine.fromJson(e as Map<String, dynamic>),
+              )
+              .toList() ??
+          const [],
     );
 
 Map<String, dynamic> _$MarketplaceQuoteToJson(_MarketplaceQuote instance) =>
@@ -34,6 +61,7 @@ Map<String, dynamic> _$MarketplaceQuoteToJson(_MarketplaceQuote instance) =>
       'reservationFeeMode': instance.reservationFeeMode,
       'suggestedReservationFeePaise': instance.suggestedReservationFeePaise,
       'remainingPayableIfFeePaidPaise': instance.remainingPayableIfFeePaidPaise,
+      'breakdown': instance.breakdown,
     };
 
 _MarketplaceBooking _$MarketplaceBookingFromJson(Map<String, dynamic> json) =>
@@ -41,6 +69,8 @@ _MarketplaceBooking _$MarketplaceBookingFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       bookingCode: json['bookingCode'] as String,
       venueId: json['venueId'] as String,
+      venueName: json['venueName'] as String? ?? '',
+      venueSlug: json['venueSlug'] as String? ?? '',
       packageId: json['packageId'] as String,
       venueTimezone: json['venueTimezone'] as String? ?? 'Asia/Kolkata',
       businessDate: json['businessDate'] as String,
@@ -74,6 +104,8 @@ Map<String, dynamic> _$MarketplaceBookingToJson(_MarketplaceBooking instance) =>
       'id': instance.id,
       'bookingCode': instance.bookingCode,
       'venueId': instance.venueId,
+      'venueName': instance.venueName,
+      'venueSlug': instance.venueSlug,
       'packageId': instance.packageId,
       'venueTimezone': instance.venueTimezone,
       'businessDate': instance.businessDate,

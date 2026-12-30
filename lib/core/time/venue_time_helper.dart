@@ -27,15 +27,21 @@ class VenueTimeHelper {
     };
   }
 
+  static String formatClock12(DateTime wallClock) {
+    final h12 = wallClock.hour % 12 == 0 ? 12 : wallClock.hour % 12;
+    final mm = wallClock.minute.toString().padLeft(2, '0');
+    final suffix = wallClock.hour < 12 ? 'am' : 'pm';
+    return '$h12:$mm$suffix';
+  }
+
   static String formatTimeRange(
     DateTime startUtc,
     DateTime endUtc,
     String venueTimezone,
   ) {
-    final fmt = DateFormat('hh:mm a');
     final s = toDisplayLocal(startUtc, venueTimezone);
     final e = toDisplayLocal(endUtc, venueTimezone);
-    return '${fmt.format(s)} – ${fmt.format(e)} ${timezoneAbbrev(venueTimezone)}';
+    return '${formatClock12(s)} to ${formatClock12(e)} ${timezoneAbbrev(venueTimezone)}';
   }
 
   static String formatDateShort(String yyyyMmDd) {

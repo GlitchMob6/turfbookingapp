@@ -54,6 +54,7 @@ class DiscoveryRepository {
           if (filter.minRating != null) 'minRating': filter.minRating,
           if (filter.amenities.isNotEmpty)
             'amenities': filter.amenities.join(','),
+          'includeQuickSlots': 'true',
           'sort': filter.sort,
         },
       );

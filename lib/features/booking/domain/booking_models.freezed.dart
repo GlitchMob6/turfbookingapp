@@ -14,9 +14,294 @@ part of 'booking_models.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
+mixin _$QuoteBreakdownLine {
+
+ String get label; int get offsetStartMinutes; int get offsetEndMinutes; int get ratePerHourPaise; int get amountPaise; bool get isPeak;
+/// Create a copy of QuoteBreakdownLine
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$QuoteBreakdownLineCopyWith<QuoteBreakdownLine> get copyWith => _$QuoteBreakdownLineCopyWithImpl<QuoteBreakdownLine>(this as QuoteBreakdownLine, _$identity);
+
+  /// Serializes this QuoteBreakdownLine to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as QuoteBreakdownLine;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuoteBreakdownLine&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.offsetStartMinutes, _this.offsetStartMinutes) || other.offsetStartMinutes == _this.offsetStartMinutes)&&(identical(other.offsetEndMinutes, _this.offsetEndMinutes) || other.offsetEndMinutes == _this.offsetEndMinutes)&&(identical(other.ratePerHourPaise, _this.ratePerHourPaise) || other.ratePerHourPaise == _this.ratePerHourPaise)&&(identical(other.amountPaise, _this.amountPaise) || other.amountPaise == _this.amountPaise)&&(identical(other.isPeak, _this.isPeak) || other.isPeak == _this.isPeak));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as QuoteBreakdownLine;
+  return Object.hash(runtimeType,_this.label,_this.offsetStartMinutes,_this.offsetEndMinutes,_this.ratePerHourPaise,_this.amountPaise,_this.isPeak);
+}
+
+@override
+String toString() {
+  final _this = this as QuoteBreakdownLine;
+  return 'QuoteBreakdownLine(label: ${_this.label}, offsetStartMinutes: ${_this.offsetStartMinutes}, offsetEndMinutes: ${_this.offsetEndMinutes}, ratePerHourPaise: ${_this.ratePerHourPaise}, amountPaise: ${_this.amountPaise}, isPeak: ${_this.isPeak})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $QuoteBreakdownLineCopyWith<$Res>  {
+  factory $QuoteBreakdownLineCopyWith(QuoteBreakdownLine value, $Res Function(QuoteBreakdownLine) _then) = _$QuoteBreakdownLineCopyWithImpl;
+@useResult
+$Res call({
+ String label, int offsetStartMinutes, int offsetEndMinutes, int ratePerHourPaise, int amountPaise, bool isPeak
+});
+
+
+
+
+}
+/// @nodoc
+class _$QuoteBreakdownLineCopyWithImpl<$Res>
+    implements $QuoteBreakdownLineCopyWith<$Res> {
+  _$QuoteBreakdownLineCopyWithImpl(this._self, this._then);
+
+  final QuoteBreakdownLine _self;
+  final $Res Function(QuoteBreakdownLine) _then;
+
+/// Create a copy of QuoteBreakdownLine
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? label = null,Object? offsetStartMinutes = null,Object? offsetEndMinutes = null,Object? ratePerHourPaise = null,Object? amountPaise = null,Object? isPeak = null,}) {
+  return _then(QuoteBreakdownLine(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,offsetStartMinutes: null == offsetStartMinutes ? _self.offsetStartMinutes : offsetStartMinutes // ignore: cast_nullable_to_non_nullable
+as int,offsetEndMinutes: null == offsetEndMinutes ? _self.offsetEndMinutes : offsetEndMinutes // ignore: cast_nullable_to_non_nullable
+as int,ratePerHourPaise: null == ratePerHourPaise ? _self.ratePerHourPaise : ratePerHourPaise // ignore: cast_nullable_to_non_nullable
+as int,amountPaise: null == amountPaise ? _self.amountPaise : amountPaise // ignore: cast_nullable_to_non_nullable
+as int,isPeak: null == isPeak ? _self.isPeak : isPeak // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [QuoteBreakdownLine].
+extension QuoteBreakdownLinePatterns on QuoteBreakdownLine {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _QuoteBreakdownLine value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _QuoteBreakdownLine() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _QuoteBreakdownLine value)  $default,){
+final _that = this;
+switch (_that) {
+case _QuoteBreakdownLine():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _QuoteBreakdownLine value)?  $default,){
+final _that = this;
+switch (_that) {
+case _QuoteBreakdownLine() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String label,  int offsetStartMinutes,  int offsetEndMinutes,  int ratePerHourPaise,  int amountPaise,  bool isPeak)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _QuoteBreakdownLine() when $default != null:
+return $default(_that.label,_that.offsetStartMinutes,_that.offsetEndMinutes,_that.ratePerHourPaise,_that.amountPaise,_that.isPeak);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String label,  int offsetStartMinutes,  int offsetEndMinutes,  int ratePerHourPaise,  int amountPaise,  bool isPeak)  $default,) {final _that = this;
+switch (_that) {
+case _QuoteBreakdownLine():
+return $default(_that.label,_that.offsetStartMinutes,_that.offsetEndMinutes,_that.ratePerHourPaise,_that.amountPaise,_that.isPeak);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String label,  int offsetStartMinutes,  int offsetEndMinutes,  int ratePerHourPaise,  int amountPaise,  bool isPeak)?  $default,) {final _that = this;
+switch (_that) {
+case _QuoteBreakdownLine() when $default != null:
+return $default(_that.label,_that.offsetStartMinutes,_that.offsetEndMinutes,_that.ratePerHourPaise,_that.amountPaise,_that.isPeak);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _QuoteBreakdownLine implements QuoteBreakdownLine {
+  const _QuoteBreakdownLine({this.label = '', this.offsetStartMinutes = 0, this.offsetEndMinutes = 0, this.ratePerHourPaise = 0, this.amountPaise = 0, this.isPeak = false});
+  factory _QuoteBreakdownLine.fromJson(Map<String, dynamic> json) => _$QuoteBreakdownLineFromJson(json);
+
+@override@JsonKey() final  String label;
+@override@JsonKey() final  int offsetStartMinutes;
+@override@JsonKey() final  int offsetEndMinutes;
+@override@JsonKey() final  int ratePerHourPaise;
+@override@JsonKey() final  int amountPaise;
+@override@JsonKey() final  bool isPeak;
+
+/// Create a copy of QuoteBreakdownLine
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$QuoteBreakdownLineCopyWith<_QuoteBreakdownLine> get copyWith => __$QuoteBreakdownLineCopyWithImpl<_QuoteBreakdownLine>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$QuoteBreakdownLineToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuoteBreakdownLine&&(identical(other.label, label) || other.label == label)&&(identical(other.offsetStartMinutes, offsetStartMinutes) || other.offsetStartMinutes == offsetStartMinutes)&&(identical(other.offsetEndMinutes, offsetEndMinutes) || other.offsetEndMinutes == offsetEndMinutes)&&(identical(other.ratePerHourPaise, ratePerHourPaise) || other.ratePerHourPaise == ratePerHourPaise)&&(identical(other.amountPaise, amountPaise) || other.amountPaise == amountPaise)&&(identical(other.isPeak, isPeak) || other.isPeak == isPeak));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,label,offsetStartMinutes,offsetEndMinutes,ratePerHourPaise,amountPaise,isPeak);
+}
+
+@override
+String toString() {
+    return 'QuoteBreakdownLine(label: $label, offsetStartMinutes: $offsetStartMinutes, offsetEndMinutes: $offsetEndMinutes, ratePerHourPaise: $ratePerHourPaise, amountPaise: $amountPaise, isPeak: $isPeak)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$QuoteBreakdownLineCopyWith<$Res> implements $QuoteBreakdownLineCopyWith<$Res> {
+  factory _$QuoteBreakdownLineCopyWith(_QuoteBreakdownLine value, $Res Function(_QuoteBreakdownLine) _then) = __$QuoteBreakdownLineCopyWithImpl;
+@override @useResult
+$Res call({
+ String label, int offsetStartMinutes, int offsetEndMinutes, int ratePerHourPaise, int amountPaise, bool isPeak
+});
+
+
+
+
+}
+/// @nodoc
+class __$QuoteBreakdownLineCopyWithImpl<$Res>
+    implements _$QuoteBreakdownLineCopyWith<$Res> {
+  __$QuoteBreakdownLineCopyWithImpl(this._self, this._then);
+
+  final _QuoteBreakdownLine _self;
+  final $Res Function(_QuoteBreakdownLine) _then;
+
+/// Create a copy of QuoteBreakdownLine
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? offsetStartMinutes = null,Object? offsetEndMinutes = null,Object? ratePerHourPaise = null,Object? amountPaise = null,Object? isPeak = null,}) {
+  return _then(_QuoteBreakdownLine(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,offsetStartMinutes: null == offsetStartMinutes ? _self.offsetStartMinutes : offsetStartMinutes // ignore: cast_nullable_to_non_nullable
+as int,offsetEndMinutes: null == offsetEndMinutes ? _self.offsetEndMinutes : offsetEndMinutes // ignore: cast_nullable_to_non_nullable
+as int,ratePerHourPaise: null == ratePerHourPaise ? _self.ratePerHourPaise : ratePerHourPaise // ignore: cast_nullable_to_non_nullable
+as int,amountPaise: null == amountPaise ? _self.amountPaise : amountPaise // ignore: cast_nullable_to_non_nullable
+as int,isPeak: null == isPeak ? _self.isPeak : isPeak // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$MarketplaceQuote {
 
- String get venueId; String get packageId; String get dayType; int get durationMinutes; int get subtotalPaise; int get discountPaise; int get totalPaise; String get reservationFeeMode; int get suggestedReservationFeePaise; int get remainingPayableIfFeePaidPaise;
+ String get venueId; String get packageId; String get dayType; int get durationMinutes; int get subtotalPaise; int get discountPaise; int get totalPaise; String get reservationFeeMode; int get suggestedReservationFeePaise; int get remainingPayableIfFeePaidPaise; List<QuoteBreakdownLine> get breakdown;
 /// Create a copy of MarketplaceQuote
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +315,20 @@ $MarketplaceQuoteCopyWith<MarketplaceQuote> get copyWith => _$MarketplaceQuoteCo
 @override
 bool operator ==(Object other) {
   final _this = this as MarketplaceQuote;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MarketplaceQuote&&(identical(other.venueId, _this.venueId) || other.venueId == _this.venueId)&&(identical(other.packageId, _this.packageId) || other.packageId == _this.packageId)&&(identical(other.dayType, _this.dayType) || other.dayType == _this.dayType)&&(identical(other.durationMinutes, _this.durationMinutes) || other.durationMinutes == _this.durationMinutes)&&(identical(other.subtotalPaise, _this.subtotalPaise) || other.subtotalPaise == _this.subtotalPaise)&&(identical(other.discountPaise, _this.discountPaise) || other.discountPaise == _this.discountPaise)&&(identical(other.totalPaise, _this.totalPaise) || other.totalPaise == _this.totalPaise)&&(identical(other.reservationFeeMode, _this.reservationFeeMode) || other.reservationFeeMode == _this.reservationFeeMode)&&(identical(other.suggestedReservationFeePaise, _this.suggestedReservationFeePaise) || other.suggestedReservationFeePaise == _this.suggestedReservationFeePaise)&&(identical(other.remainingPayableIfFeePaidPaise, _this.remainingPayableIfFeePaidPaise) || other.remainingPayableIfFeePaidPaise == _this.remainingPayableIfFeePaidPaise));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MarketplaceQuote&&(identical(other.venueId, _this.venueId) || other.venueId == _this.venueId)&&(identical(other.packageId, _this.packageId) || other.packageId == _this.packageId)&&(identical(other.dayType, _this.dayType) || other.dayType == _this.dayType)&&(identical(other.durationMinutes, _this.durationMinutes) || other.durationMinutes == _this.durationMinutes)&&(identical(other.subtotalPaise, _this.subtotalPaise) || other.subtotalPaise == _this.subtotalPaise)&&(identical(other.discountPaise, _this.discountPaise) || other.discountPaise == _this.discountPaise)&&(identical(other.totalPaise, _this.totalPaise) || other.totalPaise == _this.totalPaise)&&(identical(other.reservationFeeMode, _this.reservationFeeMode) || other.reservationFeeMode == _this.reservationFeeMode)&&(identical(other.suggestedReservationFeePaise, _this.suggestedReservationFeePaise) || other.suggestedReservationFeePaise == _this.suggestedReservationFeePaise)&&(identical(other.remainingPayableIfFeePaidPaise, _this.remainingPayableIfFeePaidPaise) || other.remainingPayableIfFeePaidPaise == _this.remainingPayableIfFeePaidPaise)&&const DeepCollectionEquality().equals(other.breakdown, _this.breakdown));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as MarketplaceQuote;
-  return Object.hash(runtimeType,_this.venueId,_this.packageId,_this.dayType,_this.durationMinutes,_this.subtotalPaise,_this.discountPaise,_this.totalPaise,_this.reservationFeeMode,_this.suggestedReservationFeePaise,_this.remainingPayableIfFeePaidPaise);
+  return Object.hash(runtimeType,_this.venueId,_this.packageId,_this.dayType,_this.durationMinutes,_this.subtotalPaise,_this.discountPaise,_this.totalPaise,_this.reservationFeeMode,_this.suggestedReservationFeePaise,_this.remainingPayableIfFeePaidPaise,const DeepCollectionEquality().hash(_this.breakdown));
 }
 
 @override
 String toString() {
   final _this = this as MarketplaceQuote;
-  return 'MarketplaceQuote(venueId: ${_this.venueId}, packageId: ${_this.packageId}, dayType: ${_this.dayType}, durationMinutes: ${_this.durationMinutes}, subtotalPaise: ${_this.subtotalPaise}, discountPaise: ${_this.discountPaise}, totalPaise: ${_this.totalPaise}, reservationFeeMode: ${_this.reservationFeeMode}, suggestedReservationFeePaise: ${_this.suggestedReservationFeePaise}, remainingPayableIfFeePaidPaise: ${_this.remainingPayableIfFeePaidPaise})';
+  return 'MarketplaceQuote(venueId: ${_this.venueId}, packageId: ${_this.packageId}, dayType: ${_this.dayType}, durationMinutes: ${_this.durationMinutes}, subtotalPaise: ${_this.subtotalPaise}, discountPaise: ${_this.discountPaise}, totalPaise: ${_this.totalPaise}, reservationFeeMode: ${_this.reservationFeeMode}, suggestedReservationFeePaise: ${_this.suggestedReservationFeePaise}, remainingPayableIfFeePaidPaise: ${_this.remainingPayableIfFeePaidPaise}, breakdown: ${_this.breakdown})';
 }
 
 
@@ -54,7 +339,7 @@ abstract mixin class $MarketplaceQuoteCopyWith<$Res>  {
   factory $MarketplaceQuoteCopyWith(MarketplaceQuote value, $Res Function(MarketplaceQuote) _then) = _$MarketplaceQuoteCopyWithImpl;
 @useResult
 $Res call({
- String venueId, String packageId, String dayType, int durationMinutes, int subtotalPaise, int discountPaise, int totalPaise, String reservationFeeMode, int suggestedReservationFeePaise, int remainingPayableIfFeePaidPaise
+ String venueId, String packageId, String dayType, int durationMinutes, int subtotalPaise, int discountPaise, int totalPaise, String reservationFeeMode, int suggestedReservationFeePaise, int remainingPayableIfFeePaidPaise, List<QuoteBreakdownLine> breakdown
 });
 
 
@@ -71,7 +356,7 @@ class _$MarketplaceQuoteCopyWithImpl<$Res>
 
 /// Create a copy of MarketplaceQuote
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? venueId = null,Object? packageId = null,Object? dayType = null,Object? durationMinutes = null,Object? subtotalPaise = null,Object? discountPaise = null,Object? totalPaise = null,Object? reservationFeeMode = null,Object? suggestedReservationFeePaise = null,Object? remainingPayableIfFeePaidPaise = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? venueId = null,Object? packageId = null,Object? dayType = null,Object? durationMinutes = null,Object? subtotalPaise = null,Object? discountPaise = null,Object? totalPaise = null,Object? reservationFeeMode = null,Object? suggestedReservationFeePaise = null,Object? remainingPayableIfFeePaidPaise = null,Object? breakdown = null,}) {
   return _then(MarketplaceQuote(
 venueId: null == venueId ? _self.venueId : venueId // ignore: cast_nullable_to_non_nullable
 as String,packageId: null == packageId ? _self.packageId : packageId // ignore: cast_nullable_to_non_nullable
@@ -83,7 +368,8 @@ as int,totalPaise: null == totalPaise ? _self.totalPaise : totalPaise // ignore:
 as int,reservationFeeMode: null == reservationFeeMode ? _self.reservationFeeMode : reservationFeeMode // ignore: cast_nullable_to_non_nullable
 as String,suggestedReservationFeePaise: null == suggestedReservationFeePaise ? _self.suggestedReservationFeePaise : suggestedReservationFeePaise // ignore: cast_nullable_to_non_nullable
 as int,remainingPayableIfFeePaidPaise: null == remainingPayableIfFeePaidPaise ? _self.remainingPayableIfFeePaidPaise : remainingPayableIfFeePaidPaise // ignore: cast_nullable_to_non_nullable
-as int,
+as int,breakdown: null == breakdown ? _self.breakdown : breakdown // ignore: cast_nullable_to_non_nullable
+as List<QuoteBreakdownLine>,
   ));
 }
 
@@ -168,10 +454,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String venueId,  String packageId,  String dayType,  int durationMinutes,  int subtotalPaise,  int discountPaise,  int totalPaise,  String reservationFeeMode,  int suggestedReservationFeePaise,  int remainingPayableIfFeePaidPaise)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String venueId,  String packageId,  String dayType,  int durationMinutes,  int subtotalPaise,  int discountPaise,  int totalPaise,  String reservationFeeMode,  int suggestedReservationFeePaise,  int remainingPayableIfFeePaidPaise,  List<QuoteBreakdownLine> breakdown)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MarketplaceQuote() when $default != null:
-return $default(_that.venueId,_that.packageId,_that.dayType,_that.durationMinutes,_that.subtotalPaise,_that.discountPaise,_that.totalPaise,_that.reservationFeeMode,_that.suggestedReservationFeePaise,_that.remainingPayableIfFeePaidPaise);case _:
+return $default(_that.venueId,_that.packageId,_that.dayType,_that.durationMinutes,_that.subtotalPaise,_that.discountPaise,_that.totalPaise,_that.reservationFeeMode,_that.suggestedReservationFeePaise,_that.remainingPayableIfFeePaidPaise,_that.breakdown);case _:
   return orElse();
 
 }
@@ -189,10 +475,10 @@ return $default(_that.venueId,_that.packageId,_that.dayType,_that.durationMinute
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String venueId,  String packageId,  String dayType,  int durationMinutes,  int subtotalPaise,  int discountPaise,  int totalPaise,  String reservationFeeMode,  int suggestedReservationFeePaise,  int remainingPayableIfFeePaidPaise)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String venueId,  String packageId,  String dayType,  int durationMinutes,  int subtotalPaise,  int discountPaise,  int totalPaise,  String reservationFeeMode,  int suggestedReservationFeePaise,  int remainingPayableIfFeePaidPaise,  List<QuoteBreakdownLine> breakdown)  $default,) {final _that = this;
 switch (_that) {
 case _MarketplaceQuote():
-return $default(_that.venueId,_that.packageId,_that.dayType,_that.durationMinutes,_that.subtotalPaise,_that.discountPaise,_that.totalPaise,_that.reservationFeeMode,_that.suggestedReservationFeePaise,_that.remainingPayableIfFeePaidPaise);case _:
+return $default(_that.venueId,_that.packageId,_that.dayType,_that.durationMinutes,_that.subtotalPaise,_that.discountPaise,_that.totalPaise,_that.reservationFeeMode,_that.suggestedReservationFeePaise,_that.remainingPayableIfFeePaidPaise,_that.breakdown);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -209,10 +495,10 @@ return $default(_that.venueId,_that.packageId,_that.dayType,_that.durationMinute
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String venueId,  String packageId,  String dayType,  int durationMinutes,  int subtotalPaise,  int discountPaise,  int totalPaise,  String reservationFeeMode,  int suggestedReservationFeePaise,  int remainingPayableIfFeePaidPaise)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String venueId,  String packageId,  String dayType,  int durationMinutes,  int subtotalPaise,  int discountPaise,  int totalPaise,  String reservationFeeMode,  int suggestedReservationFeePaise,  int remainingPayableIfFeePaidPaise,  List<QuoteBreakdownLine> breakdown)?  $default,) {final _that = this;
 switch (_that) {
 case _MarketplaceQuote() when $default != null:
-return $default(_that.venueId,_that.packageId,_that.dayType,_that.durationMinutes,_that.subtotalPaise,_that.discountPaise,_that.totalPaise,_that.reservationFeeMode,_that.suggestedReservationFeePaise,_that.remainingPayableIfFeePaidPaise);case _:
+return $default(_that.venueId,_that.packageId,_that.dayType,_that.durationMinutes,_that.subtotalPaise,_that.discountPaise,_that.totalPaise,_that.reservationFeeMode,_that.suggestedReservationFeePaise,_that.remainingPayableIfFeePaidPaise,_that.breakdown);case _:
   return null;
 
 }
@@ -224,7 +510,7 @@ return $default(_that.venueId,_that.packageId,_that.dayType,_that.durationMinute
 @JsonSerializable()
 
 class _MarketplaceQuote implements MarketplaceQuote {
-  const _MarketplaceQuote({required this.venueId, required this.packageId, required this.dayType, required this.durationMinutes, required this.subtotalPaise, required this.discountPaise, required this.totalPaise, required this.reservationFeeMode, required this.suggestedReservationFeePaise, required this.remainingPayableIfFeePaidPaise});
+  const _MarketplaceQuote({required this.venueId, required this.packageId, required this.dayType, required this.durationMinutes, required this.subtotalPaise, required this.discountPaise, required this.totalPaise, required this.reservationFeeMode, required this.suggestedReservationFeePaise, required this.remainingPayableIfFeePaidPaise,  List<QuoteBreakdownLine> breakdown = const []}): _breakdown = breakdown;
   factory _MarketplaceQuote.fromJson(Map<String, dynamic> json) => _$MarketplaceQuoteFromJson(json);
 
 @override final  String venueId;
@@ -237,6 +523,13 @@ class _MarketplaceQuote implements MarketplaceQuote {
 @override final  String reservationFeeMode;
 @override final  int suggestedReservationFeePaise;
 @override final  int remainingPayableIfFeePaidPaise;
+ final  List<QuoteBreakdownLine> _breakdown;
+@override@JsonKey() List<QuoteBreakdownLine> get breakdown {
+  if (_breakdown is EqualUnmodifiableListView) return _breakdown;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_breakdown);
+}
+
 
 /// Create a copy of MarketplaceQuote
 /// with the given fields replaced by the non-null parameter values.
@@ -251,18 +544,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MarketplaceQuote&&(identical(other.venueId, venueId) || other.venueId == venueId)&&(identical(other.packageId, packageId) || other.packageId == packageId)&&(identical(other.dayType, dayType) || other.dayType == dayType)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.subtotalPaise, subtotalPaise) || other.subtotalPaise == subtotalPaise)&&(identical(other.discountPaise, discountPaise) || other.discountPaise == discountPaise)&&(identical(other.totalPaise, totalPaise) || other.totalPaise == totalPaise)&&(identical(other.reservationFeeMode, reservationFeeMode) || other.reservationFeeMode == reservationFeeMode)&&(identical(other.suggestedReservationFeePaise, suggestedReservationFeePaise) || other.suggestedReservationFeePaise == suggestedReservationFeePaise)&&(identical(other.remainingPayableIfFeePaidPaise, remainingPayableIfFeePaidPaise) || other.remainingPayableIfFeePaidPaise == remainingPayableIfFeePaidPaise));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MarketplaceQuote&&(identical(other.venueId, venueId) || other.venueId == venueId)&&(identical(other.packageId, packageId) || other.packageId == packageId)&&(identical(other.dayType, dayType) || other.dayType == dayType)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.subtotalPaise, subtotalPaise) || other.subtotalPaise == subtotalPaise)&&(identical(other.discountPaise, discountPaise) || other.discountPaise == discountPaise)&&(identical(other.totalPaise, totalPaise) || other.totalPaise == totalPaise)&&(identical(other.reservationFeeMode, reservationFeeMode) || other.reservationFeeMode == reservationFeeMode)&&(identical(other.suggestedReservationFeePaise, suggestedReservationFeePaise) || other.suggestedReservationFeePaise == suggestedReservationFeePaise)&&(identical(other.remainingPayableIfFeePaidPaise, remainingPayableIfFeePaidPaise) || other.remainingPayableIfFeePaidPaise == remainingPayableIfFeePaidPaise)&&const DeepCollectionEquality().equals(other.breakdown, _breakdown));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,venueId,packageId,dayType,durationMinutes,subtotalPaise,discountPaise,totalPaise,reservationFeeMode,suggestedReservationFeePaise,remainingPayableIfFeePaidPaise);
+    return Object.hash(runtimeType,venueId,packageId,dayType,durationMinutes,subtotalPaise,discountPaise,totalPaise,reservationFeeMode,suggestedReservationFeePaise,remainingPayableIfFeePaidPaise,const DeepCollectionEquality().hash(_breakdown));
 }
 
 @override
 String toString() {
-    return 'MarketplaceQuote(venueId: $venueId, packageId: $packageId, dayType: $dayType, durationMinutes: $durationMinutes, subtotalPaise: $subtotalPaise, discountPaise: $discountPaise, totalPaise: $totalPaise, reservationFeeMode: $reservationFeeMode, suggestedReservationFeePaise: $suggestedReservationFeePaise, remainingPayableIfFeePaidPaise: $remainingPayableIfFeePaidPaise)';
+    return 'MarketplaceQuote(venueId: $venueId, packageId: $packageId, dayType: $dayType, durationMinutes: $durationMinutes, subtotalPaise: $subtotalPaise, discountPaise: $discountPaise, totalPaise: $totalPaise, reservationFeeMode: $reservationFeeMode, suggestedReservationFeePaise: $suggestedReservationFeePaise, remainingPayableIfFeePaidPaise: $remainingPayableIfFeePaidPaise, breakdown: $breakdown)';
 }
 
 
@@ -273,7 +566,7 @@ abstract mixin class _$MarketplaceQuoteCopyWith<$Res> implements $MarketplaceQuo
   factory _$MarketplaceQuoteCopyWith(_MarketplaceQuote value, $Res Function(_MarketplaceQuote) _then) = __$MarketplaceQuoteCopyWithImpl;
 @override @useResult
 $Res call({
- String venueId, String packageId, String dayType, int durationMinutes, int subtotalPaise, int discountPaise, int totalPaise, String reservationFeeMode, int suggestedReservationFeePaise, int remainingPayableIfFeePaidPaise
+ String venueId, String packageId, String dayType, int durationMinutes, int subtotalPaise, int discountPaise, int totalPaise, String reservationFeeMode, int suggestedReservationFeePaise, int remainingPayableIfFeePaidPaise, List<QuoteBreakdownLine> breakdown
 });
 
 
@@ -290,7 +583,7 @@ class __$MarketplaceQuoteCopyWithImpl<$Res>
 
 /// Create a copy of MarketplaceQuote
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? venueId = null,Object? packageId = null,Object? dayType = null,Object? durationMinutes = null,Object? subtotalPaise = null,Object? discountPaise = null,Object? totalPaise = null,Object? reservationFeeMode = null,Object? suggestedReservationFeePaise = null,Object? remainingPayableIfFeePaidPaise = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? venueId = null,Object? packageId = null,Object? dayType = null,Object? durationMinutes = null,Object? subtotalPaise = null,Object? discountPaise = null,Object? totalPaise = null,Object? reservationFeeMode = null,Object? suggestedReservationFeePaise = null,Object? remainingPayableIfFeePaidPaise = null,Object? breakdown = null,}) {
   return _then(_MarketplaceQuote(
 venueId: null == venueId ? _self.venueId : venueId // ignore: cast_nullable_to_non_nullable
 as String,packageId: null == packageId ? _self.packageId : packageId // ignore: cast_nullable_to_non_nullable
@@ -302,7 +595,8 @@ as int,totalPaise: null == totalPaise ? _self.totalPaise : totalPaise // ignore:
 as int,reservationFeeMode: null == reservationFeeMode ? _self.reservationFeeMode : reservationFeeMode // ignore: cast_nullable_to_non_nullable
 as String,suggestedReservationFeePaise: null == suggestedReservationFeePaise ? _self.suggestedReservationFeePaise : suggestedReservationFeePaise // ignore: cast_nullable_to_non_nullable
 as int,remainingPayableIfFeePaidPaise: null == remainingPayableIfFeePaidPaise ? _self.remainingPayableIfFeePaidPaise : remainingPayableIfFeePaidPaise // ignore: cast_nullable_to_non_nullable
-as int,
+as int,breakdown: null == breakdown ? _self._breakdown : breakdown // ignore: cast_nullable_to_non_nullable
+as List<QuoteBreakdownLine>,
   ));
 }
 
@@ -313,7 +607,7 @@ as int,
 /// @nodoc
 mixin _$MarketplaceBooking {
 
- String get id; String get bookingCode; String get venueId; String get packageId; String get venueTimezone; String get businessDate; DateTime get startAt; DateTime get endAt; int get durationMinutes; BookingStatus get status; DateTime? get approvalDeadlineAt; DateTime? get checkoutExpiresAt; int get totalPaise; String get reservationFeeMode; String get reservationFeeStatus; int get reservationFeePaise; int get remainingDuePaise; int? get actualCollectedPaise; String get collectionStatus; String? get varianceReason; String get disputeStatus; String? get rejectedReason; String? get cancelledReason; String? get qrPayload;
+ String get id; String get bookingCode; String get venueId; String get venueName; String get venueSlug; String get packageId; String get venueTimezone; String get businessDate; DateTime get startAt; DateTime get endAt; int get durationMinutes; BookingStatus get status; DateTime? get approvalDeadlineAt; DateTime? get checkoutExpiresAt; int get totalPaise; String get reservationFeeMode; String get reservationFeeStatus; int get reservationFeePaise; int get remainingDuePaise; int? get actualCollectedPaise; String get collectionStatus; String? get varianceReason; String get disputeStatus; String? get rejectedReason; String? get cancelledReason; String? get qrPayload;
 /// Create a copy of MarketplaceBooking
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -327,20 +621,20 @@ $MarketplaceBookingCopyWith<MarketplaceBooking> get copyWith => _$MarketplaceBoo
 @override
 bool operator ==(Object other) {
   final _this = this as MarketplaceBooking;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MarketplaceBooking&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.bookingCode, _this.bookingCode) || other.bookingCode == _this.bookingCode)&&(identical(other.venueId, _this.venueId) || other.venueId == _this.venueId)&&(identical(other.packageId, _this.packageId) || other.packageId == _this.packageId)&&(identical(other.venueTimezone, _this.venueTimezone) || other.venueTimezone == _this.venueTimezone)&&(identical(other.businessDate, _this.businessDate) || other.businessDate == _this.businessDate)&&(identical(other.startAt, _this.startAt) || other.startAt == _this.startAt)&&(identical(other.endAt, _this.endAt) || other.endAt == _this.endAt)&&(identical(other.durationMinutes, _this.durationMinutes) || other.durationMinutes == _this.durationMinutes)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.approvalDeadlineAt, _this.approvalDeadlineAt) || other.approvalDeadlineAt == _this.approvalDeadlineAt)&&(identical(other.checkoutExpiresAt, _this.checkoutExpiresAt) || other.checkoutExpiresAt == _this.checkoutExpiresAt)&&(identical(other.totalPaise, _this.totalPaise) || other.totalPaise == _this.totalPaise)&&(identical(other.reservationFeeMode, _this.reservationFeeMode) || other.reservationFeeMode == _this.reservationFeeMode)&&(identical(other.reservationFeeStatus, _this.reservationFeeStatus) || other.reservationFeeStatus == _this.reservationFeeStatus)&&(identical(other.reservationFeePaise, _this.reservationFeePaise) || other.reservationFeePaise == _this.reservationFeePaise)&&(identical(other.remainingDuePaise, _this.remainingDuePaise) || other.remainingDuePaise == _this.remainingDuePaise)&&(identical(other.actualCollectedPaise, _this.actualCollectedPaise) || other.actualCollectedPaise == _this.actualCollectedPaise)&&(identical(other.collectionStatus, _this.collectionStatus) || other.collectionStatus == _this.collectionStatus)&&(identical(other.varianceReason, _this.varianceReason) || other.varianceReason == _this.varianceReason)&&(identical(other.disputeStatus, _this.disputeStatus) || other.disputeStatus == _this.disputeStatus)&&(identical(other.rejectedReason, _this.rejectedReason) || other.rejectedReason == _this.rejectedReason)&&(identical(other.cancelledReason, _this.cancelledReason) || other.cancelledReason == _this.cancelledReason)&&(identical(other.qrPayload, _this.qrPayload) || other.qrPayload == _this.qrPayload));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MarketplaceBooking&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.bookingCode, _this.bookingCode) || other.bookingCode == _this.bookingCode)&&(identical(other.venueId, _this.venueId) || other.venueId == _this.venueId)&&(identical(other.venueName, _this.venueName) || other.venueName == _this.venueName)&&(identical(other.venueSlug, _this.venueSlug) || other.venueSlug == _this.venueSlug)&&(identical(other.packageId, _this.packageId) || other.packageId == _this.packageId)&&(identical(other.venueTimezone, _this.venueTimezone) || other.venueTimezone == _this.venueTimezone)&&(identical(other.businessDate, _this.businessDate) || other.businessDate == _this.businessDate)&&(identical(other.startAt, _this.startAt) || other.startAt == _this.startAt)&&(identical(other.endAt, _this.endAt) || other.endAt == _this.endAt)&&(identical(other.durationMinutes, _this.durationMinutes) || other.durationMinutes == _this.durationMinutes)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.approvalDeadlineAt, _this.approvalDeadlineAt) || other.approvalDeadlineAt == _this.approvalDeadlineAt)&&(identical(other.checkoutExpiresAt, _this.checkoutExpiresAt) || other.checkoutExpiresAt == _this.checkoutExpiresAt)&&(identical(other.totalPaise, _this.totalPaise) || other.totalPaise == _this.totalPaise)&&(identical(other.reservationFeeMode, _this.reservationFeeMode) || other.reservationFeeMode == _this.reservationFeeMode)&&(identical(other.reservationFeeStatus, _this.reservationFeeStatus) || other.reservationFeeStatus == _this.reservationFeeStatus)&&(identical(other.reservationFeePaise, _this.reservationFeePaise) || other.reservationFeePaise == _this.reservationFeePaise)&&(identical(other.remainingDuePaise, _this.remainingDuePaise) || other.remainingDuePaise == _this.remainingDuePaise)&&(identical(other.actualCollectedPaise, _this.actualCollectedPaise) || other.actualCollectedPaise == _this.actualCollectedPaise)&&(identical(other.collectionStatus, _this.collectionStatus) || other.collectionStatus == _this.collectionStatus)&&(identical(other.varianceReason, _this.varianceReason) || other.varianceReason == _this.varianceReason)&&(identical(other.disputeStatus, _this.disputeStatus) || other.disputeStatus == _this.disputeStatus)&&(identical(other.rejectedReason, _this.rejectedReason) || other.rejectedReason == _this.rejectedReason)&&(identical(other.cancelledReason, _this.cancelledReason) || other.cancelledReason == _this.cancelledReason)&&(identical(other.qrPayload, _this.qrPayload) || other.qrPayload == _this.qrPayload));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as MarketplaceBooking;
-  return Object.hashAll([runtimeType,_this.id,_this.bookingCode,_this.venueId,_this.packageId,_this.venueTimezone,_this.businessDate,_this.startAt,_this.endAt,_this.durationMinutes,_this.status,_this.approvalDeadlineAt,_this.checkoutExpiresAt,_this.totalPaise,_this.reservationFeeMode,_this.reservationFeeStatus,_this.reservationFeePaise,_this.remainingDuePaise,_this.actualCollectedPaise,_this.collectionStatus,_this.varianceReason,_this.disputeStatus,_this.rejectedReason,_this.cancelledReason,_this.qrPayload]);
+  return Object.hashAll([runtimeType,_this.id,_this.bookingCode,_this.venueId,_this.venueName,_this.venueSlug,_this.packageId,_this.venueTimezone,_this.businessDate,_this.startAt,_this.endAt,_this.durationMinutes,_this.status,_this.approvalDeadlineAt,_this.checkoutExpiresAt,_this.totalPaise,_this.reservationFeeMode,_this.reservationFeeStatus,_this.reservationFeePaise,_this.remainingDuePaise,_this.actualCollectedPaise,_this.collectionStatus,_this.varianceReason,_this.disputeStatus,_this.rejectedReason,_this.cancelledReason,_this.qrPayload]);
 }
 
 @override
 String toString() {
   final _this = this as MarketplaceBooking;
-  return 'MarketplaceBooking(id: ${_this.id}, bookingCode: ${_this.bookingCode}, venueId: ${_this.venueId}, packageId: ${_this.packageId}, venueTimezone: ${_this.venueTimezone}, businessDate: ${_this.businessDate}, startAt: ${_this.startAt}, endAt: ${_this.endAt}, durationMinutes: ${_this.durationMinutes}, status: ${_this.status}, approvalDeadlineAt: ${_this.approvalDeadlineAt}, checkoutExpiresAt: ${_this.checkoutExpiresAt}, totalPaise: ${_this.totalPaise}, reservationFeeMode: ${_this.reservationFeeMode}, reservationFeeStatus: ${_this.reservationFeeStatus}, reservationFeePaise: ${_this.reservationFeePaise}, remainingDuePaise: ${_this.remainingDuePaise}, actualCollectedPaise: ${_this.actualCollectedPaise}, collectionStatus: ${_this.collectionStatus}, varianceReason: ${_this.varianceReason}, disputeStatus: ${_this.disputeStatus}, rejectedReason: ${_this.rejectedReason}, cancelledReason: ${_this.cancelledReason}, qrPayload: ${_this.qrPayload})';
+  return 'MarketplaceBooking(id: ${_this.id}, bookingCode: ${_this.bookingCode}, venueId: ${_this.venueId}, venueName: ${_this.venueName}, venueSlug: ${_this.venueSlug}, packageId: ${_this.packageId}, venueTimezone: ${_this.venueTimezone}, businessDate: ${_this.businessDate}, startAt: ${_this.startAt}, endAt: ${_this.endAt}, durationMinutes: ${_this.durationMinutes}, status: ${_this.status}, approvalDeadlineAt: ${_this.approvalDeadlineAt}, checkoutExpiresAt: ${_this.checkoutExpiresAt}, totalPaise: ${_this.totalPaise}, reservationFeeMode: ${_this.reservationFeeMode}, reservationFeeStatus: ${_this.reservationFeeStatus}, reservationFeePaise: ${_this.reservationFeePaise}, remainingDuePaise: ${_this.remainingDuePaise}, actualCollectedPaise: ${_this.actualCollectedPaise}, collectionStatus: ${_this.collectionStatus}, varianceReason: ${_this.varianceReason}, disputeStatus: ${_this.disputeStatus}, rejectedReason: ${_this.rejectedReason}, cancelledReason: ${_this.cancelledReason}, qrPayload: ${_this.qrPayload})';
 }
 
 
@@ -351,7 +645,7 @@ abstract mixin class $MarketplaceBookingCopyWith<$Res>  {
   factory $MarketplaceBookingCopyWith(MarketplaceBooking value, $Res Function(MarketplaceBooking) _then) = _$MarketplaceBookingCopyWithImpl;
 @useResult
 $Res call({
- String id, String bookingCode, String venueId, String packageId, String venueTimezone, String businessDate, DateTime startAt, DateTime endAt, int durationMinutes, BookingStatus status, DateTime? approvalDeadlineAt, DateTime? checkoutExpiresAt, int totalPaise, String reservationFeeMode, String reservationFeeStatus, int reservationFeePaise, int remainingDuePaise, int? actualCollectedPaise, String collectionStatus, String? varianceReason, String disputeStatus, String? rejectedReason, String? cancelledReason, String? qrPayload
+ String id, String bookingCode, String venueId, String venueName, String venueSlug, String packageId, String venueTimezone, String businessDate, DateTime startAt, DateTime endAt, int durationMinutes, BookingStatus status, DateTime? approvalDeadlineAt, DateTime? checkoutExpiresAt, int totalPaise, String reservationFeeMode, String reservationFeeStatus, int reservationFeePaise, int remainingDuePaise, int? actualCollectedPaise, String collectionStatus, String? varianceReason, String disputeStatus, String? rejectedReason, String? cancelledReason, String? qrPayload
 });
 
 
@@ -368,11 +662,13 @@ class _$MarketplaceBookingCopyWithImpl<$Res>
 
 /// Create a copy of MarketplaceBooking
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? bookingCode = null,Object? venueId = null,Object? packageId = null,Object? venueTimezone = null,Object? businessDate = null,Object? startAt = null,Object? endAt = null,Object? durationMinutes = null,Object? status = null,Object? approvalDeadlineAt = freezed,Object? checkoutExpiresAt = freezed,Object? totalPaise = null,Object? reservationFeeMode = null,Object? reservationFeeStatus = null,Object? reservationFeePaise = null,Object? remainingDuePaise = null,Object? actualCollectedPaise = freezed,Object? collectionStatus = null,Object? varianceReason = freezed,Object? disputeStatus = null,Object? rejectedReason = freezed,Object? cancelledReason = freezed,Object? qrPayload = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? bookingCode = null,Object? venueId = null,Object? venueName = null,Object? venueSlug = null,Object? packageId = null,Object? venueTimezone = null,Object? businessDate = null,Object? startAt = null,Object? endAt = null,Object? durationMinutes = null,Object? status = null,Object? approvalDeadlineAt = freezed,Object? checkoutExpiresAt = freezed,Object? totalPaise = null,Object? reservationFeeMode = null,Object? reservationFeeStatus = null,Object? reservationFeePaise = null,Object? remainingDuePaise = null,Object? actualCollectedPaise = freezed,Object? collectionStatus = null,Object? varianceReason = freezed,Object? disputeStatus = null,Object? rejectedReason = freezed,Object? cancelledReason = freezed,Object? qrPayload = freezed,}) {
   return _then(MarketplaceBooking(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,bookingCode: null == bookingCode ? _self.bookingCode : bookingCode // ignore: cast_nullable_to_non_nullable
 as String,venueId: null == venueId ? _self.venueId : venueId // ignore: cast_nullable_to_non_nullable
+as String,venueName: null == venueName ? _self.venueName : venueName // ignore: cast_nullable_to_non_nullable
+as String,venueSlug: null == venueSlug ? _self.venueSlug : venueSlug // ignore: cast_nullable_to_non_nullable
 as String,packageId: null == packageId ? _self.packageId : packageId // ignore: cast_nullable_to_non_nullable
 as String,venueTimezone: null == venueTimezone ? _self.venueTimezone : venueTimezone // ignore: cast_nullable_to_non_nullable
 as String,businessDate: null == businessDate ? _self.businessDate : businessDate // ignore: cast_nullable_to_non_nullable
@@ -479,10 +775,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String bookingCode,  String venueId,  String packageId,  String venueTimezone,  String businessDate,  DateTime startAt,  DateTime endAt,  int durationMinutes,  BookingStatus status,  DateTime? approvalDeadlineAt,  DateTime? checkoutExpiresAt,  int totalPaise,  String reservationFeeMode,  String reservationFeeStatus,  int reservationFeePaise,  int remainingDuePaise,  int? actualCollectedPaise,  String collectionStatus,  String? varianceReason,  String disputeStatus,  String? rejectedReason,  String? cancelledReason,  String? qrPayload)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String bookingCode,  String venueId,  String venueName,  String venueSlug,  String packageId,  String venueTimezone,  String businessDate,  DateTime startAt,  DateTime endAt,  int durationMinutes,  BookingStatus status,  DateTime? approvalDeadlineAt,  DateTime? checkoutExpiresAt,  int totalPaise,  String reservationFeeMode,  String reservationFeeStatus,  int reservationFeePaise,  int remainingDuePaise,  int? actualCollectedPaise,  String collectionStatus,  String? varianceReason,  String disputeStatus,  String? rejectedReason,  String? cancelledReason,  String? qrPayload)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MarketplaceBooking() when $default != null:
-return $default(_that.id,_that.bookingCode,_that.venueId,_that.packageId,_that.venueTimezone,_that.businessDate,_that.startAt,_that.endAt,_that.durationMinutes,_that.status,_that.approvalDeadlineAt,_that.checkoutExpiresAt,_that.totalPaise,_that.reservationFeeMode,_that.reservationFeeStatus,_that.reservationFeePaise,_that.remainingDuePaise,_that.actualCollectedPaise,_that.collectionStatus,_that.varianceReason,_that.disputeStatus,_that.rejectedReason,_that.cancelledReason,_that.qrPayload);case _:
+return $default(_that.id,_that.bookingCode,_that.venueId,_that.venueName,_that.venueSlug,_that.packageId,_that.venueTimezone,_that.businessDate,_that.startAt,_that.endAt,_that.durationMinutes,_that.status,_that.approvalDeadlineAt,_that.checkoutExpiresAt,_that.totalPaise,_that.reservationFeeMode,_that.reservationFeeStatus,_that.reservationFeePaise,_that.remainingDuePaise,_that.actualCollectedPaise,_that.collectionStatus,_that.varianceReason,_that.disputeStatus,_that.rejectedReason,_that.cancelledReason,_that.qrPayload);case _:
   return orElse();
 
 }
@@ -500,10 +796,10 @@ return $default(_that.id,_that.bookingCode,_that.venueId,_that.packageId,_that.v
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String bookingCode,  String venueId,  String packageId,  String venueTimezone,  String businessDate,  DateTime startAt,  DateTime endAt,  int durationMinutes,  BookingStatus status,  DateTime? approvalDeadlineAt,  DateTime? checkoutExpiresAt,  int totalPaise,  String reservationFeeMode,  String reservationFeeStatus,  int reservationFeePaise,  int remainingDuePaise,  int? actualCollectedPaise,  String collectionStatus,  String? varianceReason,  String disputeStatus,  String? rejectedReason,  String? cancelledReason,  String? qrPayload)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String bookingCode,  String venueId,  String venueName,  String venueSlug,  String packageId,  String venueTimezone,  String businessDate,  DateTime startAt,  DateTime endAt,  int durationMinutes,  BookingStatus status,  DateTime? approvalDeadlineAt,  DateTime? checkoutExpiresAt,  int totalPaise,  String reservationFeeMode,  String reservationFeeStatus,  int reservationFeePaise,  int remainingDuePaise,  int? actualCollectedPaise,  String collectionStatus,  String? varianceReason,  String disputeStatus,  String? rejectedReason,  String? cancelledReason,  String? qrPayload)  $default,) {final _that = this;
 switch (_that) {
 case _MarketplaceBooking():
-return $default(_that.id,_that.bookingCode,_that.venueId,_that.packageId,_that.venueTimezone,_that.businessDate,_that.startAt,_that.endAt,_that.durationMinutes,_that.status,_that.approvalDeadlineAt,_that.checkoutExpiresAt,_that.totalPaise,_that.reservationFeeMode,_that.reservationFeeStatus,_that.reservationFeePaise,_that.remainingDuePaise,_that.actualCollectedPaise,_that.collectionStatus,_that.varianceReason,_that.disputeStatus,_that.rejectedReason,_that.cancelledReason,_that.qrPayload);case _:
+return $default(_that.id,_that.bookingCode,_that.venueId,_that.venueName,_that.venueSlug,_that.packageId,_that.venueTimezone,_that.businessDate,_that.startAt,_that.endAt,_that.durationMinutes,_that.status,_that.approvalDeadlineAt,_that.checkoutExpiresAt,_that.totalPaise,_that.reservationFeeMode,_that.reservationFeeStatus,_that.reservationFeePaise,_that.remainingDuePaise,_that.actualCollectedPaise,_that.collectionStatus,_that.varianceReason,_that.disputeStatus,_that.rejectedReason,_that.cancelledReason,_that.qrPayload);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -520,10 +816,10 @@ return $default(_that.id,_that.bookingCode,_that.venueId,_that.packageId,_that.v
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String bookingCode,  String venueId,  String packageId,  String venueTimezone,  String businessDate,  DateTime startAt,  DateTime endAt,  int durationMinutes,  BookingStatus status,  DateTime? approvalDeadlineAt,  DateTime? checkoutExpiresAt,  int totalPaise,  String reservationFeeMode,  String reservationFeeStatus,  int reservationFeePaise,  int remainingDuePaise,  int? actualCollectedPaise,  String collectionStatus,  String? varianceReason,  String disputeStatus,  String? rejectedReason,  String? cancelledReason,  String? qrPayload)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String bookingCode,  String venueId,  String venueName,  String venueSlug,  String packageId,  String venueTimezone,  String businessDate,  DateTime startAt,  DateTime endAt,  int durationMinutes,  BookingStatus status,  DateTime? approvalDeadlineAt,  DateTime? checkoutExpiresAt,  int totalPaise,  String reservationFeeMode,  String reservationFeeStatus,  int reservationFeePaise,  int remainingDuePaise,  int? actualCollectedPaise,  String collectionStatus,  String? varianceReason,  String disputeStatus,  String? rejectedReason,  String? cancelledReason,  String? qrPayload)?  $default,) {final _that = this;
 switch (_that) {
 case _MarketplaceBooking() when $default != null:
-return $default(_that.id,_that.bookingCode,_that.venueId,_that.packageId,_that.venueTimezone,_that.businessDate,_that.startAt,_that.endAt,_that.durationMinutes,_that.status,_that.approvalDeadlineAt,_that.checkoutExpiresAt,_that.totalPaise,_that.reservationFeeMode,_that.reservationFeeStatus,_that.reservationFeePaise,_that.remainingDuePaise,_that.actualCollectedPaise,_that.collectionStatus,_that.varianceReason,_that.disputeStatus,_that.rejectedReason,_that.cancelledReason,_that.qrPayload);case _:
+return $default(_that.id,_that.bookingCode,_that.venueId,_that.venueName,_that.venueSlug,_that.packageId,_that.venueTimezone,_that.businessDate,_that.startAt,_that.endAt,_that.durationMinutes,_that.status,_that.approvalDeadlineAt,_that.checkoutExpiresAt,_that.totalPaise,_that.reservationFeeMode,_that.reservationFeeStatus,_that.reservationFeePaise,_that.remainingDuePaise,_that.actualCollectedPaise,_that.collectionStatus,_that.varianceReason,_that.disputeStatus,_that.rejectedReason,_that.cancelledReason,_that.qrPayload);case _:
   return null;
 
 }
@@ -535,12 +831,14 @@ return $default(_that.id,_that.bookingCode,_that.venueId,_that.packageId,_that.v
 @JsonSerializable()
 
 class _MarketplaceBooking implements MarketplaceBooking {
-  const _MarketplaceBooking({required this.id, required this.bookingCode, required this.venueId, required this.packageId, this.venueTimezone = 'Asia/Kolkata', required this.businessDate, required this.startAt, required this.endAt, required this.durationMinutes, required this.status, this.approvalDeadlineAt, this.checkoutExpiresAt, this.totalPaise = 0, this.reservationFeeMode = 'NONE', this.reservationFeeStatus = 'NOT_REQUIRED', this.reservationFeePaise = 0, this.remainingDuePaise = 0, this.actualCollectedPaise, this.collectionStatus = 'DUE', this.varianceReason, this.disputeStatus = 'NONE', this.rejectedReason, this.cancelledReason, this.qrPayload});
+  const _MarketplaceBooking({required this.id, required this.bookingCode, required this.venueId, this.venueName = '', this.venueSlug = '', required this.packageId, this.venueTimezone = 'Asia/Kolkata', required this.businessDate, required this.startAt, required this.endAt, required this.durationMinutes, required this.status, this.approvalDeadlineAt, this.checkoutExpiresAt, this.totalPaise = 0, this.reservationFeeMode = 'NONE', this.reservationFeeStatus = 'NOT_REQUIRED', this.reservationFeePaise = 0, this.remainingDuePaise = 0, this.actualCollectedPaise, this.collectionStatus = 'DUE', this.varianceReason, this.disputeStatus = 'NONE', this.rejectedReason, this.cancelledReason, this.qrPayload});
   factory _MarketplaceBooking.fromJson(Map<String, dynamic> json) => _$MarketplaceBookingFromJson(json);
 
 @override final  String id;
 @override final  String bookingCode;
 @override final  String venueId;
+@override@JsonKey() final  String venueName;
+@override@JsonKey() final  String venueSlug;
 @override final  String packageId;
 @override@JsonKey() final  String venueTimezone;
 @override final  String businessDate;
@@ -576,18 +874,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MarketplaceBooking&&(identical(other.id, id) || other.id == id)&&(identical(other.bookingCode, bookingCode) || other.bookingCode == bookingCode)&&(identical(other.venueId, venueId) || other.venueId == venueId)&&(identical(other.packageId, packageId) || other.packageId == packageId)&&(identical(other.venueTimezone, venueTimezone) || other.venueTimezone == venueTimezone)&&(identical(other.businessDate, businessDate) || other.businessDate == businessDate)&&(identical(other.startAt, startAt) || other.startAt == startAt)&&(identical(other.endAt, endAt) || other.endAt == endAt)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.status, status) || other.status == status)&&(identical(other.approvalDeadlineAt, approvalDeadlineAt) || other.approvalDeadlineAt == approvalDeadlineAt)&&(identical(other.checkoutExpiresAt, checkoutExpiresAt) || other.checkoutExpiresAt == checkoutExpiresAt)&&(identical(other.totalPaise, totalPaise) || other.totalPaise == totalPaise)&&(identical(other.reservationFeeMode, reservationFeeMode) || other.reservationFeeMode == reservationFeeMode)&&(identical(other.reservationFeeStatus, reservationFeeStatus) || other.reservationFeeStatus == reservationFeeStatus)&&(identical(other.reservationFeePaise, reservationFeePaise) || other.reservationFeePaise == reservationFeePaise)&&(identical(other.remainingDuePaise, remainingDuePaise) || other.remainingDuePaise == remainingDuePaise)&&(identical(other.actualCollectedPaise, actualCollectedPaise) || other.actualCollectedPaise == actualCollectedPaise)&&(identical(other.collectionStatus, collectionStatus) || other.collectionStatus == collectionStatus)&&(identical(other.varianceReason, varianceReason) || other.varianceReason == varianceReason)&&(identical(other.disputeStatus, disputeStatus) || other.disputeStatus == disputeStatus)&&(identical(other.rejectedReason, rejectedReason) || other.rejectedReason == rejectedReason)&&(identical(other.cancelledReason, cancelledReason) || other.cancelledReason == cancelledReason)&&(identical(other.qrPayload, qrPayload) || other.qrPayload == qrPayload));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MarketplaceBooking&&(identical(other.id, id) || other.id == id)&&(identical(other.bookingCode, bookingCode) || other.bookingCode == bookingCode)&&(identical(other.venueId, venueId) || other.venueId == venueId)&&(identical(other.venueName, venueName) || other.venueName == venueName)&&(identical(other.venueSlug, venueSlug) || other.venueSlug == venueSlug)&&(identical(other.packageId, packageId) || other.packageId == packageId)&&(identical(other.venueTimezone, venueTimezone) || other.venueTimezone == venueTimezone)&&(identical(other.businessDate, businessDate) || other.businessDate == businessDate)&&(identical(other.startAt, startAt) || other.startAt == startAt)&&(identical(other.endAt, endAt) || other.endAt == endAt)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.status, status) || other.status == status)&&(identical(other.approvalDeadlineAt, approvalDeadlineAt) || other.approvalDeadlineAt == approvalDeadlineAt)&&(identical(other.checkoutExpiresAt, checkoutExpiresAt) || other.checkoutExpiresAt == checkoutExpiresAt)&&(identical(other.totalPaise, totalPaise) || other.totalPaise == totalPaise)&&(identical(other.reservationFeeMode, reservationFeeMode) || other.reservationFeeMode == reservationFeeMode)&&(identical(other.reservationFeeStatus, reservationFeeStatus) || other.reservationFeeStatus == reservationFeeStatus)&&(identical(other.reservationFeePaise, reservationFeePaise) || other.reservationFeePaise == reservationFeePaise)&&(identical(other.remainingDuePaise, remainingDuePaise) || other.remainingDuePaise == remainingDuePaise)&&(identical(other.actualCollectedPaise, actualCollectedPaise) || other.actualCollectedPaise == actualCollectedPaise)&&(identical(other.collectionStatus, collectionStatus) || other.collectionStatus == collectionStatus)&&(identical(other.varianceReason, varianceReason) || other.varianceReason == varianceReason)&&(identical(other.disputeStatus, disputeStatus) || other.disputeStatus == disputeStatus)&&(identical(other.rejectedReason, rejectedReason) || other.rejectedReason == rejectedReason)&&(identical(other.cancelledReason, cancelledReason) || other.cancelledReason == cancelledReason)&&(identical(other.qrPayload, qrPayload) || other.qrPayload == qrPayload));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,id,bookingCode,venueId,packageId,venueTimezone,businessDate,startAt,endAt,durationMinutes,status,approvalDeadlineAt,checkoutExpiresAt,totalPaise,reservationFeeMode,reservationFeeStatus,reservationFeePaise,remainingDuePaise,actualCollectedPaise,collectionStatus,varianceReason,disputeStatus,rejectedReason,cancelledReason,qrPayload]);
+    return Object.hashAll([runtimeType,id,bookingCode,venueId,venueName,venueSlug,packageId,venueTimezone,businessDate,startAt,endAt,durationMinutes,status,approvalDeadlineAt,checkoutExpiresAt,totalPaise,reservationFeeMode,reservationFeeStatus,reservationFeePaise,remainingDuePaise,actualCollectedPaise,collectionStatus,varianceReason,disputeStatus,rejectedReason,cancelledReason,qrPayload]);
 }
 
 @override
 String toString() {
-    return 'MarketplaceBooking(id: $id, bookingCode: $bookingCode, venueId: $venueId, packageId: $packageId, venueTimezone: $venueTimezone, businessDate: $businessDate, startAt: $startAt, endAt: $endAt, durationMinutes: $durationMinutes, status: $status, approvalDeadlineAt: $approvalDeadlineAt, checkoutExpiresAt: $checkoutExpiresAt, totalPaise: $totalPaise, reservationFeeMode: $reservationFeeMode, reservationFeeStatus: $reservationFeeStatus, reservationFeePaise: $reservationFeePaise, remainingDuePaise: $remainingDuePaise, actualCollectedPaise: $actualCollectedPaise, collectionStatus: $collectionStatus, varianceReason: $varianceReason, disputeStatus: $disputeStatus, rejectedReason: $rejectedReason, cancelledReason: $cancelledReason, qrPayload: $qrPayload)';
+    return 'MarketplaceBooking(id: $id, bookingCode: $bookingCode, venueId: $venueId, venueName: $venueName, venueSlug: $venueSlug, packageId: $packageId, venueTimezone: $venueTimezone, businessDate: $businessDate, startAt: $startAt, endAt: $endAt, durationMinutes: $durationMinutes, status: $status, approvalDeadlineAt: $approvalDeadlineAt, checkoutExpiresAt: $checkoutExpiresAt, totalPaise: $totalPaise, reservationFeeMode: $reservationFeeMode, reservationFeeStatus: $reservationFeeStatus, reservationFeePaise: $reservationFeePaise, remainingDuePaise: $remainingDuePaise, actualCollectedPaise: $actualCollectedPaise, collectionStatus: $collectionStatus, varianceReason: $varianceReason, disputeStatus: $disputeStatus, rejectedReason: $rejectedReason, cancelledReason: $cancelledReason, qrPayload: $qrPayload)';
 }
 
 
@@ -598,7 +896,7 @@ abstract mixin class _$MarketplaceBookingCopyWith<$Res> implements $MarketplaceB
   factory _$MarketplaceBookingCopyWith(_MarketplaceBooking value, $Res Function(_MarketplaceBooking) _then) = __$MarketplaceBookingCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String bookingCode, String venueId, String packageId, String venueTimezone, String businessDate, DateTime startAt, DateTime endAt, int durationMinutes, BookingStatus status, DateTime? approvalDeadlineAt, DateTime? checkoutExpiresAt, int totalPaise, String reservationFeeMode, String reservationFeeStatus, int reservationFeePaise, int remainingDuePaise, int? actualCollectedPaise, String collectionStatus, String? varianceReason, String disputeStatus, String? rejectedReason, String? cancelledReason, String? qrPayload
+ String id, String bookingCode, String venueId, String venueName, String venueSlug, String packageId, String venueTimezone, String businessDate, DateTime startAt, DateTime endAt, int durationMinutes, BookingStatus status, DateTime? approvalDeadlineAt, DateTime? checkoutExpiresAt, int totalPaise, String reservationFeeMode, String reservationFeeStatus, int reservationFeePaise, int remainingDuePaise, int? actualCollectedPaise, String collectionStatus, String? varianceReason, String disputeStatus, String? rejectedReason, String? cancelledReason, String? qrPayload
 });
 
 
@@ -615,11 +913,13 @@ class __$MarketplaceBookingCopyWithImpl<$Res>
 
 /// Create a copy of MarketplaceBooking
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? bookingCode = null,Object? venueId = null,Object? packageId = null,Object? venueTimezone = null,Object? businessDate = null,Object? startAt = null,Object? endAt = null,Object? durationMinutes = null,Object? status = null,Object? approvalDeadlineAt = freezed,Object? checkoutExpiresAt = freezed,Object? totalPaise = null,Object? reservationFeeMode = null,Object? reservationFeeStatus = null,Object? reservationFeePaise = null,Object? remainingDuePaise = null,Object? actualCollectedPaise = freezed,Object? collectionStatus = null,Object? varianceReason = freezed,Object? disputeStatus = null,Object? rejectedReason = freezed,Object? cancelledReason = freezed,Object? qrPayload = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? bookingCode = null,Object? venueId = null,Object? venueName = null,Object? venueSlug = null,Object? packageId = null,Object? venueTimezone = null,Object? businessDate = null,Object? startAt = null,Object? endAt = null,Object? durationMinutes = null,Object? status = null,Object? approvalDeadlineAt = freezed,Object? checkoutExpiresAt = freezed,Object? totalPaise = null,Object? reservationFeeMode = null,Object? reservationFeeStatus = null,Object? reservationFeePaise = null,Object? remainingDuePaise = null,Object? actualCollectedPaise = freezed,Object? collectionStatus = null,Object? varianceReason = freezed,Object? disputeStatus = null,Object? rejectedReason = freezed,Object? cancelledReason = freezed,Object? qrPayload = freezed,}) {
   return _then(_MarketplaceBooking(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,bookingCode: null == bookingCode ? _self.bookingCode : bookingCode // ignore: cast_nullable_to_non_nullable
 as String,venueId: null == venueId ? _self.venueId : venueId // ignore: cast_nullable_to_non_nullable
+as String,venueName: null == venueName ? _self.venueName : venueName // ignore: cast_nullable_to_non_nullable
+as String,venueSlug: null == venueSlug ? _self.venueSlug : venueSlug // ignore: cast_nullable_to_non_nullable
 as String,packageId: null == packageId ? _self.packageId : packageId // ignore: cast_nullable_to_non_nullable
 as String,venueTimezone: null == venueTimezone ? _self.venueTimezone : venueTimezone // ignore: cast_nullable_to_non_nullable
 as String,businessDate: null == businessDate ? _self.businessDate : businessDate // ignore: cast_nullable_to_non_nullable

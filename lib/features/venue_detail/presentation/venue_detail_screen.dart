@@ -17,8 +17,17 @@ import '../../discovery/domain/venue_models.dart';
 import '../domain/slot_selection.dart';
 
 class VenueDetailScreen extends ConsumerStatefulWidget {
-  const VenueDetailScreen({required this.idOrSlug, super.key});
+  const VenueDetailScreen({
+    required this.idOrSlug,
+    this.initialDate,
+    this.initialPkgId,
+    this.initialSlotIso,
+    super.key,
+  });
   final String idOrSlug;
+  final String? initialDate;
+  final String? initialPkgId;
+  final String? initialSlotIso;
 
   @override
   ConsumerState<VenueDetailScreen> createState() => _VenueDetailScreenState();
@@ -32,6 +41,10 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
   VenueAvailability? _availability;
   MarketplaceQuote? _quote;
   bool _loadingAvail = false;
+  bool _loadingQuote = false;
+  int _quoteSeq = 0;
+  bool _preselectApplied = false;
+  String? _quoteError;
   Timer? _pollTimer;
 
   @override
@@ -101,10 +114,19 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
     final avail = _availability;
     final pkgId = _selectedPackageId;
     final range = _selectedRange;
+    final seq = ++_quoteSeq;
     if (avail == null || pkgId == null || range == null) {
-      setState(() => _quote = null);
+      setState(() {
+        _quote = null;
+        _quoteError = null;
+        _loadingQuote = false;
+      });
       return;
     }
+    setState(() {
+      _loadingQuote = true;
+      _quoteError = null;
+    });
     final startIso = avail.slotsMeta[range.startIdx].startAtIso;
     final endIso = avail.slotsMeta[range.endIdx].endAtIso;
     try {
@@ -117,9 +139,21 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
             startAtIso: startIso,
             endAtIso: endIso,
           );
-      if (mounted) setState(() => _quote = q);
-    } catch (_) {
-      if (mounted) setState(() => _quote = null);
+      if (mounted && seq == _quoteSeq) {
+        setState(() {
+          _quote = q;
+          _quoteError = null;
+          _loadingQuote = false;
+        });
+      }
+    } catch (e) {
+      if (mounted && seq == _quoteSeq) {
+        setState(() {
+          _quote = null;
+          _quoteError = e.toString().replaceFirst('Exception: ', '');
+          _loadingQuote = false;
+        });
+      }
     }
   }
 
@@ -184,17 +218,51 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
       ),
       data: (venue) {
         if (_selectedPackageId == null && venue.packages.isNotEmpty) {
-          _selectedPackageId = venue.packages.first.id;
+          final match = widget.initialPkgId != null
+              ? venue.packages
+                    .where((p) => p.id == widget.initialPkgId)
+                    .firstOrNull
+              : null;
+          _selectedPackageId = match?.id ?? venue.packages.first.id;
         }
         if (_selectedDate == null) {
-          final today = DateTime.now().toUtc().add(
-            const Duration(hours: 5, minutes: 30),
-          );
-          _selectedDate =
-              '${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}';
-          WidgetsBinding.instance.addPostFrameCallback(
-            (_) => _refreshAvailability(),
-          );
+          if (widget.initialDate != null &&
+              RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(widget.initialDate!)) {
+            _selectedDate = widget.initialDate;
+          } else {
+            final today = DateTime.now().toUtc().add(
+              const Duration(hours: 5, minutes: 30),
+            );
+            _selectedDate =
+                '${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}';
+          }
+          WidgetsBinding.instance.addPostFrameCallback((_) async {
+            await _refreshAvailability();
+            if (!_preselectApplied &&
+                widget.initialSlotIso != null &&
+                _availability != null &&
+                _selectedPackageId != null) {
+              _preselectApplied = true;
+              final targetInstant = DateTime.tryParse(widget.initialSlotIso!)
+                  ?.toUtc();
+              final idx = _availability!.slotsMeta.indexWhere((s) {
+                if (s.startAtIso == widget.initialSlotIso) return true;
+                if (targetInstant == null) return false;
+                final slotInstant = DateTime.tryParse(s.startAtIso)?.toUtc();
+                return slotInstant != null &&
+                    slotInstant.isAtSameMomentAs(targetInstant);
+              });
+              final pkg = _availability!.packages
+                  .where((p) => p.id == _selectedPackageId)
+                  .firstOrNull;
+              if (idx != -1 &&
+                  pkg != null &&
+                  SlotStatus.fromWire(pkg.slotStatuses[idx]) ==
+                      SlotStatus.available) {
+                _onSlotTap(venue, pkg, idx);
+              }
+            }
+          });
         }
 
         final selectedPkg = venue.packages
@@ -207,10 +275,41 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
         return Scaffold(
           appBar: AppBar(title: Text(venue.name)),
           body: RefreshIndicator(
-            onRefresh: _refreshAvailability,
+            onRefresh: () async {
+              ref.invalidate(venueDetailProvider(widget.idOrSlug));
+              await Future.wait([
+                ref
+                    .read(venueDetailProvider(widget.idOrSlug).future)
+                    .catchError((_) => venue),
+                _refreshAvailability(),
+              ]);
+            },
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 120),
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
               children: [
+                if (venue.photos.isNotEmpty &&
+                    venue.photos.first.startsWith('https://')) ...[
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: AspectRatio(
+                      aspectRatio: 16 / 9,
+                      child: Image.network(
+                        venue.photos.first,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => Container(
+                          color: BytColors.navy900,
+                          child: const Icon(
+                            Icons.sports_cricket_rounded,
+                            color: BytColors.lime400,
+                            size: 48,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 Row(
                   children: [
                     StatusPill(
@@ -236,16 +335,21 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
                 Wrap(
                   spacing: 8,
                   children: [
-                    if (venue.lat != null && venue.lng != null)
+                    if ((venue.googleMapsUrl != null &&
+                            venue.googleMapsUrl!.isNotEmpty) ||
+                        (venue.lat != null && venue.lng != null))
                       OutlinedButton.icon(
                         onPressed: () => launchUrl(
                           Uri.parse(
-                            'https://www.google.com/maps/search/?api=1&query=${venue.lat},${venue.lng}',
+                            (venue.googleMapsUrl != null &&
+                                    venue.googleMapsUrl!.isNotEmpty)
+                                ? venue.googleMapsUrl!
+                                : 'https://www.google.com/maps/search/?api=1&query=${venue.lat},${venue.lng}',
                           ),
                           mode: LaunchMode.externalApplication,
                         ),
                         icon: const Icon(Icons.directions_rounded, size: 18),
-                        label: const Text('Directions'),
+                        label: const Text('Open in Google Maps'),
                       ),
                     if (venue.supportPhone.isNotEmpty)
                       OutlinedButton.icon(
@@ -367,6 +471,22 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
                       ),
                   ],
                 ),
+                if (_quoteError != null) ...[
+                  const SizedBox(height: 8),
+                  Card(
+                    color: BytColors.dangerBg,
+                    child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: Text(
+                        _quoteError!,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: BytColors.dangerFg,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 8),
                 if (pkgAvail != null && _availability != null)
                   Wrap(
@@ -429,14 +549,34 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
                                     : BytColors.slate600,
                             };
 
+                      final slotRateObj = i < pkgAvail.slotRates.length
+                          ? pkgAvail.slotRates[i]
+                          : null;
+                      final baseRate = slotRateObj?.ratePerHourPaise ?? 0;
+                      final effectiveSlotPaise =
+                          (slotRateObj?.effectiveSlotPricePaise ?? 0) > 0
+                          ? slotRateObj!.effectiveSlotPricePaise
+                          : ((baseRate * venue.policies.slotStepMinutes) / 60)
+                                .round();
+                      final slotPriceLabel = effectiveSlotPaise > 0
+                          ? (venue.policies.slotStepMinutes == 60
+                                ? '${MoneyFormatter.formatPaise(effectiveSlotPaise)}/hr'
+                                : '${MoneyFormatter.formatPaise(effectiveSlotPaise)}/${venue.policies.slotStepMinutes}m')
+                          : 'No rate';
+                      final canTap =
+                          st == SlotStatus.available && effectiveSlotPaise > 0;
+
                       return InkWell(
-                        onTap: st == SlotStatus.available
+                        onTap: canTap
                             ? () => _onSlotTap(venue, pkgAvail, i)
                             : null,
                         borderRadius: BorderRadius.circular(10),
                         child: Container(
-                          width: 78,
-                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          width: 142,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 10,
+                          ),
                           decoration: BoxDecoration(
                             color: bgColor,
                             borderRadius: BorderRadius.circular(10),
@@ -448,8 +588,9 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
                             children: [
                               Text(
                                 label,
+                                textAlign: TextAlign.center,
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                   color: fgColor,
                                   fontFeatures: const [
@@ -457,11 +598,12 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
                                   ],
                                 ),
                               ),
+                              const SizedBox(height: 2),
                               Text(
                                 isSelected
                                     ? 'Picked'
                                     : switch (st) {
-                                        SlotStatus.available => 'Open',
+                                        SlotStatus.available => slotPriceLabel,
                                         SlotStatus.pendingApproval => 'Pending',
                                         SlotStatus.pendingPayment => 'Held',
                                         SlotStatus.booked => 'Booked',
@@ -500,8 +642,8 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
               ],
             ),
           ),
-          bottomSheet:
-              (_quote != null &&
+          bottomNavigationBar:
+              ((_quote != null || _loadingQuote) &&
                   _selectedRange != null &&
                   selectedPkg != null &&
                   pkgAvail != null &&
@@ -524,11 +666,25 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
                       ),
                       venue.timezone,
                     );
-                    final rangeText =
-                        '${startLocal.hour}:${startLocal.minute.toString().padLeft(2, '0')} – ${endLocal.hour}:${endLocal.minute.toString().padLeft(2, '0')}';
-                    final hrs = (_quote!.durationMinutes / 60).toStringAsFixed(
-                      _quote!.durationMinutes % 60 == 0 ? 0 : 1,
+                    final rangeText = formatSlotBlockLabel(
+                      startLocal,
+                      endLocal,
                     );
+                    final durationMins =
+                        _quote?.durationMinutes ??
+                        (range.count * venue.policies.slotStepMinutes);
+                    final hrs = (durationMins / 60).toStringAsFixed(
+                      durationMins % 60 == 0 ? 0 : 1,
+                    );
+                    final firstRate = range.startIdx < pkgAvail.slotRates.length
+                        ? pkgAvail.slotRates[range.startIdx]
+                        : null;
+                    final factor = firstRate?.resourceFactor ?? 1;
+                    final breakdownNote = factor > 1 && firstRate != null
+                        ? '$factor grounds × ${MoneyFormatter.formatPaise(firstRate.ratePerHourPaise)}/hr'
+                        : (_quote?.suggestedReservationFeePaise ?? 0) > 0
+                        ? 'Fee ${MoneyFormatter.formatPaise(_quote!.suggestedReservationFeePaise)} deducted at venue'
+                        : 'Postpaid • tap later slot or + to extend';
                     return Container(
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                       color: BytColors.navy900,
@@ -594,7 +750,9 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        '${MoneyFormatter.formatPaise(_quote!.totalPaise)} total',
+                                        _loadingQuote || _quote == null
+                                            ? 'Calculating...'
+                                            : '${MoneyFormatter.formatPaise(_quote!.totalPaise)} total',
                                         style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 18,
@@ -605,9 +763,7 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
                                         ),
                                       ),
                                       Text(
-                                        _quote!.suggestedReservationFeePaise > 0
-                                            ? 'Fee ${MoneyFormatter.formatPaise(_quote!.suggestedReservationFeePaise)} deducted at venue'
-                                            : 'Postpaid • tap later slot or + to extend',
+                                        breakdownNote,
                                         style: const TextStyle(
                                           color: BytColors.slate400,
                                           fontSize: 11,
@@ -618,21 +774,24 @@ class _VenueDetailScreenState extends ConsumerState<VenueDetailScreen>
                                 ),
                                 BytLimeButton(
                                   label: 'Request Booking',
-                                  onPressed: () {
-                                    final s = _availability!
-                                        .slotsMeta[range.startIdx]
-                                        .startAtIso;
-                                    final e = _availability!
-                                        .slotsMeta[range.endIdx]
-                                        .endAtIso;
-                                    context.push(
-                                      '/venues/${venue.id}/request'
-                                      '?packageId=${selectedPkg.id}'
-                                      '&date=${_availability!.businessDate}'
-                                      '&startAt=${Uri.encodeComponent(s)}'
-                                      '&endAt=${Uri.encodeComponent(e)}',
-                                    );
-                                  },
+                                  isLoading: _loadingQuote,
+                                  onPressed: _quote == null
+                                      ? null
+                                      : () {
+                                          final s = _availability!
+                                              .slotsMeta[range.startIdx]
+                                              .startAtIso;
+                                          final e = _availability!
+                                              .slotsMeta[range.endIdx]
+                                              .endAtIso;
+                                          context.push(
+                                            '/venues/${venue.id}/request'
+                                            '?packageId=${selectedPkg.id}'
+                                            '&date=${_availability!.businessDate}'
+                                            '&startAt=${Uri.encodeComponent(s)}'
+                                            '&endAt=${Uri.encodeComponent(e)}',
+                                          );
+                                        },
                                 ),
                               ],
                             ),

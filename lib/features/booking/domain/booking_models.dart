@@ -51,6 +51,21 @@ enum SlotStatus {
 }
 
 @freezed
+abstract class QuoteBreakdownLine with _$QuoteBreakdownLine {
+  const factory QuoteBreakdownLine({
+    @Default('') String label,
+    @Default(0) int offsetStartMinutes,
+    @Default(0) int offsetEndMinutes,
+    @Default(0) int ratePerHourPaise,
+    @Default(0) int amountPaise,
+    @Default(false) bool isPeak,
+  }) = _QuoteBreakdownLine;
+
+  factory QuoteBreakdownLine.fromJson(Map<String, dynamic> json) =>
+      _$QuoteBreakdownLineFromJson(json);
+}
+
+@freezed
 abstract class MarketplaceQuote with _$MarketplaceQuote {
   const factory MarketplaceQuote({
     required String venueId,
@@ -63,6 +78,7 @@ abstract class MarketplaceQuote with _$MarketplaceQuote {
     required String reservationFeeMode,
     required int suggestedReservationFeePaise,
     required int remainingPayableIfFeePaidPaise,
+    @Default([]) List<QuoteBreakdownLine> breakdown,
   }) = _MarketplaceQuote;
 
   factory MarketplaceQuote.fromJson(Map<String, dynamic> json) =>
@@ -75,6 +91,8 @@ abstract class MarketplaceBooking with _$MarketplaceBooking {
     required String id,
     required String bookingCode,
     required String venueId,
+    @Default('') String venueName,
+    @Default('') String venueSlug,
     required String packageId,
     @Default('Asia/Kolkata') String venueTimezone,
     required String businessDate,

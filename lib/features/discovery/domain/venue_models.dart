@@ -4,6 +4,25 @@ part 'venue_models.freezed.dart';
 part 'venue_models.g.dart';
 
 @freezed
+abstract class QuickSlotItem with _$QuickSlotItem {
+  const factory QuickSlotItem({
+    required String venueId,
+    required String venueSlug,
+    required String packageId,
+    @Default('') String packageName,
+    required String businessDate,
+    required String startAtIso,
+    required String endAtIso,
+    @Default(0) int ratePerHourPaise,
+    @Default(false) bool isPeak,
+    @Default('Asia/Kolkata') String timezone,
+  }) = _QuickSlotItem;
+
+  factory QuickSlotItem.fromJson(Map<String, dynamic> json) =>
+      _$QuickSlotItemFromJson(json);
+}
+
+@freezed
 abstract class VenueSummary with _$VenueSummary {
   const factory VenueSummary({
     required String id,
@@ -22,6 +41,8 @@ abstract class VenueSummary with _$VenueSummary {
     int? startingPricePaise,
     @Default('OPTIONAL') String reservationFeeMode,
     @Default(15) int approvalDeadlineMinutes,
+    @Default(0) int openCountToday,
+    @Default([]) List<QuickSlotItem> quickSlots,
     double? distanceKm,
   }) = _VenueSummary;
 
@@ -75,7 +96,7 @@ abstract class CancelTier with _$CancelTier {
 abstract class VenuePolicies with _$VenuePolicies {
   const factory VenuePolicies({
     @Default(7) int advanceBookingDays,
-    @Default(30) int slotStepMinutes,
+    @Default(60) int slotStepMinutes,
     @Default(60) int minBookingMinutes,
     @Default(360) int maxBookingMinutes,
     @Default(15) int lateArrivalGraceMinutes,
@@ -111,6 +132,7 @@ abstract class VenueDetailPayload with _$VenueDetailPayload {
     @Default('') String address,
     @Default('') String city,
     @Default('') String locality,
+    String? googleMapsUrl,
     double? lat,
     double? lng,
     @Default('Asia/Kolkata') String timezone,
@@ -147,6 +169,9 @@ abstract class PackageSlotRate with _$PackageSlotRate {
   const factory PackageSlotRate({
     required int offsetMinutes,
     @Default(0) int ratePerHourPaise,
+    @Default(0) int effectiveRatePerHourPaise,
+    @Default(0) int effectiveSlotPricePaise,
+    @Default(1) int resourceFactor,
     @Default(false) bool isPeak,
   }) = _PackageSlotRate;
 
